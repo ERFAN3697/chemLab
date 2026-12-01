@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VIRTUAL CHEM LAB — آزمایشگاه مجازی شیمی</title>
+    <meta
+      name="description"
+      content="آزمایشگاه مجازی و تعاملی شیمی شامل تشخیص اسید و باز، جدول تناوبی و ترکیب عناصر، شبیه‌سازی واکنش‌های شیمیایی، الکترولیز آب و نمایشگر سه‌بعدی مولکول‌ها."
+    />
+    <meta property="og:title" content="VIRTUAL CHEM LAB" />
+    <meta
+      property="og:description"
+      content="آزمایشگاه مجازی و تعاملی شیمی برای یادگیری و شبیه‌سازی آزمایش‌های علمی."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <a href="#main-workspace" class="skip-link" data-i18n="skip_link">پرش به فضای آزمایشگاه</a>
+
+    <div class="app-shell">
+      <!-- Mobile Header (hidden on desktop) -->
+      <header class="mobile-header" aria-label="نوار ناوبری موبایل">
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="icon-btn"
+          aria-label="باز کردن منو"
+          aria-expanded="false"
+          aria-controls="lab-sidebar"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <a href="#dashboard" class="brand-lockup brand-lockup--compact" data-nav="dashboard">
+          <svg class="brand-flask" width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="flaskLiquidMobile" x1="10" y1="22" x2="30" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#06b6d4" />
+                <stop offset="100%" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+            <path d="M15 6H25M17 6V14.5L8.8 29.8C7.8 31.6 9.1 34 11.2 34H28.8C30.9 34 32.2 31.6 31.2 29.8L23 14.5V6" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11.6 25.5C15 24 18 26.8 21.5 25.8C24.5 24.9 26.8 24.5 28.4 25.5L30.2 29.4C30.8 30.8 29.8 32.4 28.2 32.4H11.8C10.2 32.4 9.2 30.8 9.8 29.4L11.6 25.5Z" fill="url(#flaskLiquidMobile)" opacity="0.9" />
+            <circle cx="17" cy="28" r="1.4" fill="#e0f2fe" />
+            <circle cx="22.5" cy="29.5" r="1.1" fill="#e0f2fe" />
+            <circle cx="20" cy="22" r="1.2" fill="#38bdf8" />
+          </svg>
+          <span class="brand-text ltr-isolate">VIRTUAL CHEM LAB</span>
+        </a>
+
+        <div class="mobile-header-actions">
+          <button
+            type="button"
+            class="lang-toggle-btn icon-btn"
+            aria-label="Switch language to English"
+          >EN</button>
+
+          <button
+            type="button"
+            class="sound-toggle-btn icon-btn"
+            aria-label="تغییر وضعیت صدا"
+            aria-pressed="false"
+            title="صدا: خاموش"
+          >
+            <svg class="sound-icon-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <svg class="sound-icon-on hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Backdrop -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- Desktop Sidebar & Mobile Drawer -->
+      <aside id="lab-sidebar" class="lab-sidebar" aria-label="منوی آزمایشگاه">
+        <div class="sidebar-top">
+          <a href="#dashboard" class="brand-lockup" data-nav="dashboard">
+            <svg class="brand-flask" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="flaskLiquidDesktop" x1="10" y1="22" x2="30" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#06b6d4" />
+                  <stop offset="55%" stop-color="#3b82f6" />
+                  <stop offset="100%" stop-color="#8b5cf6" />
+                </linearGradient>
+              </defs>
+              <rect x="15" y="4.5" width="10" height="3" rx="1.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+              <path d="M17 7.5V14.5L8.6 30.1C7.6 31.9 8.9 34.5 11.1 34.5H28.9C31.1 34.5 32.4 31.9 31.4 30.1L23 14.5V7.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path class="flask-liquid-wave" d="M11.4 25.2C14.8 23.8 17.8 26.6 21.3 25.6C24.4 24.7 26.8 24.3 28.6 25.2L30.3 29.7C30.9 31.1 29.9 32.7 28.3 32.7H11.7C10.1 32.7 9.1 31.1 9.7 29.7L11.4 25.2Z" fill="url(#flaskLiquidDesktop)" opacity="0.92" />
+              <circle class="flask-bubble b1" cx="16.5" cy="29" r="1.4" fill="#e0f2fe" />
+              <circle class="flask-bubble b2" cx="22.5" cy="30" r="1.1" fill="#e0f2fe" />
+              <circle class="flask-bubble b3" cx="20" cy="21.5" r="1.2" fill="#67e8f9" />
+            </svg>
+            <div class="brand-words">
+              <span class="brand-text ltr-isolate">VIRTUAL CHEM LAB</span>
+              <span class="brand-sub" data-i18n="brand_sub">آزمایشگاه مجازی شیمی</span>
+            </div>
+          </a>
+
+          <button type="button" id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="بستن منو">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="آزمایش‌ها">
+          <div class="nav-group-label" data-i18n="nav_overview">نمای کلی</div>
+          <button type="button" class="nav-item active" data-nav="dashboard">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1.5" />
+              <rect x="14" y="3" width="7" height="5" rx="1.5" />
+              <rect x="14" y="12" width="7" height="9" rx="1.5" />
+              <rect x="3" y="16" width="7" height="5" rx="1.5" />
+            </svg>
+            <span class="nav-label" data-i18n="nav_dashboard">داشبورد آزمایشگاه</span>
+          </button>
+
+          <div class="nav-group-label" data-i18n="nav_experiments">آزمایش‌ها</div>
+          <button type="button" class="nav-item" data-nav="acid-base">
+            <span class="nav-index">01</span>
+            <span class="nav-label" data-i18n="exp_name_acid_base">تشخیص اسید و باز</span>
+            <span class="nav-check" data-check="acid-base" aria-label="تکمیل شده">✓</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="element-combiner">
+            <span class="nav-index">02</span>
+            <span class="nav-label" data-i18n="exp_name_element_combiner">ترکیب‌کننده عناصر</span>
+            <span class="nav-check" data-check="element-combiner" aria-label="تکمیل شده">✓</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="reaction-observer">
+            <span class="nav-index">03</span>
+            <span class="nav-label" data-i18n="exp_name_reaction_observer">مشاهده‌گر واکنش</span>
+            <span class="nav-check" data-check="reaction-observer" aria-label="تکمیل شده">✓</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="water-electrolysis">
+            <span class="nav-index">04</span>
+            <span class="nav-label" data-i18n="exp_name_water_electrolysis">الکترولیز آب</span>
+            <span class="nav-check" data-check="water-electrolysis" aria-label="تکمیل شده">✓</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="molecule-builder">
+            <span class="nav-index">05</span>
+            <span class="nav-label" data-i18n="exp_name_molecule_builder">سازنده مولکول سه‌بعدی</span>
+            <span class="nav-check" data-check="molecule-builder" aria-label="تکمیل شده">✓</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="progress-summary-card">
+            <div class="progress-summary-head">
+              <span data-i18n="lab_completion">پیشرفت آزمایشگاه</span>
+              <strong id="sidebar-progress-text" class="tabular ltr-isolate">0 / 5</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="sidebar-progress-bar">
+              <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="sound-toggle-btn btn-secondary btn-full"
+            aria-label="تغییر وضعیت جلوه‌های صوتی"
+            aria-pressed="false"
+          >
+            <svg class="sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <svg class="sound-icon-on hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <span class="sound-label-text">جلوه‌های صوتی: خاموش</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main id="main-workspace" class="main-workspace">
+        <!-- Top Lab Status Ribbon -->
+        <div class="workspace-topbar">
+          <div class="breadcrumb-area">
+            <span class="lab-status-text" id="lab-status-indicator">آزمایشگاه آماده · حالت شبیه‌سازی آموزشی</span>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" class="lang-toggle-btn btn-secondary btn-sm" aria-label="Switch language to English">
+              English
+            </button>
+            <button type="button" id="open-guide-btn" class="btn-ghost btn-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span data-i18n="btn_lab_guide">راهنما و ایمنی آزمایشگاه</span>
+            </button>
+            <button type="button" id="reset-all-progress-btn" class="btn-ghost btn-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span data-i18n="btn_reset_progress">بازنشانی پیشرفت</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW 0: MAIN DASHBOARD -->
+        <section id="view-dashboard" class="lab-view active" aria-labelledby="dashboard-title">
+          <div class="hero-panel glass-panel">
+            <div class="hero-copy">
+              <p class="hero-kicker" data-i18n="hero_kicker">شبیه‌سازی تعاملی شیمی دوره متوسطه</p>
+              <h1 id="dashboard-title" class="hero-title" data-i18n="hero_title">واکنش‌های شیمیایی، پیوندهای اتمی و ساختار مولکول‌ها را در یک آزمایشگاه دیجیتال ایمن کشف کنید.</h1>
+              <p class="hero-subtitle" data-i18n="hero_subtitle">
+                آزمایش‌های تعاملی و زنده را در پنج ماژول تخصصی انجام دهید؛ از سنجش pH با شناساگرها و ترکیب عناصر جدول تناوبی تا مشاهده تشکیل رسوب، الکترولیز آب و بررسی سه‌بعدی مولکول‌ها.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn-primary" id="hero-start-btn" data-i18n="hero_start_btn">شروع آزمایش بعدی</button>
+                <button type="button" class="btn-secondary" data-nav="molecule-builder" data-i18n="hero_mol_btn">باز کردن نمایشگر سه‌بعدی مولکول</button>
+              </div>
+            </div>
+
+            <div class="hero-illustration" aria-hidden="true">
+              <svg viewBox="0 0 320 220" class="lab-bench-svg" fill="none">
+                <defs>
+                  <linearGradient id="benchGlow" x1="0" y1="0" x2="320" y2="220" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.16" />
+                  </linearGradient>
+                  <linearGradient id="beakerCyan" x1="60" y1="90" x2="130" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0.9" />
+                  </linearGradient>
+                  <linearGradient id="flaskViolet" x1="175" y1="100" x2="250" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#a855f7" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <rect x="12" y="12" width="296" height="196" rx="18" fill="url(#benchGlow)" stroke="rgba(56,189,248,0.22)" />
+                <line x1="28" y1="184" x2="292" y2="184" stroke="rgba(148,163,184,0.35)" stroke-width="2" />
+                <path d="M58 76H122V172C122 178.6 116.6 184 110 184H70C63.4 184 58 178.6 58 172V76Z" stroke="#38bdf8" stroke-width="2" fill="rgba(15,23,42,0.55)" />
+                <path d="M60 116C74 110 88 122 102 115C110 111 116 113 120 116V171C120 177 115.5 182 109.5 182H70.5C64.5 182 60 177 60 171V116Z" fill="url(#beakerCyan)" />
+                <line x1="66" y1="100" x2="76" y2="100" stroke="#7dd3fc" stroke-width="1.5" />
+                <line x1="66" y1="126" x2="76" y2="126" stroke="#bae6fd" stroke-width="1.5" />
+                <line x1="66" y1="152" x2="76" y2="152" stroke="#bae6fd" stroke-width="1.5" />
+                <circle class="hero-bub b1" cx="82" cy="160" r="3" fill="#e0f2fe" />
+                <circle class="hero-bub b2" cx="98" cy="145" r="2.5" fill="#e0f2fe" />
+                <circle class="hero-bub b3" cx="89" cy="130" r="2" fill="#e0f2fe" />
+                <path d="M196 58H224M202 58V98L168 170C164.5 177 169.6 184 177.2 184H242.8C250.4 184 255.5 177 252 170L218 98V58" stroke="#a78bfa" stroke-width="2" fill="rgba(15,23,42,0.55)" stroke-linecap="round" />
+                <path d="M180 144C194 139 208 148 222 142C230 139 236 141 240 144L250 169C253 175.5 248.3 182 241.3 182H178.7C171.7 182 167 175.5 170 169L180 144Z" fill="url(#flaskViolet)" />
+                <circle class="hero-bub b2" cx="204" cy="164" r="2.8" fill="#ede9fe" />
+                <circle class="hero-bub b1" cx="218" cy="154" r="2" fill="#ede9fe" />
+                <ellipse cx="152" cy="54" rx="28" ry="10" transform="rotate(-24 152 54)" stroke="#22d3ee" stroke-width="1.4" opacity="0.7" />
+                <ellipse cx="152" cy="54" rx="28" ry="10" transform="rotate(34 152 54)" stroke="#818cf8" stroke-width="1.4" opacity="0.7" />
+                <circle cx="152" cy="54" r="5" fill="#38bdf8" />
+                <circle cx="176" cy="44" r="2.5" fill="#e0f2fe" />
+                <circle cx="131" cy="67" r="2.5" fill="#c4b5fd" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="stats-grid" aria-label="آمار پیشرفت آزمایشگاه">
+            <div class="stat-card glass-panel">
+              <span class="stat-label" data-i18n="stat_total_label">آزمایش‌های موجود</span>
+              <strong class="stat-value tabular ltr-isolate" id="stat-total-experiments">5</strong>
+              <span class="stat-detail" data-i18n="stat_total_detail">ماژول‌های شبیه‌سازی تعاملی</span>
+            </div>
+            <div class="stat-card glass-panel">
+              <span class="stat-label" data-i18n="stat_completed_label">آزمایش‌های تکمیل‌شده</span>
+              <strong class="stat-value tabular ltr-isolate" id="stat-completed-count">0 / 5</strong>
+              <span class="stat-detail" id="stat-completion-pct">0% پیشرفت دوره</span>
+            </div>
+            <div class="stat-card glass-panel">
+              <span class="stat-label" data-i18n="stat_obs_label">مشاهدات ثبت‌شده</span>
+              <strong class="stat-value tabular ltr-isolate" id="stat-observations-count">0</strong>
+              <span class="stat-detail" data-i18n="stat_obs_detail">ذخیره خودکار در مرورگر</span>
+            </div>
+            <div class="stat-card glass-panel">
+              <span class="stat-label" data-i18n="stat_status_label">وضعیت آزمایشگاه</span>
+              <strong class="stat-value stat-value--status" id="stat-lab-status">آماده</strong>
+              <span class="stat-detail" data-i18n="stat_status_detail">شبیه‌ساز آفلاین فعال</span>
+            </div>
+          </div>
+
+          <!-- Experiment Cards -->
+          <div class="section-header">
+            <div>
+              <h2 data-i18n="modules_heading">ماژول‌های آزمایشگاهی</h2>
+              <p class="section-subtitle" data-i18n="modules_subtitle">برای باز کردن دستگاه شبیه‌ساز و راهنمای علمی هر آزمایش، روی دکمه شروع کلیک کنید.</p>
+            </div>
+          </div>
+
+          <div class="experiments-grid" id="dashboard-experiments-grid">
+            <!-- Card 1 -->
+            <article class="experiment-card glass-panel" data-experiment="acid-base">
+              <div class="card-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 76" width="120" height="76" fill="none">
+                  <rect x="8" y="8" width="104" height="60" rx="10" fill="rgba(6,182,212,0.08)" stroke="rgba(56,189,248,0.2)" />
+                  <path d="M44 18V52C44 57.5 48.5 62 54 62C59.5 62 64 57.5 64 52V18" stroke="#38bdf8" stroke-width="2" />
+                  <path d="M46 36H62V52C62 56.4 58.4 60 54 60C49.6 60 46 56.4 46 52V36Z" fill="#f43f5e" opacity="0.85" />
+                  <rect x="74" y="22" width="10" height="36" rx="3" fill="url(#phMiniGrad)" />
+                  <defs>
+                    <linearGradient id="phMiniGrad" x1="79" y1="22" x2="79" y2="58" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#f43f5e" />
+                      <stop offset="50%" stop-color="#10b981" />
+                      <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <div class="card-meta">
+                <span data-i18n="card_label_01">آزمایش ۰۱</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="cat_analytical">شیمی تجزیه</span>
+                <span aria-hidden="true">·</span>
+                <span class="card-status-label" data-card-status="acid-base">شروع نشده</span>
+              </div>
+              <h3 data-i18n="exp_name_acid_base">تشخیص اسید و باز</h3>
+              <p data-i18n="card_desc_01">محلول‌های رایج را با شناساگرهای مجازی pH آزمایش کنید، تغییر رنگ را ببینید و مواد را در بازه ۰ تا ۱۴ دسته‌بندی کنید.</p>
+              <div class="card-footer">
+                <button type="button" class="btn-primary btn-sm" data-nav="acid-base" data-i18n="btn_start_exp">شروع آزمایش</button>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="experiment-card glass-panel" data-experiment="element-combiner">
+              <div class="card-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 76" width="120" height="76" fill="none">
+                  <rect x="8" y="8" width="104" height="60" rx="10" fill="rgba(59,130,246,0.08)" stroke="rgba(59,130,246,0.22)" />
+                  <rect x="20" y="20" width="24" height="24" rx="4" fill="rgba(6,182,212,0.2)" stroke="#22d3ee" stroke-width="1.5" />
+                  <text x="32" y="36" text-anchor="middle" fill="#e0f2fe" font-size="11" font-weight="700" font-family="monospace">H</text>
+                  <text x="53" y="36" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="700">+</text>
+                  <rect x="62" y="20" width="24" height="24" rx="4" fill="rgba(139,92,246,0.2)" stroke="#a78bfa" stroke-width="1.5" />
+                  <text x="74" y="36" text-anchor="middle" fill="#ede9fe" font-size="11" font-weight="700" font-family="monospace">O</text>
+                  <text x="99" y="36" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="700" font-family="monospace">H₂O</text>
+                  <line x1="20" y1="54" x2="100" y2="54" stroke="rgba(148,163,184,0.25)" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="card-meta">
+                <span data-i18n="card_label_02">آزمایش ۰۲</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="cat_atomic">ساختار اتمی و جدول تناوبی</span>
+                <span aria-hidden="true">·</span>
+                <span class="card-status-label" data-card-status="element-combiner">شروع نشده</span>
+              </div>
+              <h3 data-i18n="exp_name_element_combiner">ترکیب‌کننده عناصر</h3>
+              <p data-i18n="card_desc_02">عناصر جدول تناوبی را بررسی کنید، ترکیبات پایداری مانند H₂O و NaCl را بسازید و ترکیب‌های واقعی و فرضی را مقایسه کنید.</p>
+              <div class="card-footer">
+                <button type="button" class="btn-primary btn-sm" data-nav="element-combiner" data-i18n="btn_start_exp">شروع آزمایش</button>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="experiment-card glass-panel" data-experiment="reaction-observer">
+              <div class="card-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 76" width="120" height="76" fill="none">
+                  <rect x="8" y="8" width="104" height="60" rx="10" fill="rgba(139,92,246,0.08)" stroke="rgba(139,92,246,0.22)" />
+                  <path d="M40 20H80V54C80 57.3 77.3 60 74 60H46C42.7 60 40 57.3 40 54V20Z" stroke="#a78bfa" stroke-width="2" />
+                  <path d="M42 38H78V53C78 55.8 75.8 58 73 58H47C44.2 58 42 55.8 42 53V38Z" fill="#06b6d4" opacity="0.65" />
+                  <circle cx="52" cy="48" r="2.2" fill="#e0f2fe" />
+                  <circle cx="62" cy="42" r="2.6" fill="#e0f2fe" />
+                  <circle cx="68" cy="30" r="2" fill="#67e8f9" />
+                  <circle cx="56" cy="24" r="1.8" fill="#67e8f9" />
+                </svg>
+              </div>
+              <div class="card-meta">
+                <span data-i18n="card_label_03">آزمایش ۰۳</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="cat_kinetics">واکنش‌های شیمیایی</span>
+                <span aria-hidden="true">·</span>
+                <span class="card-status-label" data-card-status="reaction-observer">شروع نشده</span>
+              </div>
+              <h3 data-i18n="exp_name_reaction_observer">مشاهده‌گر واکنش شیمیایی</h3>
+              <p data-i18n="card_desc_03">واکنش‌های ایمن بصری شامل آزاد شدن گاز CO₂، تغییر رنگ شناساگر و تشکیل رسوب را همراه با معادله موازنه‌شده مشاهده کنید.</p>
+              <div class="card-footer">
+                <button type="button" class="btn-primary btn-sm" data-nav="reaction-observer" data-i18n="btn_start_exp">شروع آزمایش</button>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="experiment-card glass-panel" data-experiment="water-electrolysis">
+              <div class="card-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 76" width="120" height="76" fill="none">
+                  <rect x="8" y="8" width="104" height="60" rx="10" fill="rgba(6,182,212,0.08)" stroke="rgba(6,182,212,0.22)" />
+                  <rect x="28" y="26" width="64" height="34" rx="4" stroke="#38bdf8" stroke-width="1.8" fill="rgba(6,182,212,0.12)" />
+                  <rect x="42" y="18" width="10" height="34" rx="2" stroke="#22d3ee" stroke-width="1.5" fill="rgba(15,23,42,0.5)" />
+                  <rect x="68" y="18" width="10" height="34" rx="2" stroke="#a78bfa" stroke-width="1.5" fill="rgba(15,23,42,0.5)" />
+                  <rect x="44" y="34" width="6" height="16" fill="#38bdf8" opacity="0.8" />
+                  <rect x="70" y="42" width="6" height="8" fill="#a78bfa" opacity="0.8" />
+                  <text x="47" y="15" text-anchor="middle" fill="#67e8f9" font-size="8" font-family="monospace">H₂</text>
+                  <text x="73" y="15" text-anchor="middle" fill="#c4b5fd" font-size="8" font-family="monospace">O₂</text>
+                </svg>
+              </div>
+              <div class="card-meta">
+                <span data-i18n="card_label_04">آزمایش ۰۴</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="cat_electro">الکتروشیمی</span>
+                <span aria-hidden="true">·</span>
+                <span class="card-status-label" data-card-status="water-electrolysis">شروع نشده</span>
+              </div>
+              <h3 data-i18n="exp_name_water_electrolysis">الکترولیز آب</h3>
+              <p data-i18n="card_desc_04">با جریان الکتریکی شبیه‌سازی‌شده آب را به گازهای هیدروژن و اکسیژن تجزیه کنید و نسبت حجمی دقیق ۲ به ۱ را ببینید.</p>
+              <div class="card-footer">
+                <button type="button" class="btn-primary btn-sm" data-nav="water-electrolysis" data-i18n="btn_start_exp">شروع آزمایش</button>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="experiment-card glass-panel" data-experiment="molecule-builder">
+              <div class="card-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 76" width="120" height="76" fill="none">
+                  <rect x="8" y="8" width="104" height="60" rx="10" fill="rgba(59,130,246,0.08)" stroke="rgba(59,130,246,0.22)" />
+                  <line x1="60" y1="34" x2="36" y2="50" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+                  <line x1="60" y1="34" x2="84" y2="50" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="60" cy="34" r="11" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" />
+                  <circle cx="36" cy="50" r="7" fill="#e2e8f0" />
+                  <circle cx="84" cy="50" r="7" fill="#e2e8f0" />
+                </svg>
+              </div>
+              <div class="card-meta">
+                <span data-i18n="card_label_05">آزمایش ۰۵</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="cat_geometry">هندسه مولکولی</span>
+                <span aria-hidden="true">·</span>
+                <span class="card-status-label" data-card-status="molecule-builder">شروع نشده</span>
+              </div>
+              <h3 data-i18n="exp_name_molecule_builder">سازنده مولکول سه‌بعدی</h3>
+              <p data-i18n="card_desc_05">ساختارهای سه‌بعدی مولکول‌هایی مانند H₂O، CO₂، CH₄ و NH₃ را بچرخانید، بزرگ‌نمایی کنید و زاویه پیوندها را بررسی کنید.</p>
+              <div class="card-footer">
+                <button type="button" class="btn-primary btn-sm" data-nav="molecule-builder" data-i18n="btn_start_exp">شروع آزمایش</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Recent Activity Section -->
+          <div class="activity-panel glass-panel">
+            <div class="activity-header">
+              <div>
+                <h2 data-i18n="activity_heading">فعالیت‌های اخیر آزمایشگاه</h2>
+                <p class="section-subtitle" data-i18n="activity_subtitle">فهرست مشاهدات و آزمایش‌های تکمیل‌شده در جلسات اخیر شما.</p>
+              </div>
+              <button type="button" id="clear-activity-btn" class="btn-ghost btn-sm" data-i18n="btn_clear_log">پاک کردن گزارش</button>
+            </div>
+            <ul id="recent-activity-list" class="activity-list"></ul>
+          </div>
+        </section>
+
+        <!-- VIEW 1: EXPERIMENT 1 - ACID AND BASE DETECTOR -->
+        <section id="view-acid-base" class="lab-view" aria-labelledby="exp1-title" hidden>
+          <div class="exp-header">
+            <div>
+              <div class="exp-kicker">
+                <span data-i18n="card_label_01">آزمایش ۰۱</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="cat_analytical">شیمی تجزیه</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="exp1_sim_label">شبیه‌سازی آموزشی · مقادیر تقریبی pH</span>
+              </div>
+              <h1 id="exp1-title" data-i18n="exp1_full_title">تشخیص‌گر اسید و باز</h1>
+            </div>
+            <div class="exp-header-actions">
+              <button type="button" class="btn-secondary btn-sm deep-dive-btn" data-exp="acid-base" data-i18n="btn_lab_notes">جزوه علمی آزمایش</button>
+              <button type="button" class="btn-ghost btn-sm" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+            </div>
+          </div>
+
+          <div class="simulation-split">
+            <div class="stage-panel glass-panel">
+              <div class="stage-toolbar">
+                <span class="stage-label" data-i18n="exp1_stage_label">لوله آزمایش مجازی و میز شناساگر pH</span>
+                <div class="indicator-tabs" role="group" aria-label="انتخاب نوع شناساگر">
+                  <button type="button" class="seg-btn active" data-indicator="universal" data-i18n="ind_universal">شناساگر عمومی</button>
+                  <button type="button" class="seg-btn" data-indicator="litmus" data-i18n="ind_litmus">کاغذ تورنسل</button>
+                  <button type="button" class="seg-btn" data-indicator="phenolphthalein" data-i18n="ind_phenol">فنل‌فتالئین</button>
+                </div>
+              </div>
+
+              <div class="acid-base-bench">
+                <div class="test-tube-assembly">
+                  <div id="ab-dropper" class="ab-dropper" aria-hidden="true">
+                    <svg width="46" height="90" viewBox="0 0 46 90" fill="none">
+                      <rect x="17" y="4" width="12" height="22" rx="6" fill="#6366f1" />
+                      <path d="M19 26H27L25.5 64C25.2 68 24 72 23 74C22 72 20.8 68 20.5 64L19 26Z" fill="rgba(226,232,240,0.22)" stroke="#94a3b8" stroke-width="1.5" />
+                      <circle id="ab-drop" cx="23" cy="80" r="4" fill="#38bdf8" opacity="0" />
+                    </svg>
+                  </div>
+
+                  <svg id="ab-tube-svg" viewBox="0 0 180 280" width="180" height="280" class="tube-svg" role="img" aria-label="لوله آزمایش مجازی">
+                    <defs>
+                      <clipPath id="tubeInteriorClip">
+                        <path d="M56 38H124V210C124 228.8 108.8 244 90 244C71.2 244 56 228.8 56 210V38Z" />
+                      </clipPath>
+                      <linearGradient id="tubeGlassShine" x1="56" y1="38" x2="124" y2="38" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="rgba(255,255,255,0.16)" />
+                        <stop offset="22%" stop-color="rgba(255,255,255,0.03)" />
+                        <stop offset="82%" stop-color="rgba(255,255,255,0.02)" />
+                        <stop offset="100%" stop-color="rgba(255,255,255,0.12)" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="28" y="252" width="124" height="12" rx="4" fill="#1e293b" stroke="rgba(148,163,184,0.3)" />
+                    <g clip-path="url(#tubeInteriorClip)">
+                      <rect id="ab-liquid-rect" x="52" y="246" width="76" height="150" fill="#38bdf8" class="ab-liquid-rect" />
+                      <ellipse id="ab-meniscus" cx="90" cy="246" rx="34" ry="5" fill="rgba(255,255,255,0.22)" />
+                      <g id="ab-bubbles-group" opacity="0">
+                        <circle class="tube-bub tb1" cx="76" cy="210" r="3" fill="rgba(255,255,255,0.55)" />
+                        <circle class="tube-bub tb2" cx="98" cy="222" r="2.2" fill="rgba(255,255,255,0.5)" />
+                        <circle class="tube-bub tb3" cx="88" cy="196" r="2.6" fill="rgba(255,255,255,0.5)" />
+                      </g>
+                    </g>
+                    <g id="ab-litmus-strip" opacity="0">
+                      <rect x="83" y="20" width="14" height="142" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+                      <rect id="ab-litmus-tip" x="83" y="106" width="14" height="56" rx="1" fill="#e2e8f0" />
+                    </g>
+                    <path d="M56 38H124V210C124 228.8 108.8 244 90 244C71.2 244 56 228.8 56 210V38Z" fill="url(#tubeGlassShine)" stroke="#7dd3fc" stroke-width="2.5" />
+                    <rect x="49" y="32" width="82" height="8" rx="4" fill="#0f172a" stroke="#7dd3fc" stroke-width="2" />
+                    <line x1="62" y1="88" x2="74" y2="88" stroke="rgba(226,232,240,0.45)" stroke-width="1.5" />
+                    <line x1="62" y1="124" x2="78" y2="124" stroke="rgba(226,232,240,0.45)" stroke-width="1.5" />
+                    <line x1="62" y1="160" x2="74" y2="160" stroke="rgba(226,232,240,0.45)" stroke-width="1.5" />
+                    <line x1="62" y1="196" x2="78" y2="196" stroke="rgba(226,232,240,0.45)" stroke-width="1.5" />
+                  </svg>
+                </div>
+
+                <div class="ab-readout-panel">
+                  <div class="ph-metric-row">
+                    <div>
+                      <span class="metric-caption" data-i18n="exp1_measured_ph">مقدار تقریبی pH</span>
+                      <div id="ab-ph-value" class="ph-big-value tabular ltr-isolate">--</div>
+                    </div>
+                    <div>
+                      <span class="metric-caption" data-i18n="exp1_class_label">دسته‌بندی</span>
+                      <div id="ab-classification" class="ph-class-badge">یک ماده انتخاب کنید</div>
+                    </div>
+                  </div>
+
+                  <div class="ph-scale-wrapper">
+                    <div class="ph-scale-bar" aria-label="مقیاس pH از ۰ تا ۱۴">
+                      <div id="ab-scale-marker" class="ph-scale-marker" style="left: 50%; opacity: 0;"></div>
+                    </div>
+                    <div class="ph-scale-numbers tabular">
+                      <span>0</span><span>2</span><span>4</span><span>6</span><span>7</span><span>8</span><span>10</span><span>12</span><span>14</span>
+                    </div>
+                    <div class="ph-scale-labels">
+                      <span data-i18n="scale_strong_acid">اسیدی قوی</span>
+                      <span data-i18n="scale_neutral">خنثی</span>
+                      <span data-i18n="scale_strong_base">بازی قوی</span>
+                    </div>
+                  </div>
+
+                  <div class="live-explanation-box">
+                    <h4 data-i18n="exp1_obs_title">مشاهده شناساگر</h4>
+                    <p id="ab-explanation"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel glass-panel">
+              <h2 data-i18n="exp1_select_title">انتخاب ماده آزمایشی</h2>
+              <p class="panel-hint" data-i18n="exp1_select_hint">روی هر محلول کلیک کنید تا مقدار تقریبی pH آن در شبیه‌ساز بررسی شود.</p>
+
+              <div class="substance-grid" id="ab-substance-list">
+                <button type="button" class="substance-btn" data-substance="battery-acid">
+                  <span class="sub-name" data-i18n="sub_battery_acid">اسید سولفوریک رقیق (شبیه‌سازی)</span>
+                  <span class="sub-formula ltr-isolate">H₂SO₄ (aq)</span>
+                </button>
+                <button type="button" class="substance-btn" data-substance="lemon-juice">
+                  <span class="sub-name" data-i18n="sub_lemon">آب لیمو</span>
+                  <span class="sub-formula ltr-isolate">Citric Acid (C₆H₈O₇)</span>
+                </button>
+                <button type="button" class="substance-btn" data-substance="vinegar">
+                  <span class="sub-name" data-i18n="sub_vinegar">سرکه سفید</span>
+                  <span class="sub-formula ltr-isolate">CH₃COOH (aq)</span>
+                </button>
+                <button type="button" class="substance-btn" data-substance="coffee">
+                  <span class="sub-name" data-i18n="sub_coffee">قهوه سیاه</span>
+                  <span class="sub-formula" data-i18n="sub_coffee_f">اسیدهای آلی ضعیف</span>
+                </button>
+                <button type="button" class="substance-btn" data-substance="pure-water">
+                  <span class="sub-name" data-i18n="sub_water">آب خالص مقطر</span>
+                  <span class="sub-formula ltr-isolate">H₂O (l)</span>
+                </button>
+                <button type="button" class="substance-btn" data-substance="seawater">
+                  <span class="sub-name" data-i18n="sub_seawater">آب دریا</span>
+                  <span class="sub-formula" data-i18n="sub_seawater_f">املاح و یون کربنات</span>
+                </button>
+                <button type="button" class="substance-btn" data-substance="baking-soda">
+                  <span class="sub-name" data-i18n="sub_baking_soda">محلول جوش شیرین</span>
+                  <span class="sub-formula ltr-isolate">NaHCO₃ (aq)</span>
+                </button>
+                <button type="button" class="substance-btn" data-substance="ammonia">
+                  <span class="sub-name" data-i18n="sub_ammonia">محلول آمونیاک (شبیه‌سازی)</span>
+                  <span class="sub-formula ltr-isolate">NH₃ (aq)</span>
+                </button>
+              </div>
+
+              <div class="tested-tracker">
+                <span data-i18n="exp1_tested_prefix">مواد آزمایش‌شده در این جلسه:</span>
+                <strong id="ab-tested-count" class="tabular ltr-isolate">0 / 3</strong>
+                <span data-i18n="exp1_tested_suffix">برای تکمیل</span>
+              </div>
+
+              <div class="control-actions">
+                <button type="button" id="ab-complete-btn" class="btn-primary" disabled data-i18n="btn_mark_obs">ثبت تکمیل آزمایش</button>
+                <button type="button" id="ab-reset-btn" class="btn-secondary" data-i18n="btn_reset_apparatus">بازنشانی دستگاه</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-grid" id="edu-acid-base">
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_objective">هدف آزمایش</h3>
+              <p data-i18n="exp1_obj">اندازه‌گیری تقریبی pH محلول‌های روزمره و آزمایشگاهی با استفاده از شناساگرهای رنگی مجازی و دسته‌بندی آن‌ها به اسیدی، خنثی یا بازی.</p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_explanation">توضیح علمی</h3>
+              <p data-i18n="exp1_sci">مقیاس pH غلظت یون هیدروژن ([H⁺]) را روی مقیاس لگاریتمی ۰ تا ۱۴ می‌سنجد. اسیدها در آب یون H⁺ آزاد می‌کنند (pH &lt; 7)، آب خالص تعادل H⁺ و OH⁻ دارد (pH = 7) و بازها غلظت OH⁻ را افزایش می‌دهند (pH &gt; 7).</p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_result">نتیجه مشاهده‌شده</h3>
+              <p id="ab-edu-result"></p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_conclusion">نتیجه‌گیری</h3>
+              <p data-i18n="exp1_conc">شناساگرهای اسید و باز رنگینه‌های آلی ضعیفی هستند که با گرفتن یا از دست دادن پروتون در بازه‌های مشخص pH، ساختار مولکولی و رنگ خود را تغییر می‌دهند.</p>
+            </div>
+            <div class="edu-card glass-panel edu-card--wide">
+              <h3 data-i18n="edu_fact">نکته علمی جالب</h3>
+              <p data-i18n="exp1_fact">از آنجا که مقیاس pH لگاریتمی است، آب لیمو با pH حدود ۲ ده برابر اسیدی‌تر از سرکه با pH حدود ۳ و صدهزار برابر اسیدی‌تر از آب خالص با pH=7 است.</p>
+            </div>
+          </div>
+
+          <div class="exp-footer-nav">
+            <button type="button" class="btn-secondary" data-nav="dashboard" data-i18n="nav_back_dash_arrow">داشبورد</button>
+            <button type="button" class="btn-primary" data-nav="element-combiner" data-i18n="nav_next_ec">بعدی: ترکیب‌کننده عناصر</button>
+          </div>
+        </section>
+
+        <!-- VIEW 2: EXPERIMENT 2 - ELEMENT COMBINER -->
+        <section id="view-element-combiner" class="lab-view" aria-labelledby="exp2-title" hidden>
+          <div class="exp-header">
+            <div>
+              <div class="exp-kicker">
+                <span data-i18n="card_label_02">آزمایش ۰۲</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="cat_atomic">ساختار اتمی و پیوند</span>
+              </div>
+              <h1 id="exp2-title" data-i18n="exp2_full_title">ترکیب‌کننده عناصر و جدول تناوبی</h1>
+            </div>
+            <div class="exp-header-actions">
+              <button type="button" class="btn-secondary btn-sm deep-dive-btn" data-exp="element-combiner" data-i18n="btn_lab_notes">جزوه علمی آزمایش</button>
+              <button type="button" class="btn-ghost btn-sm" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+            </div>
+          </div>
+
+          <div class="ptable-panel glass-panel">
+            <div class="stage-toolbar">
+              <span class="stage-label" data-i18n="exp2_ptable_label">جدول تناوبی تعاملی (ساده‌شده)</span>
+              <div class="family-legend" aria-label="خانواده عناصر">
+                <span class="legend-item"><i class="dot fam-nonmetal"></i><span data-i18n="fam_nonmetal">نافلز واکنش‌پذیر</span></span>
+                <span class="legend-item"><i class="dot fam-alkali"></i><span data-i18n="fam_alkali">فلز قلیایی</span></span>
+                <span class="legend-item"><i class="dot fam-alkaline"></i><span data-i18n="fam_alkaline">قلیایی خاکی</span></span>
+                <span class="legend-item"><i class="dot fam-metalloid"></i><span data-i18n="fam_metalloid">شبه‌فلز</span></span>
+                <span class="legend-item"><i class="dot fam-halogen"></i><span data-i18n="fam_halogen">هالوژن</span></span>
+                <span class="legend-item"><i class="dot fam-noble"></i><span data-i18n="fam_noble">گاز نجیب</span></span>
+                <span class="legend-item"><i class="dot fam-transition"></i><span data-i18n="fam_transition">فلز واسطه / سایر</span></span>
+              </div>
+            </div>
+
+            <div class="periodic-scroll">
+              <div id="periodic-table-grid" class="periodic-table-grid" role="grid" aria-label="جدول تناوبی ساده‌شده عناصر"></div>
+            </div>
+          </div>
+
+          <div class="combiner-lower-grid">
+            <div class="glass-panel combiner-chamber">
+              <div class="inspector-card">
+                <div class="inspector-badge ltr-isolate" id="el-inspector-tile">
+                  <span class="el-num tabular" id="el-insp-num">1</span>
+                  <strong class="el-sym" id="el-insp-sym">H</strong>
+                  <span class="el-mass tabular" id="el-insp-mass">1.008</span>
+                </div>
+                <div class="inspector-details">
+                  <h2 id="el-insp-name">هیدروژن</h2>
+                  <p id="el-insp-meta" class="inspector-meta"></p>
+                  <p id="el-insp-desc"></p>
+                </div>
+              </div>
+
+              <div class="synthesis-box">
+                <div class="synthesis-head">
+                  <h3 data-i18n="exp2_chamber_title">محفظه ترکیب عناصر</h3>
+                  <button type="button" id="ec-reset-btn" class="btn-ghost btn-sm" data-i18n="btn_clear_sel">پاک کردن انتخاب</button>
+                </div>
+                <p class="panel-hint" data-i18n="exp2_chamber_hint">روی عناصر جدول تناوبی کلیک کنید (حداکثر ۳ عنصر) و بررسی کنید آیا یک ترکیب پایدار آموزشی تشکیل می‌دهند یا خیر.</p>
+                <div id="ec-selected-slots" class="selected-elements-row"></div>
+                <div class="synthesis-actions">
+                  <button type="button" id="ec-combine-btn" class="btn-primary" data-i18n="btn_analyze_combine">تحلیل و ترکیب عناصر</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel compound-viewer">
+              <div class="compound-header">
+                <div>
+                  <span class="metric-caption" data-i18n="exp2_analysis_caption">تحلیل ترکیب شیمیایی</span>
+                  <h2 id="ec-compound-title"></h2>
+                </div>
+                <span id="ec-compound-badge" class="compound-status"></span>
+              </div>
+
+              <div class="compound-visual-stage" id="ec-compound-svg-wrap">
+                <svg viewBox="0 0 280 150" width="280" height="150" aria-label="ساختار ترکیب"></svg>
+              </div>
+
+              <p id="ec-compound-explanation" class="compound-explanation"></p>
+
+              <div class="presets-block">
+                <span class="metric-caption" data-i18n="exp2_presets_caption">کاوش ترکیبات آموزشی پرکاربرد</span>
+                <div class="compound-presets" id="ec-presets">
+                  <button type="button" class="preset-chip" data-compound="H2O" data-i18n="comp_chip_H2O">H₂O (آب)</button>
+                  <button type="button" class="preset-chip" data-compound="CO2" data-i18n="comp_chip_CO2">CO₂ (کربن دی‌اکسید)</button>
+                  <button type="button" class="preset-chip" data-compound="CH4" data-i18n="comp_chip_CH4">CH₄ (متان)</button>
+                  <button type="button" class="preset-chip" data-compound="NaCl" data-i18n="comp_chip_NaCl">NaCl (سدیم کلرید)</button>
+                  <button type="button" class="preset-chip" data-compound="NH3" data-i18n="comp_chip_NH3">NH₃ (آمونیاک)</button>
+                  <button type="button" class="preset-chip" data-compound="HCl" data-i18n="comp_chip_HCl">HCl (هیدروژن کلرید)</button>
+                  <button type="button" class="preset-chip" data-compound="CaCO3" data-i18n="comp_chip_CaCO3">CaCO₃ (کلسیم کربنات)</button>
+                  <button type="button" class="preset-chip" data-compound="MgO" data-i18n="comp_chip_MgO">MgO (منیزیم اکسید)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-grid">
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_objective">هدف آزمایش</h3>
+              <p data-i18n="exp2_obj">شناخت ویژگی‌های اتمی در جدول تناوبی و درک اینکه چرا برخی عناصر با هم ترکیب پایدار می‌سازند و برخی دیگر بی‌اثر یا ناسازگارند.</p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_explanation">توضیح علمی</h3>
+              <p data-i18n="exp2_sci">اتم‌ها برای رسیدن به لایه ظرفیت پایدار (معمولاً هشت‌تایی یا دوتایی برای هیدروژن) پیوند برقرار می‌کنند. نافلزها با اشتراک الکترون پیوند کووالانسی (H₂O، CO₂) و فلزها با انتقال الکترون به نافلزها شبکه یونی (NaCl) می‌سازند.</p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_result">نتیجه مشاهده‌شده</h3>
+              <p id="ec-edu-result"></p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_conclusion">نتیجه‌گیری</h3>
+              <p data-i18n="exp2_conc">پایداری شیمیایی به آرایش الکترون‌های ظرفیت و الکترونگاتیوی وابسته است؛ هر جفت عنصر تصادفی الزاماً مولکول پایدار تولید نمی‌کند.</p>
+            </div>
+            <div class="edu-card glass-panel edu-card--wide">
+              <h3 data-i18n="edu_fact">نکته علمی جالب</h3>
+              <p data-i18n="exp2_fact">نمک خوراکی (NaCl) از دو عنصر بسیار واکنش‌پذیر و خطرناک در حالت خالص—فلز سدیم و گاز کلر—ساخته شده، اما بلور یونی آن‌ها برای عملکرد اعصاب بدن ضروری است.</p>
+            </div>
+          </div>
+
+          <div class="exp-footer-nav">
+            <button type="button" class="btn-secondary" data-nav="acid-base" data-i18n="nav_prev_ab">قبلی: تشخیص اسید و باز</button>
+            <button type="button" class="btn-primary" data-nav="reaction-observer" data-i18n="nav_next_rx">بعدی: مشاهده‌گر واکنش</button>
+          </div>
+        </section>
+
+        <!-- VIEW 3: EXPERIMENT 3 - CHEMICAL REACTION OBSERVER -->
+        <section id="view-reaction-observer" class="lab-view" aria-labelledby="exp3-title" hidden>
+          <div class="exp-header">
+            <div>
+              <div class="exp-kicker">
+                <span data-i18n="card_label_03">آزمایش ۰۳</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="cat_kinetics">واکنش‌های شیمیایی</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="exp3_sim_label">فقط شبیه‌سازی بصری آموزشی</span>
+              </div>
+              <h1 id="exp3-title" data-i18n="exp3_full_title">مشاهده‌گر واکنش‌های شیمیایی</h1>
+            </div>
+            <div class="exp-header-actions">
+              <button type="button" class="btn-secondary btn-sm deep-dive-btn" data-exp="reaction-observer" data-i18n="btn_lab_notes">جزوه علمی آزمایش</button>
+              <button type="button" class="btn-ghost btn-sm" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+            </div>
+          </div>
+
+          <div class="simulation-split">
+            <div class="stage-panel glass-panel">
+              <div class="stage-toolbar">
+                <span class="stage-label" id="rx-stage-title">ظرف واکنش · آماده</span>
+                <span class="rx-safety-tag" data-i18n="rx_safe_tag">مدل شبیه‌سازی ایمن</span>
+              </div>
+
+              <div class="reaction-canvas-wrap">
+                <canvas id="reaction-canvas" width="640" height="360" aria-label="شبیه‌سازی انیمیشنی واکنش شیمیایی"></canvas>
+              </div>
+
+              <div class="equation-banner">
+                <span class="metric-caption" data-i18n="rx_eq_caption">معادله موازنه‌شده واکنش</span>
+                <div id="rx-equation" class="equation-text">CH₃COOH(aq) + NaHCO₃(s) → CH₃COONa(aq) + H₂O(l) + CO₂(g)↑</div>
+              </div>
+
+              <div class="rx-io-grid">
+                <div class="rx-io-box">
+                  <span class="metric-caption" data-i18n="rx_reactants_label">واکنش‌دهنده‌ها</span>
+                  <p id="rx-reactants"></p>
+                </div>
+                <div class="rx-io-box">
+                  <span class="metric-caption" data-i18n="rx_products_label">فرآورده‌ها</span>
+                  <p id="rx-products"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel glass-panel">
+              <h2 data-i18n="rx_choose_title">انتخاب واکنش آموزشی</h2>
+              <p class="panel-hint" data-i18n="rx_choose_hint">یک واکنش شبیه‌سازی‌شده انتخاب کنید، واکنش‌دهنده‌ها را ببینید و شبیه‌سازی را آغاز کنید.</p>
+
+              <div class="reaction-selector-list" id="rx-selector-list">
+                <button type="button" class="reaction-option active" data-reaction="vinegar-soda">
+                  <strong data-i18n="rx_opt1_t">سرکه و جوش شیرین</strong>
+                  <span data-i18n="rx_opt1_s">آزاد شدن حباب‌های گاز CO₂</span>
+                </button>
+                <button type="button" class="reaction-option" data-reaction="indicator-shift">
+                  <strong data-i18n="rx_opt2_t">تیتراسیون با شناساگر اسید-باز</strong>
+                  <span data-i18n="rx_opt2_s">تغییر رنگ فنل‌فتالئین از بی‌رنگ به ارغوانی</span>
+                </button>
+                <button type="button" class="reaction-option" data-reaction="precipitate">
+                  <strong data-i18n="rx_opt3_t">تشکیل رسوب کلسیم کربنات</strong>
+                  <span data-i18n="rx_opt3_s">ترکیب دو محلول شفاف و تشکیل رسوب سفید CaCO₃</span>
+                </button>
+                <button type="button" class="reaction-option" data-reaction="displacement">
+                  <strong data-i18n="rx_opt4_t">مدل آهن و مس(II) سولفات</strong>
+                  <span data-i18n="rx_opt4_s">تغییر رنگ آبی به سبز کمرنگ و رسوب مس</span>
+                </button>
+              </div>
+
+              <div class="rx-progress-block">
+                <div class="progress-summary-head">
+                  <span data-i18n="rx_progress_label">پیشرفت واکنش</span>
+                  <strong id="rx-progress-pct" class="tabular ltr-isolate">0%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="rx-progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="live-explanation-box">
+                <h4 data-i18n="rx_mol_explain_title">توضیح در سطح مولکولی</h4>
+                <p id="rx-molecular-text"></p>
+              </div>
+
+              <div class="control-actions">
+                <button type="button" id="rx-start-btn" class="btn-primary" data-i18n="btn_start_rx">شروع واکنش</button>
+                <button type="button" id="rx-reset-btn" class="btn-secondary" data-i18n="btn_reset_vessel">بازنشانی ظرف</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-grid">
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_objective">هدف آزمایش</h3>
+              <p data-i18n="exp3_obj">تشخیص نشانه‌های قابل مشاهده تغییر شیمیایی—آزاد شدن گاز، تغییر رنگ شناساگر و تشکیل رسوب جامد—و ارتباط آن‌ها با معادله موازنه‌شده.</p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_explanation">توضیح علمی</h3>
+              <p data-i18n="exp3_sci">در یک واکنش شیمیایی اتم‌ها نه خلق و نه نابود می‌شوند؛ پیوندهای قبلی شکسته شده و با آرایش جدید، فرآورده‌هایی با خواص متفاوت شکل می‌گیرند.</p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_result">نتیجه مشاهده‌شده</h3>
+              <p id="rx-edu-result"></p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_conclusion">نتیجه‌گیری</h3>
+              <p data-i18n="exp3_conc">نشانه‌های ماکروسکوپی مانند خروج حباب گاز، تغییر رنگ ناگهانی یا ته‌نشینی ذرات جامد گواه مستقیمی بر تشکیل مواد جدید هستند.</p>
+            </div>
+            <div class="edu-card glass-panel edu-card--wide">
+              <h3 data-i18n="edu_fact">نکته علمی جالب</h3>
+              <p data-i18n="exp3_fact">واکنش‌های رسوبی مانند تشکیل کلسیم کربنات، همان فرآیند شیمیایی است که در طبیعت غارهای آهکی، استالاکتیت‌ها و صدف‌های دریایی را می‌سازد.</p>
+            </div>
+          </div>
+
+          <div class="exp-footer-nav">
+            <button type="button" class="btn-secondary" data-nav="element-combiner" data-i18n="nav_prev_ec">قبلی: ترکیب‌کننده عناصر</button>
+            <button type="button" class="btn-primary" data-nav="water-electrolysis" data-i18n="nav_next_elx">بعدی: الکترولیز آب</button>
+          </div>
+        </section>
+
+        <!-- VIEW 4: EXPERIMENT 4 - WATER ELECTROLYSIS -->
+        <section id="view-water-electrolysis" class="lab-view" aria-labelledby="exp4-title" hidden>
+          <div class="exp-header">
+            <div>
+              <div class="exp-kicker">
+                <span data-i18n="card_label_04">آزمایش ۰۴</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="cat_electro">الکتروشیمی</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="exp4_sim_label">مدل بصری آموزشی</span>
+              </div>
+              <h1 id="exp4-title" data-i18n="exp4_full_title">شبیه‌سازی الکترولیز آب</h1>
+            </div>
+            <div class="exp-header-actions">
+              <button type="button" class="btn-secondary btn-sm deep-dive-btn" data-exp="water-electrolysis" data-i18n="btn_lab_notes">جزوه علمی آزمایش</button>
+              <button type="button" class="btn-ghost btn-sm" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+            </div>
+          </div>
+
+          <div class="simulation-split">
+            <div class="stage-panel glass-panel">
+              <div class="stage-toolbar">
+                <span class="stage-label" data-i18n="exp4_stage_label">سلول الکترولیز مجازی (مدل هافمن)</span>
+                <span id="elx-status-label" class="rx-safety-tag ltr-isolate">Paused · 0.0 s</span>
+              </div>
+
+              <div class="electrolysis-canvas-wrap">
+                <canvas id="electrolysis-canvas" width="640" height="360" aria-label="شبیه‌سازی الکترولیز آب و جمع‌آوری گازهای هیدروژن و اکسیژن"></canvas>
+              </div>
+
+              <div class="equation-banner">
+                <span class="metric-caption" data-i18n="exp4_eq_caption">معادله موازنه‌شده تجزیه آب</span>
+                <div class="equation-text">2H₂O(l) → 2H₂(g) + O₂(g)</div>
+              </div>
+            </div>
+
+            <div class="controls-panel glass-panel">
+              <h2 data-i18n="exp4_controls_title">کنترل توان و حجم گازها</h2>
+              <p class="panel-hint" data-i18n="exp4_controls_hint">منبع تغذیه شبیه‌سازی‌شده را روشن کنید تا تشکیل حباب‌های گاز روی کاتد (−) و آند (+) را ببینید.</p>
+
+              <div class="telemetry-trio">
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="elx_h2_label">هیدروژن (H₂) · کاتد</span>
+                  <strong id="elx-h2-vol" class="tele-val tabular ltr-isolate">0.0 mL</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="elx_o2_label">اکسیژن (O₂) · آند</span>
+                  <strong id="elx-o2-vol" class="tele-val tabular ltr-isolate">0.0 mL</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="elx_ratio_label">نسبت حجم (H₂ : O₂)</span>
+                  <strong id="elx-ratio-val" class="tele-val tabular ltr-isolate">2 : 1</strong>
+                </div>
+              </div>
+
+              <div class="slider-control">
+                <div class="slider-head">
+                  <label for="elx-voltage-slider" data-i18n="elx_voltage_label">ولتاژ شبیه‌سازی‌شده DC</label>
+                  <strong id="elx-voltage-display" class="tabular ltr-isolate">6 V</strong>
+                </div>
+                <input type="range" id="elx-voltage-slider" min="2" max="12" step="1" value="6" />
+              </div>
+
+              <div class="half-reactions-box">
+                <div>
+                  <strong data-i18n="elx_cathode_title">کاهش در کاتد (−):</strong>
+                  <span>4H₂O + 4e⁻ → 2H₂(g)↑ + 4OH⁻</span>
+                </div>
+                <div>
+                  <strong data-i18n="elx_anode_title">اکسایش در آند (+):</strong>
+                  <span>2H₂O → O₂(g)↑ + 4H⁺ + 4e⁻</span>
+                </div>
+              </div>
+
+              <div class="live-explanation-box">
+                <h4 data-i18n="elx_summary_title">خلاصه فرآیند</h4>
+                <p id="elx-process-text" data-i18n="elx_process_body">انرژی الکتریکی یک واکنش غیرخودبه‌خودی را پیش می‌برد و مولکول‌های آب را می‌شکند. چون در هر مولکول آب دو اتم هیدروژن به ازای یک اتم اکسیژن وجود دارد، حجم گاز هیدروژن دو برابر اکسیژن جمع می‌شود.</p>
+              </div>
+
+              <div class="control-actions">
+                <button type="button" id="elx-play-btn" class="btn-primary">شروع الکترولیز</button>
+                <button type="button" id="elx-reset-btn" class="btn-secondary" data-i18n="btn_reset_cell">بازنشانی سلول</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-grid">
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_objective">هدف آزمایش</h3>
+              <p data-i18n="exp4_obj">مشاهده تجزیه آب مایع به گازهای هیدروژن و اکسیژن با انرژی الکتریکی و تایید نسبت استوکیومتری ۲ به ۱ حجم گازها.</p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_explanation">توضیح علمی</h3>
+              <p data-i18n="exp4_sci">در کاتد منفی، الکترون‌ها سبب تولید گاز H₂ می‌شوند و در آند مثبت، اکسایش آب گاز O₂ آزاد می‌کند. طبق قانون آووگادرو، مول‌های برابر گاز در دما و فشار یکسان حجم برابری اشغال می‌کنند.</p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_result">نتیجه مشاهده‌شده</h3>
+              <p id="elx-edu-result"></p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_conclusion">نتیجه‌گیری</h3>
+              <p data-i18n="exp4_conc">نسبت حجمی ۲ به ۱ گازها مستقیماً فرمول شیمیایی آب (H₂O) را تایید می‌کند: دو بخش هیدروژن به ازای یک بخش اکسیژن.</p>
+            </div>
+            <div class="edu-card glass-panel edu-card--wide">
+              <h3 data-i18n="edu_fact">نکته علمی جالب</h3>
+              <p data-i18n="exp4_fact">ایستگاه فضایی بین‌المللی از الکترولیز آب با برق پنل‌های خورشیدی برای تولید اکسیژن تنفسی فضانوردان در مدار زمین استفاده می‌کند.</p>
+            </div>
+          </div>
+
+          <div class="exp-footer-nav">
+            <button type="button" class="btn-secondary" data-nav="reaction-observer" data-i18n="nav_prev_rx">قبلی: مشاهده‌گر واکنش</button>
+            <button type="button" class="btn-primary" data-nav="molecule-builder" data-i18n="nav_next_mol">بعدی: سازنده مولکول سه‌بعدی</button>
+          </div>
+        </section>
+
+        <!-- VIEW 5: EXPERIMENT 5 - 3D MOLECULE BUILDER -->
+        <section id="view-molecule-builder" class="lab-view" aria-labelledby="exp5-title" hidden>
+          <div class="exp-header">
+            <div>
+              <div class="exp-kicker">
+                <span data-i18n="card_label_05">آزمایش ۰۵</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="cat_geometry_vsepr">هندسه مولکولی و VSEPR</span>
+              </div>
+              <h1 id="exp5-title" data-i18n="exp5_full_title">سازنده و نمایشگر سه‌بعدی مولکول</h1>
+            </div>
+            <div class="exp-header-actions">
+              <button type="button" class="btn-secondary btn-sm deep-dive-btn" data-exp="molecule-builder" data-i18n="btn_lab_notes">جزوه علمی آزمایش</button>
+              <button type="button" class="btn-ghost btn-sm" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+            </div>
+          </div>
+
+          <div class="simulation-split">
+            <div class="stage-panel glass-panel">
+              <div class="stage-toolbar">
+                <span class="stage-label" data-i18n="exp5_stage_label">نمای سه‌بعدی تعاملی · برای چرخش بکشید</span>
+                <div class="viewport-controls">
+                  <button type="button" id="mol-zoom-out" class="btn-ghost btn-sm" aria-label="کوچک‌نمایی">−</button>
+                  <span id="mol-zoom-label" class="zoom-readout tabular ltr-isolate">100%</span>
+                  <button type="button" id="mol-zoom-in" class="btn-ghost btn-sm" aria-label="بزرگ‌نمایی">+</button>
+                  <button type="button" id="mol-autorotate-btn" class="btn-ghost btn-sm active-toggle" aria-pressed="true"></button>
+                  <button type="button" id="mol-labels-btn" class="btn-ghost btn-sm active-toggle" aria-pressed="true"></button>
+                </div>
+              </div>
+
+              <div class="molecule-canvas-wrap">
+                <canvas id="molecule-canvas" width="640" height="400" aria-label="نمایشگر تعاملی سه‌بعدی مولکول"></canvas>
+                <div class="canvas-hint" data-i18n="mol_canvas_hint">با ماوس یا لمس بکشید تا بچرخد · برای بزرگ‌نمایی اسکرول یا از + / − استفاده کنید</div>
+              </div>
+
+              <div class="atom-color-legend" aria-label="راهنمای رنگ اتم‌ها">
+                <span class="legend-item"><i class="atom-dot atom-h"></i><span data-i18n="atom_h">هیدروژن (H)</span></span>
+                <span class="legend-item"><i class="atom-dot atom-c"></i><span data-i18n="atom_c">کربن (C)</span></span>
+                <span class="legend-item"><i class="atom-dot atom-o"></i><span data-i18n="atom_o">اکسیژن (O)</span></span>
+                <span class="legend-item"><i class="atom-dot atom-n"></i><span data-i18n="atom_n">نیتروژن (N)</span></span>
+              </div>
+            </div>
+
+            <div class="controls-panel glass-panel">
+              <h2 data-i18n="mol_select_title">انتخاب مولکول پیش‌فرض</h2>
+              <p class="panel-hint" data-i18n="mol_select_hint">ساختارها را تغییر دهید تا هندسه سه‌بعدی، زاویه پیوند و تعداد اتم‌ها را بررسی کنید.</p>
+
+              <div class="molecule-selector-grid" id="mol-selector-grid">
+                <button type="button" class="mol-btn active" data-molecule="H2O">
+                  <strong data-i18n="mol_name_H2O">آب</strong>
+                  <span class="mol-btn-formula ltr-isolate">H₂O</span>
+                </button>
+                <button type="button" class="mol-btn" data-molecule="CO2">
+                  <strong data-i18n="mol_name_CO2">کربن دی‌اکسید</strong>
+                  <span class="mol-btn-formula ltr-isolate">CO₂</span>
+                </button>
+                <button type="button" class="mol-btn" data-molecule="CH4">
+                  <strong data-i18n="mol_name_CH4">متان</strong>
+                  <span class="mol-btn-formula ltr-isolate">CH₄</span>
+                </button>
+                <button type="button" class="mol-btn" data-molecule="NH3">
+                  <strong data-i18n="mol_name_NH3">آمونیاک</strong>
+                  <span class="mol-btn-formula ltr-isolate">NH₃</span>
+                </button>
+                <button type="button" class="mol-btn" data-molecule="C2H5OH">
+                  <strong data-i18n="mol_name_C2H5OH">اتانول</strong>
+                  <span class="mol-btn-formula ltr-isolate">C₂H₅OH</span>
+                </button>
+              </div>
+
+              <div class="telemetry-trio">
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="mol_formula_cap">فرمول</span>
+                  <strong id="mol-formula" class="tele-val ltr-isolate">H₂O</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="mol_atoms_cap">تعداد اتم‌ها</span>
+                  <strong id="mol-atoms-count" class="tele-val tabular ltr-isolate">3</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="mol_bonds_cap">تعداد پیوندها</span>
+                  <strong id="mol-bonds-count" class="tele-val tabular ltr-isolate">2</strong>
+                </div>
+              </div>
+
+              <div class="geometry-meta-box">
+                <div><strong data-i18n="mol_geom_label">شکل هندسی:</strong> <span id="mol-geometry"></span></div>
+                <div><strong data-i18n="mol_angle_label">زاویه پیوند:</strong> <span id="mol-angle" class="tabular ltr-isolate">104.5°</span></div>
+              </div>
+
+              <div class="live-explanation-box">
+                <h4 data-i18n="mol_struct_title">توضیح ساختار مولکولی</h4>
+                <p id="mol-explanation"></p>
+              </div>
+
+              <div class="control-actions">
+                <button type="button" id="mol-reset-btn" class="btn-secondary" data-i18n="btn_reset_camera">بازنشانی زاویه دید</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-grid">
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_objective">هدف آزمایش</h3>
+              <p data-i18n="exp5_obj">مشاهده سه‌بعدی مولکول‌ها و درک نحوه تعیین زاویه پیوند و شکل کلی مولکول بر اساس دافعه جفت الکترون‌ها.</p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_explanation">توضیح علمی</h3>
+              <p data-i18n="exp5_sci">بر اساس نظریه VSEPR (دافعه جفت الکترون‌های لایه ظرفیت)، الکترون‌های اطراف اتم مرکزی طوری در فضای سه‌بعدی چیده می‌شوند که کمترین دافعه را داشته باشند.</p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_result">نتیجه مشاهده‌شده</h3>
+              <p id="mol-edu-result"></p>
+            </div>
+            <div class="edu-card glass-panel">
+              <h3 data-i18n="edu_conclusion">نتیجه‌گیری</h3>
+              <p data-i18n="exp5_conc">حتی مولکول‌هایی با تعداد اتم برابر—مانند CO₂ خطی و H₂O خمیده—به دلیل وجود جفت الکترون‌های ناپیوندی، شکل و خواص فیزیکی کاملاً متفاوتی دارند.</p>
+            </div>
+            <div class="edu-card glass-panel edu-card--wide">
+              <h3 data-i18n="edu_fact">نکته علمی جالب</h3>
+              <p data-i18n="exp5_fact">تقارن چهاروجهی دقیق متان (۱۰۹٫۵ درجه) گشتاور دوقطبی پیوندها را خنثی کرده و CH₄ را به گازی ناقطبی تبدیل می‌کند، در حالی که H₂O خمیده بشدت قطبی و در دمای اتاق مایع است.</p>
+            </div>
+          </div>
+
+          <div class="exp-footer-nav">
+            <button type="button" class="btn-secondary" data-nav="water-electrolysis" data-i18n="nav_prev_elx">قبلی: الکترولیز آب</button>
+            <button type="button" class="btn-primary" data-nav="dashboard" data-i18n="nav_return_dash">بازگشت به داشبورد</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Scientific Deep-Dive / Guide Modal -->
+    <div id="lab-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-card glass-panel">
+        <div class="modal-header">
+          <h2 id="modal-title">مرجع علمی</h2>
+          <button type="button" id="modal-close-btn" class="icon-btn" aria-label="بستن پنجره">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" id="modal-ok-btn" class="btn-primary btn-sm" data-i18n="btn_close_notes">بستن جزوه</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+      <div class="modal-card modal-card--sm glass-panel">
+        <div class="modal-header">
+          <h2 id="confirm-title" data-i18n="confirm_title">بازنشانی پیشرفت آزمایشگاه؟</h2>
+          <button type="button" id="confirm-close-btn" class="icon-btn" aria-label="انصراف">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-message" data-i18n="confirm_msg">با این کار تمام آزمایش‌های تکمیل‌شده و گزارش فعالیت‌های ذخیره‌شده در این مرورگر پاک می‌شوند.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="confirm-cancel-btn" class="btn-secondary btn-sm" data-i18n="btn_cancel">انصراف</button>
+          <button type="button" id="confirm-accept-btn" class="btn-danger btn-sm" data-i18n="btn_confirm_reset">بازنشانی کامل</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
