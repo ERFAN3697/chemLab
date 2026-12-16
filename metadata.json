@@ -2,5 +2,7 @@
   "name": "VIRTUAL CHEM LAB",
   "description": "An interactive virtual chemistry laboratory featuring pH detection, periodic table element combining, chemical reaction simulations, water electrolysis, and a 3D molecule viewer.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
