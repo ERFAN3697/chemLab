@@ -140,6 +140,22 @@
             <span class="nav-dot" aria-hidden="true"></span>
             <span class="nav-label" data-i18n="exp_name_flame_test">آزمون شعله</span>
           </button>
+          <button type="button" class="nav-item" data-nav="equation-balancer">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label" data-i18n="exp_name_equation_balancer">موازنه معادله‌های شیمیایی</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="endo-exo">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label" data-i18n="exp_name_endo_exo">واکنش‌های گرماده و گرماگیر</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="temp-rate">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label" data-i18n="exp_name_temp_rate">تأثیر دما بر سرعت واکنش</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="rate-factors">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-label" data-i18n="exp_name_rate_factors">عوامل مؤثر بر سرعت واکنش</span>
+          </button>
         </nav>
 
         <div class="sidebar-footer">
@@ -336,12 +352,108 @@
                 <button type="button" class="btn-secondary btn-sm" data-nav="flame-test" data-i18n="btn_open_short">ورود</button>
               </div>
             </article>
+
+            <!-- Card: Equation Balancer -->
+            <article class="experiment-card glass-panel" data-experiment="equation-balancer" tabindex="0">
+              <div class="card-head-row">
+                <div class="card-meta">
+                  <span data-i18n="cat_stoichiometry">استوکیومتری و موازنه</span>
+                </div>
+                <div class="card-schematic" aria-hidden="true">
+                  <svg viewBox="0 0 44 32" width="44" height="32" fill="none">
+                    <line x1="22" y1="6" x2="22" y2="26" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="16" y1="26" x2="28" y2="26" stroke="#64748b" stroke-width="2" stroke-linecap="round" />
+                    <line x1="9" y1="12" x2="35" y2="12" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M9 12L6 19H12L9 12Z" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.2" />
+                    <path d="M35 12L32 19H38L35 12Z" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.2" />
+                    <circle cx="22" cy="12" r="2.2" fill="#eef2f6" />
+                  </svg>
+                </div>
+              </div>
+              <h3 data-i18n="exp_name_equation_balancer">موازنه معادله‌های شیمیایی</h3>
+              <p data-i18n="card_desc_eq_bal">تنظیم ضرایب استوکیومتری و بررسی لحظه‌ای شمار اتم‌ها در دو سوی واکنش.</p>
+              <div class="card-footer">
+                <span class="card-open-cue" data-i18n="btn_start_exp">شروع آزمایش</span>
+                <button type="button" class="btn-secondary btn-sm" data-nav="equation-balancer" data-i18n="btn_open_short">ورود</button>
+              </div>
+            </article>
+
+            <!-- Card: Exothermic & Endothermic -->
+            <article class="experiment-card glass-panel" data-experiment="endo-exo" tabindex="0">
+              <div class="card-head-row">
+                <div class="card-meta">
+                  <span data-i18n="cat_thermo">ترمودینامیک و انرژی</span>
+                </div>
+                <div class="card-schematic" aria-hidden="true">
+                  <svg viewBox="0 0 44 32" width="44" height="32" fill="none">
+                    <path d="M6 12H13C16 12 17 6 20 6C23 6 25 22 29 22H38" stroke="#fb7185" stroke-width="2" stroke-linecap="round" />
+                    <line x1="6" y1="24" x2="38" y2="24" stroke="#475569" stroke-width="1.2" stroke-dasharray="2 2" />
+                    <path d="M34 12V22M34 22L31.5 19.5M34 22L36.5 19.5" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+              <h3 data-i18n="exp_name_endo_exo">واکنش‌های گرماده و گرماگیر</h3>
+              <p data-i18n="card_desc_endo_exo">مشاهده تغییر دمای محلول و نمودار آنتالپی در واکنش‌های گرماده و گرماگیر.</p>
+              <div class="card-footer">
+                <span class="card-open-cue" data-i18n="btn_start_exp">شروع آزمایش</span>
+                <button type="button" class="btn-secondary btn-sm" data-nav="endo-exo" data-i18n="btn_open_short">ورود</button>
+              </div>
+            </article>
+
+            <!-- Card: Temperature & Reaction Rate -->
+            <article class="experiment-card glass-panel" data-experiment="temp-rate" tabindex="0">
+              <div class="card-head-row">
+                <div class="card-meta">
+                  <span data-i18n="cat_rate_temp">سینتیک و دمای واکنش</span>
+                </div>
+                <div class="card-schematic" aria-hidden="true">
+                  <svg viewBox="0 0 44 32" width="44" height="32" fill="none">
+                    <rect x="8" y="6" width="6" height="16" rx="3" stroke="#94a3b8" stroke-width="1.5" />
+                    <circle cx="11" cy="24" r="4" fill="#fb7185" />
+                    <line x1="11" y1="13" x2="11" y2="24" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="24" cy="11" r="2.2" fill="#38bdf8" />
+                    <circle cx="33" cy="19" r="2.2" fill="#fbbf24" />
+                    <path d="M26.5 13L30.5 16.5" stroke="#eef2f6" stroke-width="1.3" stroke-dasharray="2 2" />
+                    <circle cx="31" cy="10" r="1.8" fill="#34d399" />
+                  </svg>
+                </div>
+              </div>
+              <h3 data-i18n="exp_name_temp_rate">تأثیر دما بر سرعت واکنش</h3>
+              <p data-i18n="card_desc_temp_rate">شبیه‌سازی نظریه برخورد ذرات، انرژی جنبشی و نمودار سرعت با تغییر دما.</p>
+              <div class="card-footer">
+                <span class="card-open-cue" data-i18n="btn_start_exp">شروع آزمایش</span>
+                <button type="button" class="btn-secondary btn-sm" data-nav="temp-rate" data-i18n="btn_open_short">ورود</button>
+              </div>
+            </article>
+
+            <!-- Card: Factors Affecting Reaction Rate -->
+            <article class="experiment-card glass-panel" data-experiment="rate-factors" tabindex="0">
+              <div class="card-head-row">
+                <div class="card-meta">
+                  <span data-i18n="cat_rate_factors">سینتیک شیمیایی</span>
+                </div>
+                <div class="card-schematic" aria-hidden="true">
+                  <svg viewBox="0 0 44 32" width="44" height="32" fill="none">
+                    <path d="M7 25C10 25 12 9 20 8C26 7.5 31 7.2 37 7" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+                    <path d="M7 25C13 24.5 19 18 25 14C30 11 33 9.5 37 8.5" stroke="#64748b" stroke-width="1.6" stroke-dasharray="2.5 2.5" stroke-linecap="round" />
+                    <line x1="7" y1="25" x2="37" y2="25" stroke="#475569" stroke-width="1.3" />
+                    <line x1="7" y1="6" x2="7" y2="25" stroke="#475569" stroke-width="1.3" />
+                  </svg>
+                </div>
+              </div>
+              <h3 data-i18n="exp_name_rate_factors">عوامل مؤثر بر سرعت واکنش</h3>
+              <p data-i18n="card_desc_rate_factors">بررسی تعاملی اثر غلظت، سطح تماس، دما و کاتالیزور روی سرعت واکنش.</p>
+              <div class="card-footer">
+                <span class="card-open-cue" data-i18n="btn_start_exp">شروع آزمایش</span>
+                <button type="button" class="btn-secondary btn-sm" data-nav="rate-factors" data-i18n="btn_open_short">ورود</button>
+              </div>
+            </article>
           </div>
 
           <!-- Quiet Laboratory Specification Bar -->
           <div class="lab-spec-bar" aria-label="مشخصات آزمایشگاه">
             <div class="spec-item">
-              <strong class="spec-val tabular ltr-isolate" id="stat-total-experiments">6</strong>
+              <strong class="spec-val tabular ltr-isolate" id="stat-total-experiments">10</strong>
               <span class="spec-label" data-i18n="stat_total_detail">ماژول تعاملی</span>
             </div>
             <div class="spec-item">
@@ -1243,6 +1355,524 @@
               <div class="notebook-block">
                 <h3 data-i18n="edu_fact">نکته علمی جالب</h3>
                 <p data-i18n="exp6_fact"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-footer-nav">
+            <button type="button" class="btn-secondary" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+          </div>
+        </section>
+
+        <!-- VIEW 7: CHEMICAL EQUATION BALANCER -->
+        <section id="view-equation-balancer" class="lab-view" aria-labelledby="eqb-title" hidden>
+          <div class="exp-header">
+            <div>
+              <div class="exp-kicker">
+                <span data-i18n="cat_stoichiometry">استوکیومتری و موازنه</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="eqb_sim_label">قانون پایستگی جرم لاووازیه</span>
+              </div>
+              <h1 id="eqb-title" data-i18n="eqb_full_title">نرم‌افزار موازنه معادله‌های شیمیایی</h1>
+            </div>
+            <div class="exp-header-actions">
+              <button type="button" class="btn-secondary btn-sm deep-dive-btn" data-exp="equation-balancer" data-i18n="btn_lab_notes">جزوه علمی آزمایش</button>
+              <button type="button" class="btn-ghost btn-sm" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+            </div>
+          </div>
+
+          <div class="simulation-split">
+            <div class="stage-panel glass-panel">
+              <div class="stage-toolbar">
+                <span class="stage-label" id="eqb-type-label"></span>
+                <span id="eqb-status-badge" class="compound-status"></span>
+              </div>
+
+              <div class="eqb-workbench">
+                <div id="eqb-equation-stage" class="eqb-equation-stage" dir="ltr" aria-label="معادله شیمیایی با کنترل ضرایب"></div>
+
+                <div class="eqb-visual-scale">
+                  <div class="eqb-side-box">
+                    <span class="metric-caption" data-i18n="eqb_reactants_side">واکنش‌دهنده‌ها (سمت چپ)</span>
+                    <div id="eqb-left-atoms" class="eqb-atoms-tray" dir="ltr"></div>
+                  </div>
+                  <div class="eqb-scale-indicator" id="eqb-scale-indicator" aria-live="polite">≠</div>
+                  <div class="eqb-side-box">
+                    <span class="metric-caption" data-i18n="eqb_products_side">فرآورده‌ها (سمت راست)</span>
+                    <div id="eqb-right-atoms" class="eqb-atoms-tray" dir="ltr"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="eqb-table-wrap">
+                <table class="eqb-balance-table" aria-label="مقایسه شمار اتم‌ها">
+                  <thead>
+                    <tr>
+                      <th data-i18n="eqb_col_el">عنصر</th>
+                      <th data-i18n="eqb_col_left">سمت چپ</th>
+                      <th data-i18n="eqb_col_ratio">تراز اتمی</th>
+                      <th data-i18n="eqb_col_right">سمت راست</th>
+                      <th data-i18n="eqb_col_state">وضعیت</th>
+                    </tr>
+                  </thead>
+                  <tbody id="eqb-balance-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="live-explanation-box">
+                <h4 data-i18n="eqb_hint_title">راهنمای موازنه</h4>
+                <p id="eqb-feedback-text"></p>
+              </div>
+            </div>
+
+            <div class="controls-panel glass-panel">
+              <h2 data-i18n="eqb_select_title">انتخاب معادله تمرین</h2>
+              <p class="panel-hint" data-i18n="eqb_select_hint">ضرایب را طوری تنظیم کنید که شمار اتم‌های هر عنصر در دو طرف برابر شود.</p>
+
+              <div id="eqb-preset-list" class="eqb-preset-list"></div>
+
+              <div class="eqb-custom-box">
+                <label for="eqb-custom-input" class="metric-caption" data-i18n="eqb_custom_label">یا معادله دلخواه خود را وارد کنید:</label>
+                <div class="eqb-custom-row">
+                  <input
+                    type="text"
+                    id="eqb-custom-input"
+                    class="ptable-search-input ltr-isolate"
+                    dir="ltr"
+                    placeholder="e.g. Al + Cl2 -> AlCl3"
+                    aria-label="Custom chemical equation"
+                  />
+                  <button type="button" id="eqb-load-custom-btn" class="btn-secondary btn-sm" data-i18n="eqb_load_btn">بارگذاری</button>
+                </div>
+                <p class="eqb-custom-hint" data-i18n="eqb_custom_hint">فرمت نمونه: H2 + O2 -> H2O یا Ca(OH)2 + HCl -> CaCl2 + H2O</p>
+              </div>
+
+              <div class="control-actions">
+                <button type="button" id="eqb-check-btn" class="btn-primary" data-i18n="eqb_btn_check">بررسی موازنه</button>
+                <button type="button" id="eqb-hint-btn" class="btn-secondary" data-i18n="eqb_btn_hint">راهنما</button>
+                <button type="button" id="eqb-auto-btn" class="btn-secondary" data-i18n="eqb_btn_auto">موازنه خودکار</button>
+                <button type="button" id="eqb-reset-btn" class="btn-ghost" data-i18n="eqb_btn_reset">بازنشانی ضرایب</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-notebook">
+            <div class="notebook-col">
+              <div class="notebook-block notebook-result">
+                <h3 data-i18n="edu_result">نتیجه مشاهده‌شده</h3>
+                <p id="eqb-edu-result"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_objective">هدف آزمایش</h3>
+                <p data-i18n="eqb_obj"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_explanation">توضیح علمی</h3>
+                <p data-i18n="eqb_sci"></p>
+              </div>
+            </div>
+            <div class="notebook-col">
+              <div class="notebook-block">
+                <h3 data-i18n="edu_conclusion">نتیجه‌گیری</h3>
+                <p data-i18n="eqb_conc"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_fact">نکته علمی جالب</h3>
+                <p data-i18n="eqb_fact"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-footer-nav">
+            <button type="button" class="btn-secondary" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+          </div>
+        </section>
+
+        <!-- VIEW 8: EXOTHERMIC & ENDOTHERMIC SIMULATOR -->
+        <section id="view-endo-exo" class="lab-view" aria-labelledby="ee-title" hidden>
+          <div class="exp-header">
+            <div>
+              <div class="exp-kicker">
+                <span data-i18n="cat_thermo">ترمودینامیک و انرژی</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="ee_sim_label">شبیه‌سازی آنتالپی (ΔH) و تغییر دما</span>
+              </div>
+              <h1 id="ee-title" data-i18n="ee_full_title">شبیه‌ساز واکنش‌های گرماده و گرماگیر</h1>
+            </div>
+            <div class="exp-header-actions">
+              <button type="button" class="btn-secondary btn-sm deep-dive-btn" data-exp="endo-exo" data-i18n="btn_lab_notes">جزوه علمی آزمایش</button>
+              <button type="button" class="btn-ghost btn-sm" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+            </div>
+          </div>
+
+          <div class="simulation-split">
+            <div class="stage-panel glass-panel">
+              <div class="stage-toolbar">
+                <span class="stage-label" id="ee-stage-label" data-i18n="ee_stage_label">کالری‌متر و نمودار انرژی پتانسیل</span>
+                <span id="ee-type-badge" class="compound-status"></span>
+              </div>
+
+              <div class="reaction-canvas-wrap">
+                <canvas id="ee-canvas" width="640" height="360" aria-label="شبیه‌سازی کالری‌متر و نمودار آنتالپی واکنش گرماده و گرماگیر"></canvas>
+              </div>
+
+              <div class="equation-banner">
+                <span class="metric-caption" data-i18n="rx_eq_caption">معادله موازنه‌شده واکنش</span>
+                <div id="ee-equation" class="equation-text"></div>
+              </div>
+
+              <div class="telemetry-trio">
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="ee_temp_cap">دمای محلول (T)</span>
+                  <strong id="ee-temp-val" class="tele-val tabular ltr-isolate">25.0 °C</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="ee_dh_cap">تغییر آنتالپی (ΔH)</span>
+                  <strong id="ee-dh-val" class="tele-val tabular ltr-isolate">-57 kJ/mol</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="ee_heat_flow_cap">جهت جریان گرما</span>
+                  <strong id="ee-flow-val" class="tele-val"></strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel glass-panel">
+              <h2 data-i18n="ee_select_title">انتخاب واکنش گرمایی</h2>
+              <p class="panel-hint" data-i18n="ee_select_hint">یک واکنش انتخاب کنید تا جهت انتقال گرما و نمودار انرژی آن را ببینید.</p>
+
+              <div id="ee-reaction-list" class="reaction-selector-list"></div>
+
+              <div class="slider-control">
+                <div class="slider-head">
+                  <label for="ee-init-temp" data-i18n="ee_init_temp_label">دمای اولیه محیط</label>
+                  <strong id="ee-init-temp-disp" class="tabular ltr-isolate">25 °C</strong>
+                </div>
+                <input type="range" id="ee-init-temp" min="15" max="40" step="1" value="25" />
+              </div>
+
+              <div class="slider-control">
+                <div class="slider-head">
+                  <label for="ee-amount-slider" data-i18n="ee_amount_label">مقدار واکنش‌دهنده</label>
+                  <strong id="ee-amount-disp" class="tabular ltr-isolate">1.0×</strong>
+                </div>
+                <input type="range" id="ee-amount-slider" min="0.5" max="2.0" step="0.25" value="1" />
+              </div>
+
+              <div class="live-explanation-box">
+                <h4 data-i18n="ee_energy_explain_title">تحلیل انرژی و پیوندها</h4>
+                <p id="ee-explanation"></p>
+              </div>
+
+              <div class="control-actions">
+                <button type="button" id="ee-start-btn" class="btn-primary" data-i18n="btn_start_rx">شروع واکنش</button>
+                <button type="button" id="ee-reset-btn" class="btn-secondary" data-i18n="btn_reset_vessel">بازنشانی ظرف</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-notebook">
+            <div class="notebook-col">
+              <div class="notebook-block notebook-result">
+                <h3 data-i18n="edu_result">نتیجه مشاهده‌شده</h3>
+                <p id="ee-edu-result"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_objective">هدف آزمایش</h3>
+                <p data-i18n="ee_obj"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_explanation">توضیح علمی</h3>
+                <p data-i18n="ee_sci"></p>
+              </div>
+            </div>
+            <div class="notebook-col">
+              <div class="notebook-block">
+                <h3 data-i18n="edu_conclusion">نتیجه‌گیری</h3>
+                <p data-i18n="ee_conc"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_fact">نکته علمی جالب</h3>
+                <p data-i18n="ee_fact"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-footer-nav">
+            <button type="button" class="btn-secondary" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+          </div>
+        </section>
+
+        <!-- VIEW 9: TEMPERATURE & REACTION RATE SIMULATION -->
+        <section id="view-temp-rate" class="lab-view" aria-labelledby="tr-title" hidden>
+          <div class="exp-header">
+            <div>
+              <div class="exp-kicker">
+                <span data-i18n="cat_rate_temp">سینتیک و دمای واکنش</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="tr_sim_label">مدل نظریه برخورد و معادله آرنیوس</span>
+              </div>
+              <h1 id="tr-title" data-i18n="tr_full_title">شبیه‌سازی تأثیر دما بر سرعت واکنش</h1>
+            </div>
+            <div class="exp-header-actions">
+              <button type="button" class="btn-secondary btn-sm deep-dive-btn" data-exp="temp-rate" data-i18n="btn_lab_notes">جزوه علمی آزمایش</button>
+              <button type="button" class="btn-ghost btn-sm" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+            </div>
+          </div>
+
+          <div class="simulation-split">
+            <div class="stage-panel glass-panel">
+              <div class="stage-toolbar">
+                <span class="stage-label" data-i18n="tr_stage_label">محفظه برخورد ذرات (A + B → C)</span>
+                <span id="tr-rate-badge" class="rx-safety-tag tabular ltr-isolate">1.0×</span>
+              </div>
+
+              <div class="reaction-canvas-wrap">
+                <canvas id="tr-canvas" width="640" height="310" aria-label="شبیه‌سازی حرکت ذرات و برخوردهای مؤثر بر اثر دما"></canvas>
+              </div>
+
+              <div class="atom-color-legend tr-legend">
+                <span class="legend-item"><i class="atom-dot tr-dot-a"></i><span data-i18n="tr_part_a">واکنش‌دهنده A</span></span>
+                <span class="legend-item"><i class="atom-dot tr-dot-b"></i><span data-i18n="tr_part_b">واکنش‌دهنده B</span></span>
+                <span class="legend-item"><i class="atom-dot tr-dot-c"></i><span data-i18n="tr_part_c">فرآورده C</span></span>
+              </div>
+
+              <div class="reaction-canvas-wrap tr-graph-wrap">
+                <canvas id="tr-graph-canvas" width="640" height="190" aria-label="نمودار پیشرفت واکنش بر حسب زمان"></canvas>
+              </div>
+            </div>
+
+            <div class="controls-panel glass-panel">
+              <h2 data-i18n="tr_controls_title">کنترل دما و مشاهده برخوردها</h2>
+              <p class="panel-hint" data-i18n="tr_controls_hint">دما را تغییر دهید و ببینید چگونه سرعت ذرات و تعداد برخوردهای مؤثر دگرگون می‌شود.</p>
+
+              <div class="slider-control">
+                <div class="slider-head">
+                  <label for="tr-temp-slider" data-i18n="tr_temp_label">دمای محفظه</label>
+                  <div class="slider-readouts">
+                    <strong id="tr-temp-c" class="tabular ltr-isolate">25 °C</strong>
+                    <span class="muted-sep">·</span>
+                    <span id="tr-temp-k" class="tabular ltr-isolate">298 K</span>
+                  </div>
+                </div>
+                <input type="range" id="tr-temp-slider" min="10" max="100" step="1" value="25" />
+              </div>
+
+              <div class="tr-preset-row">
+                <button type="button" class="preset-chip tr-preset-btn" data-temp="15" data-i18n="tr_preset_cold">سرد (15°C)</button>
+                <button type="button" class="preset-chip tr-preset-btn active" data-temp="25" data-i18n="tr_preset_room">اتاق (25°C)</button>
+                <button type="button" class="preset-chip tr-preset-btn" data-temp="55" data-i18n="tr_preset_warm">گرم (55°C)</button>
+                <button type="button" class="preset-chip tr-preset-btn" data-temp="85" data-i18n="tr_preset_hot">داغ (85°C)</button>
+              </div>
+
+              <div class="telemetry-trio tr-telemetry">
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="tr_eff_cap">برخورد مؤثر</span>
+                  <strong id="tr-eff-count" class="tele-val tabular ltr-isolate">0</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="tr_total_cap">کل برخوردها</span>
+                  <strong id="tr-total-count" class="tele-val tabular ltr-isolate">0</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="tr_ke_cap">انرژی جنبشی نسبی</span>
+                  <strong id="tr-ke-val" class="tele-val tabular ltr-isolate">1.00×</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="tr_progress_cap">پیشرفت تبدیل</span>
+                  <strong id="tr-progress-val" class="tele-val tabular ltr-isolate">0%</strong>
+                </div>
+              </div>
+
+              <div class="tr-toggle-row">
+                <button type="button" id="tr-ref-toggle" class="btn-ghost btn-sm active-toggle" aria-pressed="true" data-i18n="tr_ref_toggle">منحنی مرجع 25°C: روشن</button>
+              </div>
+
+              <div class="live-explanation-box">
+                <h4 data-i18n="tr_explain_title">تحلیل برخورد مؤثر</h4>
+                <p id="tr-explanation"></p>
+              </div>
+
+              <div class="control-actions">
+                <button type="button" id="tr-play-btn" class="btn-primary" data-i18n="btn_start_sim">شروع شبیه‌سازی</button>
+                <button type="button" id="tr-reset-btn" class="btn-secondary" data-i18n="btn_reset_apparatus">بازنشانی دستگاه</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-notebook">
+            <div class="notebook-col">
+              <div class="notebook-block notebook-result">
+                <h3 data-i18n="edu_result">نتیجه مشاهده‌شده</h3>
+                <p id="tr-edu-result"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_objective">هدف آزمایش</h3>
+                <p data-i18n="tr_obj"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_explanation">توضیح علمی</h3>
+                <p data-i18n="tr_sci"></p>
+              </div>
+            </div>
+            <div class="notebook-col">
+              <div class="notebook-block">
+                <h3 data-i18n="edu_conclusion">نتیجه‌گیری</h3>
+                <p data-i18n="tr_conc"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_fact">نکته علمی جالب</h3>
+                <p data-i18n="tr_fact"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-footer-nav">
+            <button type="button" class="btn-secondary" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+          </div>
+        </section>
+
+        <!-- VIEW 10: FACTORS AFFECTING REACTION RATE -->
+        <section id="view-rate-factors" class="lab-view" aria-labelledby="rf-title" hidden>
+          <div class="exp-header">
+            <div>
+              <div class="exp-kicker">
+                <span data-i18n="cat_rate_factors">سینتیک شیمیایی</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="rf_sim_label">غلظت · سطح تماس · دما · کاتالیزور</span>
+              </div>
+              <h1 id="rf-title" data-i18n="rf_full_title">عوامل مؤثر بر سرعت واکنش‌های شیمیایی</h1>
+            </div>
+            <div class="exp-header-actions">
+              <button type="button" class="btn-secondary btn-sm deep-dive-btn" data-exp="rate-factors" data-i18n="btn_lab_notes">جزوه علمی آزمایش</button>
+              <button type="button" class="btn-ghost btn-sm" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
+            </div>
+          </div>
+
+          <div class="simulation-split">
+            <div class="stage-panel glass-panel">
+              <div class="stage-toolbar">
+                <span class="stage-label" data-i18n="rf_stage_label">ظرف واکنش و سرنگ جمع‌آوری گاز CO₂</span>
+                <div class="indicator-tabs" role="group" aria-label="حالت نمودار">
+                  <button type="button" id="rf-graph-mode-rate" class="seg-btn active" data-rf-gmode="rate" data-i18n="rf_tab_rate">حجم گاز − زمان</button>
+                  <button type="button" id="rf-graph-mode-ea" class="seg-btn" data-rf-gmode="ea" data-i18n="rf_tab_ea">نمودار انرژی (Ea)</button>
+                </div>
+              </div>
+
+              <div class="reaction-canvas-wrap">
+                <canvas id="rf-canvas" width="640" height="270" aria-label="شبیه‌سازی واکنش کلسیم کربنات با اسید هیدروکلریک و تولید گاز CO2"></canvas>
+              </div>
+
+              <div class="reaction-canvas-wrap tr-graph-wrap">
+                <canvas id="rf-graph-canvas" width="640" height="205" aria-label="نمودار مقایسه‌ای سرعت واکنش و انرژی فعال‌سازی"></canvas>
+              </div>
+
+              <div class="equation-banner">
+                <span class="metric-caption" data-i18n="rf_model_rx_cap">واکنش مدل آزمایشگاه</span>
+                <div class="equation-text">CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)↑</div>
+              </div>
+            </div>
+
+            <div class="controls-panel glass-panel">
+              <h2 data-i18n="rf_controls_title">تنظیم متغیرهای واکنش</h2>
+              <p class="panel-hint" data-i18n="rf_controls_hint">هر عامل را تغییر دهید و نمودار فعلی را با حالت پایه (خط‌چین) مقایسه کنید.</p>
+
+              <div class="rf-lesson-tabs" role="group" aria-label="تمرکز آموزشی">
+                <button type="button" class="preset-chip rf-focus-btn active" data-rf-focus="conc" data-i18n="rf_f_conc">غلظت</button>
+                <button type="button" class="preset-chip rf-focus-btn" data-rf-focus="surface" data-i18n="rf_f_surface">سطح تماس</button>
+                <button type="button" class="preset-chip rf-focus-btn" data-rf-focus="temp" data-i18n="rf_f_temp">دما</button>
+                <button type="button" class="preset-chip rf-focus-btn" data-rf-focus="catalyst" data-i18n="rf_f_catalyst">کاتالیزور</button>
+              </div>
+
+              <div class="slider-control">
+                <div class="slider-head">
+                  <label for="rf-conc-slider" data-i18n="rf_conc_label">غلظت اسید (HCl)</label>
+                  <strong id="rf-conc-disp" class="tabular ltr-isolate">1.0 M</strong>
+                </div>
+                <input type="range" id="rf-conc-slider" min="0.5" max="3.0" step="0.5" value="1.0" />
+              </div>
+
+              <div class="slider-control">
+                <div class="slider-head">
+                  <label data-i18n="rf_surface_label">سطح تماس ماده جامد (CaCO₃)</label>
+                </div>
+                <div class="indicator-tabs rf-surface-tabs" role="group" aria-label="اندازه ذرات">
+                  <button type="button" class="seg-btn active" data-rf-surface="chunk" data-i18n="rf_surf_chunk">تکه بزرگ</button>
+                  <button type="button" class="seg-btn" data-rf-surface="crushed" data-i18n="rf_surf_crushed">خردشده</button>
+                  <button type="button" class="seg-btn" data-rf-surface="powder" data-i18n="rf_surf_powder">پودر نرم</button>
+                </div>
+              </div>
+
+              <div class="slider-control">
+                <div class="slider-head">
+                  <label for="rf-temp-slider" data-i18n="rf_temp_label">دمای محلول</label>
+                  <strong id="rf-temp-disp" class="tabular ltr-isolate">25 °C</strong>
+                </div>
+                <input type="range" id="rf-temp-slider" min="10" max="75" step="5" value="25" />
+              </div>
+
+              <div class="slider-control rf-cat-row">
+                <div>
+                  <strong data-i18n="rf_cat_label">کاتالیزور مناسب</strong>
+                  <span class="rf-cat-sub" data-i18n="rf_cat_sub">کاهش انرژی فعال‌سازی (Ea)</span>
+                </div>
+                <button type="button" id="rf-cat-btn" class="btn-ghost btn-sm" aria-pressed="false" data-i18n="rf_cat_off">غیرفعال</button>
+              </div>
+
+              <div class="telemetry-trio tr-telemetry">
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="rf_rate_cap">سرعت نسبی</span>
+                  <strong id="rf-rate-val" class="tele-val tabular ltr-isolate">1.0×</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="rf_vol_cap">گاز CO₂ تولیدی</span>
+                  <strong id="rf-vol-val" class="tele-val tabular ltr-isolate">0.0 mL</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="rf_time_cap">زمان تخمینی اتمام</span>
+                  <strong id="rf-end-val" class="tele-val tabular ltr-isolate">24.0 s</strong>
+                </div>
+                <div class="tele-box">
+                  <span class="metric-caption" data-i18n="rf_ea_cap">انرژی فعال‌سازی</span>
+                  <strong id="rf-ea-val" class="tele-val tabular ltr-isolate">68 kJ</strong>
+                </div>
+              </div>
+
+              <div class="live-explanation-box">
+                <h4 id="rf-explain-title" data-i18n="rf_explain_title">اثر عامل انتخاب‌شده</h4>
+                <p id="rf-explanation"></p>
+              </div>
+
+              <div class="control-actions">
+                <button type="button" id="rf-start-btn" class="btn-primary" data-i18n="btn_start_rx">شروع واکنش</button>
+                <button type="button" id="rf-reset-btn" class="btn-secondary" data-i18n="rf_btn_reset">بازگشت به حالت پایه</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-notebook">
+            <div class="notebook-col">
+              <div class="notebook-block notebook-result">
+                <h3 data-i18n="edu_result">نتیجه مشاهده‌شده</h3>
+                <p id="rf-edu-result"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_objective">هدف آزمایش</h3>
+                <p data-i18n="rf_obj"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_explanation">توضیح علمی</h3>
+                <p data-i18n="rf_sci"></p>
+              </div>
+            </div>
+            <div class="notebook-col">
+              <div class="notebook-block">
+                <h3 data-i18n="edu_conclusion">نتیجه‌گیری</h3>
+                <p data-i18n="rf_conc"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_fact">نکته علمی جالب</h3>
+                <p data-i18n="rf_fact"></p>
               </div>
             </div>
           </div>

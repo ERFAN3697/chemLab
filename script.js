@@ -13,7 +13,11 @@
     'reaction-observer',
     'water-electrolysis',
     'molecule-builder',
-    'flame-test'
+    'flame-test',
+    'equation-balancer',
+    'endo-exo',
+    'temp-rate',
+    'rate-factors'
   ];
 
   /* ---------------------------------------------------------
@@ -33,6 +37,10 @@
       exp_name_water_electrolysis: 'الکترولیز آب',
       exp_name_molecule_builder: 'سازنده مولکول سه‌بعدی',
       exp_name_flame_test: 'آزمون شعله',
+      exp_name_equation_balancer: 'موازنه معادله‌های شیمیایی',
+      exp_name_endo_exo: 'واکنش‌های گرماده و گرماگیر',
+      exp_name_temp_rate: 'تأثیر دما بر سرعت واکنش',
+      exp_name_rate_factors: 'عوامل مؤثر بر سرعت واکنش',
       sound_on: 'جلوه‌های صوتی: روشن',
       sound_off: 'جلوه‌های صوتی: خاموش',
       sound_title_on: 'صدا: روشن',
@@ -68,6 +76,14 @@
       card_desc_04: 'تجزیه الکتریکی آب به هیدروژن و اکسیژن با نسبت حجمی ۲ به ۱.',
       card_desc_05: 'چرخش سه‌بعدی مولکول‌ها و بررسی هندسه و زاویه پیوندها.',
       card_desc_06: 'مشاهده رنگ شعله و طول موج نشری کاتیون‌های فلزی.',
+      cat_stoichiometry: 'استوکیومتری و موازنه',
+      cat_thermo: 'ترمودینامیک و انرژی',
+      cat_rate_temp: 'سینتیک و دمای واکنش',
+      cat_rate_factors: 'سینتیک شیمیایی',
+      card_desc_eq_bal: 'تنظیم ضرایب استوکیومتری و بررسی لحظه‌ای شمار اتم‌ها در دو سوی واکنش.',
+      card_desc_endo_exo: 'مشاهده تغییر دمای محلول و نمودار آنتالپی در واکنش‌های گرماده و گرماگیر.',
+      card_desc_temp_rate: 'شبیه‌سازی نظریه برخورد ذرات، انرژی جنبشی و نمودار سرعت با تغییر دما.',
+      card_desc_rate_factors: 'بررسی تعاملی اثر غلظت، سطح تماس، دما و کاتالیزور روی سرعت واکنش.',
       btn_start_exp: 'شروع آزمایش',
       btn_open_short: 'ورود',
       ptable_search_ph: 'جستجوی عنصر (مثلاً آهن، Fe، 26)...',
@@ -292,7 +308,118 @@
       aria_close_menu: 'بستن منو',
       aria_zoom_out: 'کوچک‌نمایی',
       aria_zoom_in: 'بزرگ‌نمایی',
-      aria_close_modal: 'بستن پنجره'
+      aria_close_modal: 'بستن پنجره',
+
+      /* Equation Balancer */
+      eqb_sim_label: 'قانون پایستگی جرم لاووازیه',
+      eqb_full_title: 'نرم‌افزار موازنه معادله‌های شیمیایی',
+      eqb_reactants_side: 'واکنش‌دهنده‌ها (سمت چپ)',
+      eqb_products_side: 'فرآورده‌ها (سمت راست)',
+      eqb_col_el: 'عنصر',
+      eqb_col_left: 'سمت چپ',
+      eqb_col_ratio: 'تراز اتمی',
+      eqb_col_right: 'سمت راست',
+      eqb_col_state: 'وضعیت',
+      eqb_hint_title: 'راهنمای موازنه',
+      eqb_select_title: 'انتخاب معادله تمرین',
+      eqb_select_hint: 'ضرایب را طوری تنظیم کنید که شمار اتم‌های هر عنصر در دو طرف برابر شود.',
+      eqb_custom_label: 'یا معادله دلخواه خود را وارد کنید:',
+      eqb_load_btn: 'بارگذاری',
+      eqb_custom_hint: 'فرمت نمونه: H2 + O2 -> H2O یا Ca(OH)2 + HCl -> CaCl2 + H2O',
+      eqb_btn_check: 'بررسی موازنه',
+      eqb_btn_hint: 'راهنما',
+      eqb_btn_auto: 'موازنه خودکار',
+      eqb_btn_reset: 'بازنشانی ضرایب',
+      eqb_status_balanced: 'موازنه است ✓',
+      eqb_status_unbalanced: 'نیاز به موازنه',
+      eqb_obj: 'تمرین تنظیم ضرایب استوکیومتری و برقراری قانون پایستگی جرم در معادله‌های شیمیایی.',
+      eqb_sci: 'در هر واکنش شیمیایی اتم‌ها ساخته یا نابود نمی‌شوند؛ بنابراین شمار اتم‌های هر عنصر در دو سوی معادله باید برابر باشد.',
+      eqb_conc: 'برای موازنه فقط ضرایب پشت فرمول تغییر می‌کنند و زیروندهای داخل فرمول شیمیایی ثابت می‌مانند.',
+      eqb_fact: 'روش جبری حل دستگاه معادلات خطی می‌تواند هر معادله شیمیایی معتبر را با ساده‌ترین نسبت صحیح موازنه کند.',
+
+      /* Endo / Exo */
+      ee_sim_label: 'شبیه‌سازی آنتالپی (ΔH) و تغییر دما',
+      ee_full_title: 'شبیه‌ساز واکنش‌های گرماده و گرماگیر',
+      ee_stage_label: 'کالری‌متر و نمودار انرژی پتانسیل',
+      ee_temp_cap: 'دمای محلول (T)',
+      ee_dh_cap: 'تغییر آنتالپی (ΔH)',
+      ee_heat_flow_cap: 'جهت جریان گرما',
+      ee_select_title: 'انتخاب واکنش گرمایی',
+      ee_select_hint: 'یک واکنش انتخاب کنید تا جهت انتقال گرما و نمودار انرژی آن را ببینید.',
+      ee_init_temp_label: 'دمای اولیه محیط',
+      ee_amount_label: 'مقدار واکنش‌دهنده',
+      ee_energy_explain_title: 'تحلیل انرژی و پیوندها',
+      ee_type_exo: 'گرماده (Exothermic)',
+      ee_type_endo: 'گرماگیر (Endothermic)',
+      ee_flow_exo: 'به محیط (دما ↑)',
+      ee_flow_endo: 'از محیط (دما ↓)',
+      ee_obj: 'مقایسه جریان گرما، تغییر دمای محیط و نمودار انرژی در واکنش‌های گرماده و گرماگیر.',
+      ee_sci: 'اگر انرژی آزادشده از تشکیل پیوندهای جدید بیشتر از انرژی لازم برای شکستن پیوندها باشد، واکنش گرماده (ΔH < 0) است و برعکس.',
+      ee_conc: 'در واکنش گرماده سطح انرژی فرآورده‌ها پایین‌تر از واکنش‌دهنده‌هاست و دمای محیط بالا می‌رود؛ در گرماگیر برعکس.',
+      ee_fact: 'کیسه‌های سرد امدادی از انحلال گرماگیر آمونیوم نیترات در آب برای کاهش سریع دما استفاده می‌کنند.',
+
+      /* Temp & Rate */
+      tr_sim_label: 'مدل نظریه برخورد و معادله آرنیوس',
+      tr_full_title: 'شبیه‌سازی تأثیر دما بر سرعت واکنش',
+      tr_stage_label: 'محفظه برخورد ذرات (A + B → C)',
+      tr_part_a: 'واکنش‌دهنده A',
+      tr_part_b: 'واکنش‌دهنده B',
+      tr_part_c: 'فرآورده C',
+      tr_controls_title: 'کنترل دما و مشاهده برخوردها',
+      tr_controls_hint: 'دما را تغییر دهید و ببینید چگونه سرعت ذرات و تعداد برخوردهای مؤثر دگرگون می‌شود.',
+      tr_temp_label: 'دمای محفظه',
+      tr_preset_cold: 'سرد (15°C)',
+      tr_preset_room: 'اتاق (25°C)',
+      tr_preset_warm: 'گرم (55°C)',
+      tr_preset_hot: 'داغ (85°C)',
+      tr_eff_cap: 'برخورد مؤثر',
+      tr_total_cap: 'کل برخوردها',
+      tr_ke_cap: 'انرژی جنبشی نسبی',
+      tr_progress_cap: 'پیشرفت تبدیل',
+      tr_ref_toggle_on: 'منحنی مرجع 25°C: روشن',
+      tr_ref_toggle_off: 'منحنی مرجع 25°C: خاموش',
+      tr_ref_toggle: 'منحنی مرجع 25°C: روشن',
+      tr_explain_title: 'تحلیل برخورد مؤثر',
+      btn_start_sim: 'شروع شبیه‌سازی',
+      btn_pause_sim: 'توقف موقت',
+      tr_obj: 'درک رابطه دما با انرژی جنبشی ذرات، فراوانی برخورد و سرعت واکنش‌های شیمیایی.',
+      tr_sci: 'افزایش دما سرعت حرکت ذرات و سهم ذرات دارای انرژی بیشتر از انرژی فعال‌سازی (Ea) را به‌طور نمایی افزایش می‌دهد.',
+      tr_conc: 'برخورد فقط زمانی به تولید فرآورده منجر می‌شود که انرژی برخورد کافی و جهت‌گیری مناسب باشد.',
+      tr_fact: 'در بسیاری از واکنش‌ها، افزایش تنها ۱۰ درجه سانتی‌گراد دما سرعت واکنش را تقریباً ۲ برابر می‌کند.',
+
+      /* Rate Factors */
+      rf_sim_label: 'غلظت · سطح تماس · دما · کاتالیزور',
+      rf_full_title: 'عوامل مؤثر بر سرعت واکنش‌های شیمیایی',
+      rf_stage_label: 'ظرف واکنش و سرنگ جمع‌آوری گاز CO₂',
+      rf_tab_rate: 'حجم گاز − زمان',
+      rf_tab_ea: 'نمودار انرژی (Ea)',
+      rf_model_rx_cap: 'واکنش مدل آزمایشگاه',
+      rf_controls_title: 'تنظیم متغیرهای واکنش',
+      rf_controls_hint: 'هر عامل را تغییر دهید و نمودار فعلی را با حالت پایه (خط‌چین) مقایسه کنید.',
+      rf_f_conc: 'غلظت',
+      rf_f_surface: 'سطح تماس',
+      rf_f_temp: 'دما',
+      rf_f_catalyst: 'کاتالیزور',
+      rf_conc_label: 'غلظت اسید (HCl)',
+      rf_surface_label: 'سطح تماس ماده جامد (CaCO₃)',
+      rf_surf_chunk: 'تکه بزرگ',
+      rf_surf_crushed: 'خردشده',
+      rf_surf_powder: 'پودر نرم',
+      rf_temp_label: 'دمای محلول',
+      rf_cat_label: 'کاتالیزور مناسب',
+      rf_cat_sub: 'کاهش انرژی فعال‌سازی (Ea)',
+      rf_cat_on: 'فعال',
+      rf_cat_off: 'غیرفعال',
+      rf_rate_cap: 'سرعت نسبی',
+      rf_vol_cap: 'گاز CO₂ تولیدی',
+      rf_time_cap: 'زمان تخمینی اتمام',
+      rf_ea_cap: 'انرژی فعال‌سازی',
+      rf_explain_title: 'اثر عامل انتخاب‌شده',
+      rf_btn_reset: 'بازگشت به حالت پایه',
+      rf_obj: 'بررسی مقایسه‌ای چهار عامل اصلی مؤثر بر سرعت واکنش: غلظت، سطح تماس، دما و کاتالیزور.',
+      rf_sci: 'غلظت و سطح تماس شمار برخوردها را، دما انرژی و فراوانی برخورد را، و کاتالیزور مسیر واکنش را با Ea کمتر فراهم می‌کند.',
+      rf_conc: 'هیچ‌یک از این عوامل مقدار نهایی فرآورده را تغییر نمی‌دهند (با مقدار واکنش‌دهنده محدودکننده ثابت)؛ فقط سرعت رسیدن به آن را عوض می‌کنند.',
+      rf_fact: 'آنزیم‌های بدن ما کاتالیزورهای زیستی هستند که واکنش‌های حیاتی را در دمای ۳۷ درجه میلیون‌ها بار سریع‌تر می‌کنند.'
     },
 
     en: {
@@ -308,6 +435,10 @@
       exp_name_water_electrolysis: 'Water Electrolysis',
       exp_name_molecule_builder: '3D Molecule Builder',
       exp_name_flame_test: 'Flame Test',
+      exp_name_equation_balancer: 'Equation Balancer',
+      exp_name_endo_exo: 'Exo & Endo Reactions',
+      exp_name_temp_rate: 'Temperature & Rate',
+      exp_name_rate_factors: 'Factors Affecting Rate',
       sound_on: 'Sound Effects: On',
       sound_off: 'Sound Effects: Off',
       sound_title_on: 'Sound Effects: On',
@@ -343,6 +474,14 @@
       card_desc_04: 'Split water with electric current and verify the 2:1 H₂ to O₂ gas ratio.',
       card_desc_05: 'Rotate 3D molecules and inspect bond angles and VSEPR geometry.',
       card_desc_06: 'Test metal salts in a Bunsen flame and view emission colors.',
+      cat_stoichiometry: 'Stoichiometry & Balancing',
+      cat_thermo: 'Thermodynamics & Energy',
+      cat_rate_temp: 'Kinetics & Temperature',
+      cat_rate_factors: 'Chemical Kinetics',
+      card_desc_eq_bal: 'Adjust stoichiometric coefficients and verify live atom counts on both sides.',
+      card_desc_endo_exo: 'Explore temperature shifts and enthalpy diagrams for exothermic and endothermic reactions.',
+      card_desc_temp_rate: 'Simulate collision theory, kinetic energy, and reaction curves across temperatures.',
+      card_desc_rate_factors: 'Compare concentration, surface area, temperature, and catalyst effects on rate.',
       btn_start_exp: 'Start Experiment',
       btn_open_short: 'Open',
       ptable_search_ph: 'Search element (e.g. Iron, Fe, 26)...',
@@ -567,7 +706,118 @@
       aria_close_menu: 'Close menu',
       aria_zoom_out: 'Zoom out',
       aria_zoom_in: 'Zoom in',
-      aria_close_modal: 'Close modal'
+      aria_close_modal: 'Close modal',
+
+      /* Equation Balancer */
+      eqb_sim_label: 'Law of Conservation of Mass',
+      eqb_full_title: 'Chemical Equation Balancer',
+      eqb_reactants_side: 'Reactants (Left)',
+      eqb_products_side: 'Products (Right)',
+      eqb_col_el: 'Element',
+      eqb_col_left: 'Left',
+      eqb_col_ratio: 'Atom Balance',
+      eqb_col_right: 'Right',
+      eqb_col_state: 'Status',
+      eqb_hint_title: 'Balancing Hint',
+      eqb_select_title: 'Choose Practice Equation',
+      eqb_select_hint: 'Adjust the coefficients until every element has equal atoms on both sides.',
+      eqb_custom_label: 'Or enter a custom equation:',
+      eqb_load_btn: 'Load',
+      eqb_custom_hint: 'Example: H2 + O2 -> H2O or Ca(OH)2 + HCl -> CaCl2 + H2O',
+      eqb_btn_check: 'Check Balance',
+      eqb_btn_hint: 'Hint',
+      eqb_btn_auto: 'Auto-Balance',
+      eqb_btn_reset: 'Reset Coefficients',
+      eqb_status_balanced: 'Balanced ✓',
+      eqb_status_unbalanced: 'Unbalanced',
+      eqb_obj: 'Practice setting stoichiometric coefficients to satisfy conservation of mass.',
+      eqb_sci: 'Atoms are neither created nor destroyed in a chemical reaction, so every element count must match on both sides.',
+      eqb_conc: 'Only coefficients in front of formulas may change; chemical subscripts define the substance itself.',
+      eqb_fact: 'Solving a homogeneous linear system finds the smallest whole-number coefficients for any valid reaction.',
+
+      /* Endo / Exo */
+      ee_sim_label: 'Enthalpy (ΔH) & Temperature Shift',
+      ee_full_title: 'Exothermic & Endothermic Simulator',
+      ee_stage_label: 'Calorimeter & Potential Energy Profile',
+      ee_temp_cap: 'Solution Temp (T)',
+      ee_dh_cap: 'Enthalpy Change (ΔH)',
+      ee_heat_flow_cap: 'Heat Flow',
+      ee_select_title: 'Select Thermal Reaction',
+      ee_select_hint: 'Choose a reaction to observe heat transfer direction and enthalpy profile.',
+      ee_init_temp_label: 'Initial Ambient Temp',
+      ee_amount_label: 'Reactant Amount',
+      ee_energy_explain_title: 'Energy & Bond Analysis',
+      ee_type_exo: 'Exothermic',
+      ee_type_endo: 'Endothermic',
+      ee_flow_exo: 'Out to surroundings (T ↑)',
+      ee_flow_endo: 'In from surroundings (T ↓)',
+      ee_obj: 'Compare heat flow, temperature change, and enthalpy diagrams in exothermic and endothermic processes.',
+      ee_sci: 'When bond-forming releases more energy than bond-breaking absorbs, ΔH < 0 (exothermic). Otherwise ΔH > 0 (endothermic).',
+      ee_conc: 'Products lie lower in energy than reactants for exothermic reactions and higher for endothermic ones.',
+      ee_fact: 'Instant cold packs rely on the endothermic dissolution of ammonium nitrate in water.',
+
+      /* Temp & Rate */
+      tr_sim_label: 'Collision Theory & Arrhenius Model',
+      tr_full_title: 'Effect of Temperature on Reaction Rate',
+      tr_stage_label: 'Particle Collision Chamber (A + B → C)',
+      tr_part_a: 'Reactant A',
+      tr_part_b: 'Reactant B',
+      tr_part_c: 'Product C',
+      tr_controls_title: 'Temperature & Collision Controls',
+      tr_controls_hint: 'Adjust temperature to observe particle speed and effective collision frequency.',
+      tr_temp_label: 'Chamber Temperature',
+      tr_preset_cold: 'Cold (15°C)',
+      tr_preset_room: 'Room (25°C)',
+      tr_preset_warm: 'Warm (55°C)',
+      tr_preset_hot: 'Hot (85°C)',
+      tr_eff_cap: 'Effective Collisions',
+      tr_total_cap: 'Total Collisions',
+      tr_ke_cap: 'Relative Kinetic Energy',
+      tr_progress_cap: 'Conversion Progress',
+      tr_ref_toggle_on: '25°C Reference Curve: On',
+      tr_ref_toggle_off: '25°C Reference Curve: Off',
+      tr_ref_toggle: '25°C Reference Curve: On',
+      tr_explain_title: 'Collision Analysis',
+      btn_start_sim: 'Start Simulation',
+      btn_pause_sim: 'Pause',
+      tr_obj: 'Understand how temperature affects kinetic energy, collision frequency, and reaction rate.',
+      tr_sci: 'Higher temperature raises particle speed and exponentially increases the fraction of collisions exceeding activation energy (Ea).',
+      tr_conc: 'Only collisions with sufficient energy and proper orientation produce product molecules.',
+      tr_fact: 'Many chemical reactions roughly double in rate for every 10°C increase in temperature.',
+
+      /* Rate Factors */
+      rf_sim_label: 'Concentration · Surface Area · Temp · Catalyst',
+      rf_full_title: 'Factors Affecting Reaction Rate',
+      rf_stage_label: 'Reaction Vessel & CO₂ Gas Syringe',
+      rf_tab_rate: 'Gas Volume vs Time',
+      rf_tab_ea: 'Energy Profile (Ea)',
+      rf_model_rx_cap: 'Model Lab Reaction',
+      rf_controls_title: 'Reaction Variables',
+      rf_controls_hint: 'Modify any variable to compare against the dashed baseline curve.',
+      rf_f_conc: 'Concentration',
+      rf_f_surface: 'Surface Area',
+      rf_f_temp: 'Temperature',
+      rf_f_catalyst: 'Catalyst',
+      rf_conc_label: 'Acid Concentration (HCl)',
+      rf_surface_label: 'Solid Surface Area (CaCO₃)',
+      rf_surf_chunk: 'Large Chunk',
+      rf_surf_crushed: 'Crushed',
+      rf_surf_powder: 'Fine Powder',
+      rf_temp_label: 'Solution Temperature',
+      rf_cat_label: 'Suitable Catalyst',
+      rf_cat_sub: 'Lowers Activation Energy (Ea)',
+      rf_cat_on: 'Active',
+      rf_cat_off: 'Inactive',
+      rf_rate_cap: 'Relative Rate',
+      rf_vol_cap: 'CO₂ Produced',
+      rf_time_cap: 'Est. Completion',
+      rf_ea_cap: 'Activation Energy',
+      rf_explain_title: 'Effect of Selected Factor',
+      rf_btn_reset: 'Reset to Baseline',
+      rf_obj: 'Compare the four main factors affecting reaction rate: concentration, surface area, temperature, and catalysts.',
+      rf_sci: 'Concentration and surface area increase collision frequency, temperature raises kinetic energy, and catalysts provide a lower-Ea pathway.',
+      rf_conc: 'With the same limiting reactant amount, these factors change how fast equilibrium or completion is reached—not final yield.',
+      rf_fact: 'Enzymes are biological catalysts that accelerate essential reactions in living cells by millions of times.'
     }
   };
 
@@ -583,7 +833,11 @@
       'reaction-observer': 'exp_name_reaction_observer',
       'water-electrolysis': 'exp_name_water_electrolysis',
       'molecule-builder': 'exp_name_molecule_builder',
-      'flame-test': 'exp_name_flame_test'
+      'flame-test': 'exp_name_flame_test',
+      'equation-balancer': 'exp_name_equation_balancer',
+      'endo-exo': 'exp_name_endo_exo',
+      'temp-rate': 'exp_name_temp_rate',
+      'rate-factors': 'exp_name_rate_factors'
     };
     return t(map[id] || id);
   }
@@ -784,13 +1038,19 @@
     if (viewId === 'water-electrolysis') drawElectrolysisFrame();
     if (viewId === 'molecule-builder') drawMoleculeFrame();
     if (viewId === 'flame-test') drawFlameFrame(0);
+    if (viewId === 'endo-exo') drawEndoExoFrame();
+    if (viewId === 'temp-rate') { drawTempRateCanvas(); drawTempRateGraph(); }
+    if (viewId === 'rate-factors') { drawRateFactorsCanvas(); drawRateFactorsGraph(); }
   }
 
   function openMobileDrawer() {
     const sidebar = document.getElementById('lab-sidebar');
     const backdrop = document.getElementById('sidebar-backdrop');
     const menuBtn = document.getElementById('mobile-menu-btn');
-    if (sidebar) sidebar.classList.add('open');
+    if (sidebar) {
+      sidebar.classList.add('open');
+      sidebar.removeAttribute('aria-hidden');
+    }
     if (backdrop) backdrop.hidden = false;
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
     document.body.classList.add('drawer-open');
@@ -800,7 +1060,14 @@
     const sidebar = document.getElementById('lab-sidebar');
     const backdrop = document.getElementById('sidebar-backdrop');
     const menuBtn = document.getElementById('mobile-menu-btn');
-    if (sidebar) sidebar.classList.remove('open');
+    if (sidebar) {
+      sidebar.classList.remove('open');
+      if (window.innerWidth <= 860) {
+        sidebar.setAttribute('aria-hidden', 'true');
+      } else {
+        sidebar.removeAttribute('aria-hidden');
+      }
+    }
     if (backdrop) backdrop.hidden = true;
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('drawer-open');
@@ -899,6 +1166,53 @@
             <li><strong>اثر انگشت عنصری:</strong> لیتیم قرمز زرشکی، سدیم زرد طلایی، پتاسیم بنفش کمرنگ و مس آبی-سبز ایجاد می‌کنند.</li>
           </ul>
         `
+      },
+      'equation-balancer': {
+        title: 'جزوه علمی: موازنه معادله‌های شیمیایی و پایستگی جرم',
+        html: `
+          <h3>قانون پایستگی جرم لاووازیه</h3>
+          <p>در یک واکنش شیمیایی بسته، جرم کل فرآورده‌ها دقیقاً برابر جرم کل واکنش‌دهنده‌هاست؛ یعنی هیچ اتمی نابود یا خودبه‌خود ساخته نمی‌شود.</p>
+          <h3>راهبرد گام‌به‌گام موازنه</h3>
+          <ul>
+            <li><strong>از پیچیده‌ترین ترکیب شروع کنید:</strong> معمولاً عنصرهایی که تنها در یک ترکیب در هر طرف حضور دارند را اول موازنه کنید.</li>
+            <li><strong>اکسیژن و هیدروژن را آخر بگذارید:</strong> چون در چندین ترکیب ظاهر می‌شوند، پس از تثبیت فلزات و نافلزات دیگر به‌سادگی تنظیم می‌شوند.</li>
+            <li><strong>هرگز زیروندها را تغییر ندهید:</strong> تغییر <span class="ltr-isolate">H₂O</span> به <span class="ltr-isolate">H₂O₂</span> ماهیت شیمیایی ماده را عوض می‌کند.</li>
+          </ul>
+        `
+      },
+      'endo-exo': {
+        title: 'جزوه علمی: واکنش‌های گرماده و گرماگیر',
+        html: `
+          <h3>آنتالپی و انرژی پیوندها</h3>
+          <p>شکستن پیوندهای شیمیایی همواره نیازمند جذب انرژی است و تشکیل پیوندهای جدید همواره انرژی آزاد می‌کند.</p>
+          <ul>
+            <li><strong>واکنش گرماده (<span class="ltr-isolate">ΔH &lt; 0</span>):</strong> انرژی آزادشده در تشکیل فرآورده‌ها بیشتر است و مازاد آن به شکل گرما به محیط داده می‌شود (دماسنج بالا می‌رود).</li>
+            <li><strong>واکنش گرماگیر (<span class="ltr-isolate">ΔH &gt; 0</span>):</strong> انرژی بیشتری برای شکستن پیوندها جذب می‌شود و دمای محیط اطراف افت می‌کند.</li>
+          </ul>
+        `
+      },
+      'temp-rate': {
+        title: 'جزوه علمی: تأثیر دما و نظریه برخورد',
+        html: `
+          <h3>چرا دما سرعت را به‌شدت تغییر می‌دهد؟</h3>
+          <p>بر اساس نظریه برخورد، دو شرط لازم برای انجام واکنش عبارت‌اند از: انرژی برخورد حداقل برابر انرژی فعال‌سازی (<span class="ltr-isolate">Eₐ</span>) و جهت‌گیری فضایی مناسب.</p>
+          <ul>
+            <li>افزایش دما سرعت میانگین ذرات را بالا می‌برد و شمار برخوردها در واحد زمان افزایش می‌یابد.</li>
+            <li>اثر مهم‌تر، رشد نمایی درصد ذراتی است که انرژی جنبشی آن‌ها از سد <span class="ltr-isolate">Eₐ</span> عبور می‌کند (رابطه آرنیوس).</li>
+          </ul>
+        `
+      },
+      'rate-factors': {
+        title: 'جزوه علمی: عوامل مؤثر بر سرعت واکنش‌های شیمیایی',
+        html: `
+          <h3>چهار عامل کلیدی سینتیک</h3>
+          <ul>
+            <li><strong>غلظت:</strong> افزایش تعداد ذرات در واحد حجم احتمال برخورد مؤثر را بالا می‌برد.</li>
+            <li><strong>سطح تماس:</strong> خرد کردن یا پودر کردن ماده جامد سطح برخورد با واکنش‌دهنده مایع یا گاز را چندین برابر می‌کند.</li>
+            <li><strong>دما:</strong> هم فرکانس برخوردها و هم سهم برخوردهای پرانرژی را افزایش می‌دهد.</li>
+            <li><strong>کاتالیزور:</strong> بدون آنکه خود مصرف شود، مسیر جایگزینی با انرژی فعال‌سازی (<span class="ltr-isolate">Eₐ</span>) کمتر فراهم می‌کند.</li>
+          </ul>
+        `
       }
     },
     en: {
@@ -988,6 +1302,53 @@
           <ul>
             <li><strong>Photon Emission:</strong> Excited electrons quickly fall back to lower energy states, emitting photons whose wavelength corresponds exactly to the energy gap.</li>
             <li><strong>Elemental Fingerprints:</strong> Lithium glows crimson, sodium produces bright yellow-orange (~589 nm), potassium emits pale lilac, and copper produces vivid blue-green.</li>
+          </ul>
+        `
+      },
+      'equation-balancer': {
+        title: 'Lab Notes: Equation Balancing & Conservation of Mass',
+        html: `
+          <h3>Lavoisier's Law</h3>
+          <p>In any closed chemical reaction, total mass and exact atom counts of every element are strictly conserved between reactants and products.</p>
+          <h3>Step-by-Step Strategy</h3>
+          <ul>
+            <li><strong>Start with unique elements:</strong> Balance elements appearing in only one compound on each side first.</li>
+            <li><strong>Leave H and O for last:</strong> They frequently appear in multiple species and settle naturally afterward.</li>
+            <li><strong>Never edit subscripts:</strong> Changing <span class="ltr-isolate">H₂O</span> to <span class="ltr-isolate">H₂O₂</span> turns water into hydrogen peroxide.</li>
+          </ul>
+        `
+      },
+      'endo-exo': {
+        title: 'Lab Notes: Exothermic & Endothermic Processes',
+        html: `
+          <h3>Enthalpy & Bond Energy</h3>
+          <p>Breaking bonds absorbs energy, while forming new bonds releases energy.</p>
+          <ul>
+            <li><strong>Exothermic (<span class="ltr-isolate">ΔH &lt; 0</span>):</strong> Net energy leaves the system as heat, raising the surroundings' temperature.</li>
+            <li><strong>Endothermic (<span class="ltr-isolate">ΔH &gt; 0</span>):</strong> Net energy is absorbed from the surroundings, causing temperature to drop.</li>
+          </ul>
+        `
+      },
+      'temp-rate': {
+        title: 'Lab Notes: Temperature & Collision Theory',
+        html: `
+          <h3>Why Does Temperature Accelerate Reactions?</h3>
+          <p>Effective collisions require kinetic energy at or above activation energy (<span class="ltr-isolate">Eₐ</span>) and proper molecular orientation.</p>
+          <ul>
+            <li>Higher temperature increases average particle speed and collision frequency.</li>
+            <li>Even more importantly, it exponentially expands the fraction of particles able to clear <span class="ltr-isolate">Eₐ</span> (Arrhenius law).</li>
+          </ul>
+        `
+      },
+      'rate-factors': {
+        title: 'Lab Notes: Four Factors Affecting Reaction Rate',
+        html: `
+          <h3>Controlling Chemical Kinetics</h3>
+          <ul>
+            <li><strong>Concentration:</strong> More particles per unit volume increase collision frequency.</li>
+            <li><strong>Surface Area:</strong> Powdering a solid dramatically expands exposed contact area.</li>
+            <li><strong>Temperature:</strong> Boosts both collision frequency and the share of energetic collisions.</li>
+            <li><strong>Catalyst:</strong> Provides an alternate pathway with lower activation energy (<span class="ltr-isolate">Eₐ</span>) without being consumed.</li>
           </ul>
         `
       }
@@ -4964,6 +5325,2041 @@
     requestAnimationFrame(animateFlame);
   }
 
+  /* =========================================================
+     EXPERIMENT 7: CHEMICAL EQUATION BALANCER
+     ========================================================= */
+  const EQB_PRESETS = [
+    {
+      id: 'water',
+      reactants: ['H2', 'O2'],
+      products: ['H2O'],
+      faType: 'ترکیب (سنتز)',
+      enType: 'Synthesis'
+    },
+    {
+      id: 'ammonia',
+      reactants: ['N2', 'H2'],
+      products: ['NH3'],
+      faType: 'فرآیند هابر',
+      enType: 'Haber Synthesis'
+    },
+    {
+      id: 'methane',
+      reactants: ['CH4', 'O2'],
+      products: ['CO2', 'H2O'],
+      faType: 'سوختن متان',
+      enType: 'Combustion'
+    },
+    {
+      id: 'rust',
+      reactants: ['Fe', 'O2'],
+      products: ['Fe2O3'],
+      faType: 'اکسایش آهن',
+      enType: 'Oxidation'
+    },
+    {
+      id: 'mg_hcl',
+      reactants: ['Mg', 'HCl'],
+      products: ['MgCl2', 'H2'],
+      faType: 'جابه‌جایی یگانه',
+      enType: 'Single Displacement'
+    },
+    {
+      id: 'kclo3',
+      reactants: ['KClO3'],
+      products: ['KCl', 'O2'],
+      faType: 'تجزیه گرمایی',
+      enType: 'Decomposition'
+    },
+    {
+      id: 'al_o2',
+      reactants: ['Al', 'O2'],
+      products: ['Al2O3'],
+      faType: 'ترکیب فلز و اکسیژن',
+      enType: 'Synthesis'
+    },
+    {
+      id: 'propane',
+      reactants: ['C3H8', 'O2'],
+      products: ['CO2', 'H2O'],
+      faType: 'سوختن پروپان',
+      enType: 'Combustion'
+    },
+    {
+      id: 'neutralize',
+      reactants: ['NaOH', 'H2SO4'],
+      products: ['Na2SO4', 'H2O'],
+      faType: 'خنثی‌سازی',
+      enType: 'Neutralization'
+    },
+    {
+      id: 'blast',
+      reactants: ['Fe2O3', 'CO'],
+      products: ['Fe', 'CO2'],
+      faType: 'کاهش کوره بلند',
+      enType: 'Redox Reduction'
+    }
+  ];
+
+  const EQB_SUBSCRIPTS = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+  const EQB_ELEMENT_NAMES = {
+    H: { fa: 'هیدروژن', en: 'Hydrogen' },
+    C: { fa: 'کربن', en: 'Carbon' },
+    N: { fa: 'نیتروژن', en: 'Nitrogen' },
+    O: { fa: 'اکسیژن', en: 'Oxygen' },
+    F: { fa: 'فلوئور', en: 'Fluorine' },
+    Na: { fa: 'سدیم', en: 'Sodium' },
+    Mg: { fa: 'منیزیم', en: 'Magnesium' },
+    Al: { fa: 'آلومینیم', en: 'Aluminum' },
+    Si: { fa: 'سیلیسیم', en: 'Silicon' },
+    P: { fa: 'فسفر', en: 'Phosphorus' },
+    S: { fa: 'گوگرد', en: 'Sulfur' },
+    Cl: { fa: 'کلر', en: 'Chlorine' },
+    K: { fa: 'پتاسیم', en: 'Potassium' },
+    Ca: { fa: 'کلسیم', en: 'Calcium' },
+    Fe: { fa: 'آهن', en: 'Iron' },
+    Cu: { fa: 'مس', en: 'Copper' },
+    Zn: { fa: 'روی', en: 'Zinc' },
+    Br: { fa: 'برم', en: 'Bromine' },
+    Ag: { fa: 'نقره', en: 'Silver' },
+    Ba: { fa: 'باریم', en: 'Barium' },
+    I: { fa: 'ید', en: 'Iodine' }
+  };
+
+  let eqbCurrent = {
+    id: 'water',
+    reactants: ['H2', 'O2'],
+    products: ['H2O'],
+    faType: 'ترکیب (سنتز)',
+    enType: 'Synthesis',
+    rCoeffs: [1, 1],
+    pCoeffs: [1],
+    custom: false
+  };
+  let eqbFeedbackMode = 'idle'; // idle | hint | balanced | unbalanced | auto | error
+  let eqbFeedbackCustomMsg = '';
+
+  function formatSubFormula(raw) {
+    return String(raw).replace(/(\d+)/g, (m) => m.split('').map((d) => EQB_SUBSCRIPTS[d] || d).join(''));
+  }
+
+  function parseChemFormula(formula) {
+    const clean = String(formula).replace(/\s+/g, '').replace(/[₀-₉]/g, (ch) => {
+      const idx = '₀₁₂₃₄₅₆₇₈₉'.indexOf(ch);
+      return idx >= 0 ? String(idx) : ch;
+    });
+    if (!clean || !/^[A-Za-z0-9()]+$/.test(clean)) return null;
+
+    const stack = [{}];
+    let i = 0;
+    while (i < clean.length) {
+      const ch = clean[i];
+      if (ch === '(') {
+        stack.push({});
+        i++;
+      } else if (ch === ')') {
+        if (stack.length < 2) return null;
+        i++;
+        let numStr = '';
+        while (i < clean.length && /\d/.test(clean[i])) {
+          numStr += clean[i++];
+        }
+        const mult = numStr ? parseInt(numStr, 10) : 1;
+        if (!mult || mult < 1) return null;
+        const group = stack.pop();
+        const top = stack[stack.length - 1];
+        Object.keys(group).forEach((el) => {
+          top[el] = (top[el] || 0) + group[el] * mult;
+        });
+      } else if (/[A-Z]/.test(ch)) {
+        let sym = ch;
+        i++;
+        if (i < clean.length && /[a-z]/.test(clean[i])) {
+          sym += clean[i++];
+        }
+        let numStr = '';
+        while (i < clean.length && /\d/.test(clean[i])) {
+          numStr += clean[i++];
+        }
+        const count = numStr ? parseInt(numStr, 10) : 1;
+        if (!count || count < 1) return null;
+        const top = stack[stack.length - 1];
+        top[sym] = (top[sym] || 0) + count;
+      } else {
+        return null;
+      }
+    }
+    if (stack.length !== 1 || Object.keys(stack[0]).length === 0) return null;
+    return stack[0];
+  }
+
+  function bigAbs(n) { return n < 0n ? -n : n; }
+  function bigGcd(a, b) {
+    a = bigAbs(a);
+    b = bigAbs(b);
+    while (b !== 0n) {
+      const tVal = b;
+      b = a % b;
+      a = tVal;
+    }
+    return a === 0n ? 1n : a;
+  }
+  function bigLcm(a, b) {
+    return (bigAbs(a) / bigGcd(a, b)) * bigAbs(b);
+  }
+  function fracNorm(n, d) {
+    if (n === 0n) return [0n, 1n];
+    if (d < 0n) { n = -n; d = -d; }
+    const g = bigGcd(n, d);
+    return [n / g, d / g];
+  }
+  function fracSub(a, b) { return fracNorm(a[0] * b[1] - b[0] * a[1], a[1] * b[1]); }
+  function fracDiv(a, b) { return fracNorm(a[0] * b[1], a[1] * b[0]); }
+  function fracMul(a, b) { return fracNorm(a[0] * b[0], a[1] * b[1]); }
+
+  function solveBalanceCoefficients(reactants, products) {
+    const species = [...reactants, ...products];
+    const parsed = species.map(parseChemFormula);
+    if (parsed.some((p) => !p)) return null;
+
+    const elSet = new Set();
+    parsed.forEach((p) => Object.keys(p).forEach((el) => elSet.add(el)));
+    const elements = Array.from(elSet);
+    const cols = species.length;
+    if (cols < 2 || elements.length === 0) return null;
+
+    // Build rational matrix A * x = 0
+    const mat = elements.map((el) =>
+      parsed.map((p, idx) => {
+        const sign = idx < reactants.length ? 1n : -1n;
+        return [sign * BigInt(p[el] || 0), 1n];
+      })
+    );
+
+    // Gaussian elimination to RREF
+    const pivotCols = [];
+    let row = 0;
+    for (let col = 0; col < cols && row < mat.length; col++) {
+      let pivot = row;
+      while (pivot < mat.length && mat[pivot][col][0] === 0n) pivot++;
+      if (pivot === mat.length) continue;
+      if (pivot !== row) {
+        const tmp = mat[row];
+        mat[row] = mat[pivot];
+        mat[pivot] = tmp;
+      }
+      const pv = mat[row][col];
+      for (let c = col; c < cols; c++) {
+        mat[row][c] = fracDiv(mat[row][c], pv);
+      }
+      for (let r = 0; r < mat.length; r++) {
+        if (r === row || mat[r][col][0] === 0n) continue;
+        const factor = mat[r][col];
+        for (let c = col; c < cols; c++) {
+          mat[r][c] = fracSub(mat[r][c], fracMul(factor, mat[row][c]));
+        }
+      }
+      pivotCols.push(col);
+      row++;
+    }
+
+    const freeCols = [];
+    for (let c = 0; c < cols; c++) {
+      if (!pivotCols.includes(c)) freeCols.push(c);
+    }
+    if (freeCols.length === 0) return null;
+
+    // Set last free variable = 1 (and any extra free vars = 1 if needed)
+    const x = Array.from({ length: cols }, () => [0n, 1n]);
+    freeCols.forEach((fc) => { x[fc] = [1n, 1n]; });
+
+    for (let r = pivotCols.length - 1; r >= 0; r--) {
+      const pc = pivotCols[r];
+      let sum = [0n, 1n];
+      for (let c = pc + 1; c < cols; c++) {
+        sum = fracSub(sum, fracMul(mat[r][c], x[c]));
+      }
+      x[pc] = sum;
+    }
+
+    let lcmD = 1n;
+    x.forEach((f) => { lcmD = bigLcm(lcmD, f[1]); });
+    const ints = x.map((f) => Number(f[0] * (lcmD / f[1])));
+    if (ints.some((v) => !Number.isFinite(v) || v <= 0)) return null;
+
+    let g = BigInt(ints[0]);
+    for (let i = 1; i < ints.length; i++) g = bigGcd(g, BigInt(ints[i]));
+    const reduced = ints.map((v) => v / Number(g));
+    return {
+      rCoeffs: reduced.slice(0, reactants.length),
+      pCoeffs: reduced.slice(reactants.length)
+    };
+  }
+
+  function getEqbCounts() {
+    const left = {};
+    const right = {};
+    const elements = new Set();
+
+    eqbCurrent.reactants.forEach((f, idx) => {
+      const p = parseChemFormula(f) || {};
+      const c = eqbCurrent.rCoeffs[idx] || 1;
+      Object.keys(p).forEach((el) => {
+        elements.add(el);
+        left[el] = (left[el] || 0) + p[el] * c;
+      });
+    });
+
+    eqbCurrent.products.forEach((f, idx) => {
+      const p = parseChemFormula(f) || {};
+      const c = eqbCurrent.pCoeffs[idx] || 1;
+      Object.keys(p).forEach((el) => {
+        elements.add(el);
+        right[el] = (right[el] || 0) + p[el] * c;
+      });
+    });
+
+    const list = Array.from(elements);
+    const balanced = list.length > 0 && list.every((el) => (left[el] || 0) === (right[el] || 0));
+    return { elements: list, left, right, balanced };
+  }
+
+  function renderEqbPresetList() {
+    const host = document.getElementById('eqb-preset-list');
+    if (!host) return;
+    host.textContent = '';
+    EQB_PRESETS.forEach((preset) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'eqb-preset-btn' + (!eqbCurrent.custom && eqbCurrent.id === preset.id ? ' active' : '');
+      const eqText = `${preset.reactants.map(formatSubFormula).join(' + ')} → ${preset.products.map(formatSubFormula).join(' + ')}`;
+      const s1 = document.createElement('span');
+      s1.className = 'eqb-preset-eq';
+      s1.textContent = eqText;
+      const s2 = document.createElement('span');
+      s2.className = 'eqb-preset-type';
+      s2.textContent = state.lang === 'fa' ? preset.faType : preset.enType;
+      btn.appendChild(s1);
+      btn.appendChild(s2);
+      btn.addEventListener('click', () => {
+        loadEqbPreset(preset);
+        playTone('click');
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function loadEqbPreset(preset) {
+    eqbCurrent = {
+      id: preset.id,
+      reactants: [...preset.reactants],
+      products: [...preset.products],
+      faType: preset.faType,
+      enType: preset.enType,
+      rCoeffs: preset.reactants.map(() => 1),
+      pCoeffs: preset.products.map(() => 1),
+      custom: false
+    };
+    eqbFeedbackMode = 'idle';
+    renderEqbPresetList();
+    renderEquationBalancer();
+  }
+
+  function makeEqbTermNode(formula, coeff, side, idx) {
+    const wrap = document.createElement('div');
+    wrap.className = 'eqb-term';
+
+    const stepper = document.createElement('div');
+    stepper.className = 'eqb-coeff-stepper';
+
+    const minus = document.createElement('button');
+    minus.type = 'button';
+    minus.className = 'eqb-step-btn';
+    minus.textContent = '−';
+    minus.disabled = coeff <= 1;
+    minus.setAttribute('aria-label', `Decrease coefficient for ${formula}`);
+    minus.addEventListener('click', () => {
+      const arr = side === 'r' ? eqbCurrent.rCoeffs : eqbCurrent.pCoeffs;
+      if (arr[idx] > 1) {
+        arr[idx] -= 1;
+        eqbFeedbackMode = 'idle';
+        playTone('click');
+        renderEquationBalancer();
+      }
+    });
+
+    const val = document.createElement('span');
+    val.className = 'eqb-coeff-val tabular';
+    val.textContent = String(coeff);
+
+    const plus = document.createElement('button');
+    plus.type = 'button';
+    plus.className = 'eqb-step-btn';
+    plus.textContent = '+';
+    plus.disabled = coeff >= 20;
+    plus.setAttribute('aria-label', `Increase coefficient for ${formula}`);
+    plus.addEventListener('click', () => {
+      const arr = side === 'r' ? eqbCurrent.rCoeffs : eqbCurrent.pCoeffs;
+      if (arr[idx] < 20) {
+        arr[idx] += 1;
+        eqbFeedbackMode = 'idle';
+        playTone('click');
+        renderEquationBalancer();
+      }
+    });
+
+    stepper.appendChild(minus);
+    stepper.appendChild(val);
+    stepper.appendChild(plus);
+
+    const form = document.createElement('span');
+    form.className = 'eqb-formula';
+    form.textContent = formatSubFormula(formula);
+
+    wrap.appendChild(stepper);
+    wrap.appendChild(form);
+    return wrap;
+  }
+
+  function renderEquationBalancer() {
+    const stage = document.getElementById('eqb-equation-stage');
+    const typeLabel = document.getElementById('eqb-type-label');
+    const statusBadge = document.getElementById('eqb-status-badge');
+    const leftTray = document.getElementById('eqb-left-atoms');
+    const rightTray = document.getElementById('eqb-right-atoms');
+    const scaleInd = document.getElementById('eqb-scale-indicator');
+    const tbody = document.getElementById('eqb-balance-tbody');
+    const feedbackEl = document.getElementById('eqb-feedback-text');
+    const eduRes = document.getElementById('eqb-edu-result');
+    if (!stage || !tbody) return;
+
+    if (typeLabel) {
+      typeLabel.textContent = state.lang === 'fa' ? eqbCurrent.faType : eqbCurrent.enType;
+    }
+
+    stage.textContent = '';
+    eqbCurrent.reactants.forEach((f, idx) => {
+      if (idx > 0) {
+        const op = document.createElement('span');
+        op.className = 'eqb-op';
+        op.textContent = '+';
+        stage.appendChild(op);
+      }
+      stage.appendChild(makeEqbTermNode(f, eqbCurrent.rCoeffs[idx], 'r', idx));
+    });
+
+    const arrow = document.createElement('span');
+    arrow.className = 'eqb-op eqb-op--arrow';
+    arrow.textContent = '→';
+    stage.appendChild(arrow);
+
+    eqbCurrent.products.forEach((f, idx) => {
+      if (idx > 0) {
+        const op = document.createElement('span');
+        op.className = 'eqb-op';
+        op.textContent = '+';
+        stage.appendChild(op);
+      }
+      stage.appendChild(makeEqbTermNode(f, eqbCurrent.pCoeffs[idx], 'p', idx));
+    });
+
+    const { elements, left, right, balanced } = getEqbCounts();
+
+    if (statusBadge) {
+      statusBadge.textContent = balanced ? t('eqb_status_balanced') : t('eqb_status_unbalanced');
+      statusBadge.className = 'compound-status ' + (balanced ? 'known' : 'hypothetical');
+    }
+    if (scaleInd) {
+      scaleInd.textContent = balanced ? '=' : '≠';
+      scaleInd.className = 'eqb-scale-indicator' + (balanced ? ' balanced' : '');
+    }
+
+    if (leftTray) leftTray.textContent = '';
+    if (rightTray) rightTray.textContent = '';
+    tbody.textContent = '';
+
+    elements.forEach((el) => {
+      const lCount = left[el] || 0;
+      const rCount = right[el] || 0;
+      const ok = lCount === rCount;
+      const maxVal = Math.max(lCount, rCount, 1);
+
+      if (leftTray) {
+        const chip = document.createElement('span');
+        chip.className = 'eqb-atom-chip ' + (ok ? 'matched' : 'unmatched');
+        chip.textContent = `${el}: ${lCount}`;
+        leftTray.appendChild(chip);
+      }
+      if (rightTray) {
+        const chip = document.createElement('span');
+        chip.className = 'eqb-atom-chip ' + (ok ? 'matched' : 'unmatched');
+        chip.textContent = `${el}: ${rCount}`;
+        rightTray.appendChild(chip);
+      }
+
+      const tr = document.createElement('tr');
+      const nameObj = EQB_ELEMENT_NAMES[el];
+      const tdEl = document.createElement('td');
+      tdEl.textContent = nameObj ? `${el} (${state.lang === 'fa' ? nameObj.fa : nameObj.en})` : el;
+
+      const tdL = document.createElement('td');
+      tdL.className = 'tabular ltr-isolate';
+      tdL.textContent = String(lCount);
+
+      const tdBar = document.createElement('td');
+      tdBar.className = 'eqb-ratio-cell';
+      const pair = document.createElement('div');
+      pair.className = 'eqb-bar-pair';
+      const trackL = document.createElement('div');
+      trackL.className = 'eqb-bar-track-l';
+      const fillL = document.createElement('div');
+      fillL.className = 'eqb-bar-fill' + (ok ? ' matched' : '');
+      fillL.style.width = `${(lCount / maxVal) * 100}%`;
+      trackL.appendChild(fillL);
+
+      const trackR = document.createElement('div');
+      trackR.className = 'eqb-bar-track-r';
+      const fillR = document.createElement('div');
+      fillR.className = 'eqb-bar-fill' + (ok ? ' matched' : '');
+      fillR.style.width = `${(rCount / maxVal) * 100}%`;
+      trackR.appendChild(fillR);
+      pair.appendChild(trackL);
+      pair.appendChild(trackR);
+      tdBar.appendChild(pair);
+
+      const tdR = document.createElement('td');
+      tdR.className = 'tabular ltr-isolate';
+      tdR.textContent = String(rCount);
+
+      const tdSt = document.createElement('td');
+      tdSt.className = 'eqb-row-status ' + (ok ? 'ok' : 'no');
+      tdSt.textContent = ok ? '=' : '≠';
+
+      tr.appendChild(tdEl);
+      tr.appendChild(tdL);
+      tr.appendChild(tdBar);
+      tr.appendChild(tdR);
+      tr.appendChild(tdSt);
+      tbody.appendChild(tr);
+    });
+
+    const unbalancedEl = elements.find((el) => (left[el] || 0) !== (right[el] || 0));
+    let msg = '';
+    if (eqbFeedbackMode === 'error') {
+      msg = eqbFeedbackCustomMsg;
+    } else if (balanced) {
+      const lhs = eqbCurrent.reactants.map((f, i) => `${eqbCurrent.rCoeffs[i] > 1 ? eqbCurrent.rCoeffs[i] : ''}${formatSubFormula(f)}`).join(' + ');
+      const rhs = eqbCurrent.products.map((f, i) => `${eqbCurrent.pCoeffs[i] > 1 ? eqbCurrent.pCoeffs[i] : ''}${formatSubFormula(f)}`).join(' + ');
+      msg = state.lang === 'fa'
+        ? `آفرین! معادله کاملاً موازنه است: ${lhs} → ${rhs}`
+        : `Well done! The equation is fully balanced: ${lhs} → ${rhs}`;
+    } else if (eqbFeedbackMode === 'hint' && unbalancedEl) {
+      const l = left[unbalancedEl] || 0;
+      const r = right[unbalancedEl] || 0;
+      const sideText = l < r
+        ? (state.lang === 'fa' ? 'سمت چپ (واکنش‌دهنده‌ها)' : 'the left side (reactants)')
+        : (state.lang === 'fa' ? 'سمت راست (فرآورده‌ها)' : 'the right side (products)');
+      msg = state.lang === 'fa'
+        ? `عنصر ${unbalancedEl} هنوز موازنه نیست (چپ: ${l}، راست: ${r}). ضریب یکی از ترکیبات دارای ${unbalancedEl} را در ${sideText} افزایش دهید.`
+        : `Element ${unbalancedEl} is unbalanced (left: ${l}, right: ${r}). Try increasing the coefficient of a species containing ${unbalancedEl} on ${sideText}.`;
+    } else if (eqbFeedbackMode === 'unbalanced' && unbalancedEl) {
+      msg = state.lang === 'fa'
+        ? `معادله هنوز موازنه نیست. عنصرهای دارای علامت ≠ (مثل ${unbalancedEl}) را بررسی کنید.`
+        : `Not balanced yet. Check elements marked with ≠ (such as ${unbalancedEl}).`;
+    } else {
+      msg = state.lang === 'fa'
+        ? 'با دکمه‌های + و − ضرایب را تغییر دهید تا ستون «وضعیت» برای تمام عناصر برابر (=) شود.'
+        : 'Use the + and − steppers until every element in the status column shows =.';
+    }
+    if (feedbackEl) feedbackEl.textContent = msg;
+    if (eduRes) {
+      eduRes.textContent = balanced
+        ? (state.lang === 'fa'
+          ? 'قانون پایستگی جرم برقرار است: شمار اتم‌های تمام عناصر در دو طرف دقیقاً برابر است.'
+          : 'Conservation of mass is satisfied: atom counts match for every element on both sides.')
+        : (state.lang === 'fa'
+          ? `در حال تنظیم ضرایب (${elements.filter((el) => (left[el] || 0) === (right[el] || 0)).length} از ${elements.length} عنصر موازنه شده‌اند).`
+          : `Balancing in progress (${elements.filter((el) => (left[el] || 0) === (right[el] || 0)).length} of ${elements.length} elements balanced).`);
+    }
+  }
+
+  function handleLoadCustomEquation() {
+    const input = document.getElementById('eqb-custom-input');
+    if (!input) return;
+    const raw = input.value.trim();
+    const parts = raw.split(/\s*(?:->|→|=)\s*/);
+    if (parts.length !== 2 || !parts[0] || !parts[1]) {
+      eqbFeedbackMode = 'error';
+      eqbFeedbackCustomMsg = state.lang === 'fa'
+        ? 'فرمت معادله معتبر نیست. از فلش -> بین دو طرف استفاده کنید (مثال: Al + Cl2 -> AlCl3).'
+        : 'Invalid equation format. Separate reactants and products with -> (e.g. Al + Cl2 -> AlCl3).';
+      renderEquationBalancer();
+      return;
+    }
+    const rList = parts[0].split(/\s*\+\s*/).filter(Boolean);
+    const pList = parts[1].split(/\s*\+\s*/).filter(Boolean);
+    if (!rList.length || !pList.length || [...rList, ...pList].some((f) => !parseChemFormula(f))) {
+      eqbFeedbackMode = 'error';
+      eqbFeedbackCustomMsg = state.lang === 'fa'
+        ? 'یکی از فرمول‌های شیمیایی قابل خواندن نیست. حرف اول هر عنصر باید بزرگ باشد (مثل Fe, O2, Ca(OH)2).'
+        : 'One of the chemical formulas is invalid. Use proper capitalization (e.g. Fe, O2, Ca(OH)2).';
+      renderEquationBalancer();
+      return;
+    }
+    const testSol = solveBalanceCoefficients(rList, pList);
+    if (!testSol) {
+      eqbFeedbackMode = 'error';
+      eqbFeedbackCustomMsg = state.lang === 'fa'
+        ? 'این معادله یکتا و معتبر برای موازنه نیست (بررسی کنید عناصر دو طرف یکسان باشند).'
+        : 'This equation cannot be balanced with positive whole coefficients. Verify both sides share the same elements.';
+      renderEquationBalancer();
+      return;
+    }
+    eqbCurrent = {
+      id: 'custom',
+      reactants: rList,
+      products: pList,
+      faType: 'معادله دلخواه',
+      enType: 'Custom Equation',
+      rCoeffs: rList.map(() => 1),
+      pCoeffs: pList.map(() => 1),
+      custom: true
+    };
+    eqbFeedbackMode = 'idle';
+    playTone('click');
+    renderEqbPresetList();
+    renderEquationBalancer();
+  }
+
+  function initEquationBalancer() {
+    renderEqbPresetList();
+    renderEquationBalancer();
+
+    document.getElementById('eqb-check-btn')?.addEventListener('click', () => {
+      const { balanced } = getEqbCounts();
+      eqbFeedbackMode = balanced ? 'balanced' : 'unbalanced';
+      playTone(balanced ? 'complete' : 'click');
+      renderEquationBalancer();
+      if (balanced) {
+        showToast(t('eqb_status_balanced'), state.lang === 'fa' ? 'تعداد اتم‌ها در دو طرف برابر شد.' : 'Atom counts match on both sides.');
+      }
+    });
+
+    document.getElementById('eqb-hint-btn')?.addEventListener('click', () => {
+      eqbFeedbackMode = 'hint';
+      playTone('click');
+      renderEquationBalancer();
+    });
+
+    document.getElementById('eqb-auto-btn')?.addEventListener('click', () => {
+      const sol = solveBalanceCoefficients(eqbCurrent.reactants, eqbCurrent.products);
+      if (sol) {
+        eqbCurrent.rCoeffs = sol.rCoeffs;
+        eqbCurrent.pCoeffs = sol.pCoeffs;
+        eqbFeedbackMode = 'auto';
+        playTone('complete');
+        renderEquationBalancer();
+      }
+    });
+
+    document.getElementById('eqb-reset-btn')?.addEventListener('click', () => {
+      eqbCurrent.rCoeffs = eqbCurrent.reactants.map(() => 1);
+      eqbCurrent.pCoeffs = eqbCurrent.products.map(() => 1);
+      eqbFeedbackMode = 'idle';
+      playTone('click');
+      renderEquationBalancer();
+    });
+
+    document.getElementById('eqb-load-custom-btn')?.addEventListener('click', handleLoadCustomEquation);
+    document.getElementById('eqb-custom-input')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleLoadCustomEquation();
+    });
+  }
+
+  /* =========================================================
+     EXPERIMENT 8: EXOTHERMIC & ENDOTHERMIC SIMULATOR
+     ========================================================= */
+  const ENDO_EXO_RX = {
+    neutralization: {
+      type: 'exo',
+      dH: -57,
+      ea: 38,
+      baseDeltaT: 14,
+      eq: 'HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)',
+      liquidColor: '#fb7185',
+      fa: {
+        title: 'خنثی‌سازی اسید و باز',
+        sub: 'ΔH = -57 kJ/mol · آزادسازی گرما در محلول',
+        explain: 'تشکیل مولکول آب از H⁺ و OH⁻ انرژی آزاد می‌کند و باعث افزایش دمای محلول می‌شود.'
+      },
+      en: {
+        title: 'Acid-Base Neutralization',
+        sub: 'ΔH = -57 kJ/mol · Releases heat into solution',
+        explain: 'Forming H₂O from H⁺ and OH⁻ releases energy, warming the calorimeter solution.'
+      }
+    },
+    combustion: {
+      type: 'exo',
+      dH: -890,
+      ea: 70,
+      baseDeltaT: 32,
+      eq: 'CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g)',
+      liquidColor: '#f59e0b',
+      fa: {
+        title: 'سوختن متان',
+        sub: 'ΔH = -890 kJ/mol · گرماده شدید',
+        explain: 'پس از غلبه بر انرژی فعال‌سازی، پیوندهای پایدار CO₂ و H₂O مقدار زیادی گرما آزاد می‌کنند.'
+      },
+      en: {
+        title: 'Methane Combustion',
+        sub: 'ΔH = -890 kJ/mol · Strongly exothermic',
+        explain: 'Once Ea is overcome, forming strong C=O and O−H bonds releases substantial thermal energy.'
+      }
+    },
+    quicklime: {
+      type: 'exo',
+      dH: -65,
+      ea: 45,
+      baseDeltaT: 18,
+      eq: 'CaO(s) + H₂O(l) → Ca(OH)₂(aq)',
+      liquidColor: '#fb923c',
+      fa: {
+        title: 'آهک زنده و آب',
+        sub: 'ΔH = -65 kJ/mol · گرماده محسوس',
+        explain: 'واکنش کلسیم اکسید با آب گرمای زیادی تولید کرده و محلول را داغ می‌کند.'
+      },
+      en: {
+        title: 'Quicklime Hydration',
+        sub: 'ΔH = -65 kJ/mol · Noticeably exothermic',
+        explain: 'Calcium oxide reacts vigorously with water, raising the mixture temperature.'
+      }
+    },
+    nh4no3: {
+      type: 'endo',
+      dH: +26,
+      ea: 42,
+      baseDeltaT: -13,
+      eq: 'NH₄NO₃(s) + H₂O(l) → NH₄⁺(aq) + NO₃⁻(aq)',
+      liquidColor: '#38bdf8',
+      fa: {
+        title: 'انحلال آمونیوم نیترات (کیسه سرد)',
+        sub: 'ΔH = +26 kJ/mol · جذب گرما از آب',
+        explain: 'انرژی لازم برای فروپاشی شبکه یونی بیشتر از انرژی آبپوشی است؛ بنابراین گرما از آب گرفته می‌شود و دما پایین می‌آید.'
+      },
+      en: {
+        title: 'Ammonium Nitrate Cold Pack',
+        sub: 'ΔH = +26 kJ/mol · Absorbs heat from water',
+        explain: 'Lattice breaking consumes more energy than hydration releases, cooling the surroundings.'
+      }
+    },
+    baking_vinegar: {
+      type: 'endo',
+      dH: +15,
+      ea: 36,
+      baseDeltaT: -8,
+      eq: 'CH₃COOH(aq) + NaHCO₃(s) → CH₃COONa(aq) + H₂O(l) + CO₂(g)↑',
+      liquidColor: '#22d3ee',
+      fa: {
+        title: 'سرکه و جوش شیرین',
+        sub: 'ΔH = +15 kJ/mol · گرماگیر ملایم',
+        explain: 'هم‌زمان با خروج حباب‌های گاز CO₂، واکنش گرما را از محیط جذب کرده و ظرف کمی خنک می‌شود.'
+      },
+      en: {
+        title: 'Vinegar & Baking Soda',
+        sub: 'ΔH = +15 kJ/mol · Mildly endothermic',
+        explain: 'As CO₂ gas bubbles escape, the reaction absorbs heat from the solution and slightly cools it.'
+      }
+    },
+    caco3_decomp: {
+      type: 'endo',
+      dH: +178,
+      ea: 90,
+      baseDeltaT: -22,
+      eq: 'CaCO₃(s) → CaO(s) + CO₂(g)↑',
+      liquidColor: '#60a5fa',
+      fa: {
+        title: 'تجزیه گرمایی کلسیم کربنات',
+        sub: 'ΔH = +178 kJ/mol · گرماگیر شدید',
+        explain: 'شکستن پیوندهای قوی در کربنات نیازمند جذب انرژی گرمایی پیوسته است (سطح انرژی فرآورده‌ها بسیار بالاتر است).'
+      },
+      en: {
+        title: 'CaCO₃ Thermal Decomposition',
+        sub: 'ΔH = +178 kJ/mol · Strongly endothermic',
+        explain: 'Breaking strong carbonate bonds demands continuous heat input; products sit much higher in enthalpy.'
+      }
+    }
+  };
+
+  let eeSelected = 'neutralization';
+  let eeInitTemp = 25;
+  let eeAmount = 1.0;
+  let eeProgress = 0;
+  let eeRunning = false;
+  let eeRaf = null;
+  let eeLastTs = 0;
+
+  function renderEeReactionList() {
+    const host = document.getElementById('ee-reaction-list');
+    if (!host) return;
+    host.textContent = '';
+    Object.keys(ENDO_EXO_RX).forEach((key) => {
+      const rx = ENDO_EXO_RX[key];
+      const info = rx[state.lang] || rx.fa;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'reaction-option' + (eeSelected === key ? ' active' : '');
+      const head = document.createElement('div');
+      head.className = 'reaction-option-head';
+      const strong = document.createElement('strong');
+      strong.textContent = info.title;
+      const tag = document.createElement('span');
+      tag.className = 'ltr-isolate tabular';
+      tag.style.color = rx.type === 'exo' ? 'var(--status-acid)' : 'var(--accent-sky)';
+      tag.textContent = `${rx.dH > 0 ? '+' : ''}${rx.dH} kJ/mol`;
+      head.appendChild(strong);
+      head.appendChild(tag);
+      const sub = document.createElement('span');
+      sub.textContent = info.sub;
+      btn.appendChild(head);
+      btn.appendChild(sub);
+      btn.addEventListener('click', () => {
+        eeSelected = key;
+        eeProgress = 0;
+        eeRunning = false;
+        playTone('click');
+        renderEeReactionList();
+        updateEndoExoUI();
+        drawEndoExoFrame();
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function updateEndoExoUI() {
+    const rx = ENDO_EXO_RX[eeSelected];
+    const info = rx[state.lang] || rx.fa;
+    const isExo = rx.type === 'exo';
+    const currentT = eeInitTemp + rx.baseDeltaT * eeAmount * eeProgress;
+
+    const eqEl = document.getElementById('ee-equation');
+    const badge = document.getElementById('ee-type-badge');
+    const tempVal = document.getElementById('ee-temp-val');
+    const dhVal = document.getElementById('ee-dh-val');
+    const flowVal = document.getElementById('ee-flow-val');
+    const expEl = document.getElementById('ee-explanation');
+    const eduRes = document.getElementById('ee-edu-result');
+    const initDisp = document.getElementById('ee-init-temp-disp');
+    const amtDisp = document.getElementById('ee-amount-disp');
+    const startBtn = document.getElementById('ee-start-btn');
+
+    if (eqEl) eqEl.textContent = rx.eq;
+    if (badge) {
+      badge.textContent = isExo ? t('ee_type_exo') : t('ee_type_endo');
+      badge.className = 'compound-status ' + (isExo ? 'exo' : 'endo');
+    }
+    if (tempVal) tempVal.textContent = `${currentT.toFixed(1)} °C`;
+    if (dhVal) dhVal.textContent = `${rx.dH > 0 ? '+' : ''}${Math.round(rx.dH * eeAmount)} kJ`;
+    if (flowVal) flowVal.textContent = isExo ? t('ee_flow_exo') : t('ee_flow_endo');
+    if (expEl) expEl.textContent = info.explain;
+    if (initDisp) initDisp.textContent = `${eeInitTemp} °C`;
+    if (amtDisp) amtDisp.textContent = `${eeAmount.toFixed(2).replace(/\.00$/, '.0')}×`;
+    if (startBtn) startBtn.textContent = eeRunning ? t('btn_pause_sim') : t('btn_start_rx');
+    if (eduRes) {
+      const dT = rx.baseDeltaT * eeAmount * eeProgress;
+      eduRes.textContent = state.lang === 'fa'
+        ? `${info.title}: تغییر دما ${dT >= 0 ? '+' : ''}${dT.toFixed(1)}°C (${isExo ? 'آزادسازی گرما به محیط' : 'جذب گرما از محیط'}).`
+        : `${info.title}: ΔT = ${dT >= 0 ? '+' : ''}${dT.toFixed(1)}°C (${isExo ? 'heat released to surroundings' : 'heat absorbed from surroundings'}).`;
+    }
+  }
+
+  function drawEndoExoFrame() {
+    const canvas = document.getElementById('ee-canvas');
+    if (!canvas) return;
+    const W = 640;
+    const H = 360;
+    const ctx = setupHiDpiCanvas(canvas, W, H);
+    const rx = ENDO_EXO_RX[eeSelected];
+    const isExo = rx.type === 'exo';
+    const currentT = eeInitTemp + rx.baseDeltaT * eeAmount * eeProgress;
+
+    // Background
+    ctx.fillStyle = '#090c10';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle divider
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(270, 22);
+    ctx.lineTo(270, H - 22);
+    ctx.stroke();
+
+    // --- LEFT: Calorimeter Beaker & Thermometer ---
+    const bx = 56;
+    const by = 132;
+    const bw = 136;
+    const bh = 168;
+
+    // Glow behind beaker proportional to progress
+    if (eeProgress > 0.02) {
+      const grd = ctx.createRadialGradient(bx + bw / 2, by + bh / 2, 12, bx + bw / 2, by + bh / 2, 118);
+      if (isExo) {
+        grd.addColorStop(0, `rgba(251, 113, 133, ${0.32 * eeProgress})`);
+        grd.addColorStop(1, 'rgba(251, 113, 133, 0)');
+      } else {
+        grd.addColorStop(0, `rgba(56, 189, 248, ${0.32 * eeProgress})`);
+        grd.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      }
+      ctx.fillStyle = grd;
+      ctx.fillRect(0, 0, 268, H);
+    }
+
+    // Heat transfer arrows
+    if (eeProgress > 0.05) {
+      ctx.save();
+      ctx.strokeStyle = isExo ? 'rgba(251, 146, 60, 0.85)' : 'rgba(56, 189, 248, 0.85)';
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.lineWidth = 2;
+      const pulse = (Date.now() * 0.004) % 1;
+      [0.28, 0.54, 0.78].forEach((f) => {
+        const y = by + bh * f;
+        // Left side arrow
+        const xOuter = bx - 32;
+        const xInner = bx - 8;
+        const shift = isExo ? -pulse * 6 : pulse * 6;
+        ctx.beginPath();
+        ctx.moveTo(xInner + shift, y);
+        ctx.lineTo(xOuter + shift, y);
+        ctx.stroke();
+        const tipX = isExo ? xOuter + shift : xInner + shift;
+        const dir = isExo ? 1 : -1;
+        ctx.beginPath();
+        ctx.moveTo(tipX, y);
+        ctx.lineTo(tipX + dir * 6, y - 4);
+        ctx.lineTo(tipX + dir * 6, y + 4);
+        ctx.closePath();
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    // Liquid
+    const liqTop = by + 56;
+    ctx.fillStyle = rx.liquidColor + (isExo ? '55' : '44');
+    ctx.fillRect(bx + 4, liqTop, bw - 8, by + bh - liqTop - 4);
+    ctx.fillStyle = rx.liquidColor;
+    ctx.globalAlpha = 0.28 + 0.25 * eeProgress;
+    ctx.fillRect(bx + 4, liqTop, bw - 8, by + bh - liqTop - 4);
+    ctx.globalAlpha = 1;
+
+    // Beaker outline
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.lineTo(bx, by + bh - 12);
+    ctx.quadraticCurveTo(bx, by + bh, bx + 12, by + bh);
+    ctx.lineTo(bx + bw - 12, by + bh);
+    ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw, by + bh - 12);
+    ctx.lineTo(bx + bw, by);
+    ctx.stroke();
+
+    // Bubbles / steam or frost particles
+    if (eeProgress > 0.04) {
+      const tNow = Date.now() * 0.002;
+      for (let i = 0; i < 8; i++) {
+        const px = bx + 20 + ((i * 19 + Math.sin(tNow + i) * 6) % (bw - 36));
+        const py = isExo
+          ? liqTop - ((tNow * 28 + i * 16) % 72)
+          : liqTop + 12 + ((tNow * 18 + i * 19) % (by + bh - liqTop - 22));
+        ctx.beginPath();
+        ctx.arc(px, py, isExo ? 3 : 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = isExo ? 'rgba(253, 186, 116, 0.55)' : 'rgba(186, 230, 253, 0.55)';
+        ctx.fill();
+      }
+    }
+
+    // Thermometer
+    const tx = bx + bw + 32;
+    const tyTop = 58;
+    const tyBot = 286;
+    ctx.fillStyle = '#151a22';
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    drawRoundRect(ctx, tx - 7, tyTop, 14, tyBot - tyTop, 7);
+    ctx.fill();
+    ctx.stroke();
+
+    const normT = Math.max(0.06, Math.min(1, (currentT + 5) / 85));
+    const colH = (tyBot - tyTop - 16) * normT;
+    const mercColor = isExo ? '#fb7185' : '#38bdf8';
+    ctx.fillStyle = mercColor;
+    ctx.fillRect(tx - 3.5, tyBot - colH - 6, 7, colH + 6);
+    ctx.beginPath();
+    ctx.arc(tx, tyBot + 6, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#94a3b8';
+    ctx.stroke();
+
+    // Thermometer readout
+    ctx.fillStyle = '#eef2f6';
+    ctx.font = '700 13px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${currentT.toFixed(1)}°C`, tx, tyTop - 12);
+
+    ctx.fillStyle = '#8492a6';
+    ctx.font = '600 12px "JetBrains Mono", monospace';
+    ctx.fillText(isExo ? 'q < 0 (EXO)' : 'q > 0 (ENDO)', bx + bw / 2, by + bh + 28);
+
+    // --- RIGHT: Enthalpy Energy Profile Diagram ---
+    const gx = 316;
+    const gyTop = 52;
+    const gyBot = 296;
+    const gw = 294;
+
+    // Axes
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(gx, gyTop);
+    ctx.lineTo(gx, gyBot);
+    ctx.lineTo(gx + gw, gyBot);
+    ctx.stroke();
+
+    ctx.fillStyle = '#bcc6d4';
+    ctx.font = '600 11px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('Enthalpy (H)', gx + 8, gyTop + 10);
+    ctx.textAlign = 'right';
+    ctx.fillText('Reaction Coordinate →', gx + gw, gyBot + 22);
+
+    const rY = isExo ? 156 : 226;
+    const pY = isExo ? 248 : 138;
+    const peakY = Math.min(rY, pY) - Math.max(46, Math.min(82, rx.ea * 0.9));
+
+    const pts = [
+      { x: gx + 10, y: rY },
+      { x: gx + 78, y: rY },
+      { x: gx + 148, y: peakY },
+      { x: gx + 216, y: pY },
+      { x: gx + gw - 10, y: pY }
+    ];
+
+    // Reference dashed lines
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(gx + 78, rY);
+    ctx.lineTo(gx + 216, rY);
+    ctx.stroke();
+    ctx.restore();
+
+    // Curve
+    ctx.strokeStyle = isExo ? '#fb7185' : '#38bdf8';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    ctx.lineTo(pts[1].x, pts[1].y);
+    ctx.bezierCurveTo(gx + 108, rY, gx + 114, peakY, pts[2].x, pts[2].y);
+    ctx.bezierCurveTo(gx + 182, peakY, gx + 186, pY, pts[3].x, pts[3].y);
+    ctx.lineTo(pts[4].x, pts[4].y);
+    ctx.stroke();
+
+    // Ea arrow
+    const eaX = gx + 148;
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(eaX, rY);
+    ctx.lineTo(eaX, peakY + 4);
+    ctx.stroke();
+    ctx.fillStyle = '#fbbf24';
+    ctx.textAlign = 'left';
+    ctx.font = '700 11px "JetBrains Mono", monospace';
+    ctx.fillText('Ea', eaX + 6, (rY + peakY) / 2);
+
+    // ΔH arrow
+    const dhX = gx + 240;
+    ctx.strokeStyle = isExo ? '#fb7185' : '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(dhX, rY);
+    ctx.lineTo(dhX, pY);
+    ctx.stroke();
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.beginPath();
+    const arrowDir = pY > rY ? -1 : 1;
+    ctx.moveTo(dhX, pY);
+    ctx.lineTo(dhX - 4, pY + arrowDir * 7);
+    ctx.lineTo(dhX + 4, pY + arrowDir * 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.textAlign = 'left';
+    ctx.fillText(`ΔH=${rx.dH > 0 ? '+' : ''}${rx.dH}`, dhX - 38, (rY + pY) / 2 - 8);
+
+    // Labels
+    ctx.fillStyle = '#eef2f6';
+    ctx.font = '600 11px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('Reactants', gx + 48, rY - 10);
+    ctx.fillText('Products', gx + gw - 46, pY + 18);
+
+    // Animated marker along reaction curve
+    let mx = pts[0].x;
+    let my = pts[0].y;
+    const p = eeProgress;
+    if (p <= 0.25) {
+      const u = p / 0.25;
+      mx = pts[0].x + (pts[1].x - pts[0].x) * u;
+      my = rY;
+    } else if (p <= 0.55) {
+      const u = (p - 0.25) / 0.3;
+      const omt = 1 - u;
+      mx = omt * omt * omt * pts[1].x + 3 * omt * omt * u * (gx + 108) + 3 * omt * u * u * (gx + 114) + u * u * u * pts[2].x;
+      my = omt * omt * omt * rY + 3 * omt * omt * u * rY + 3 * omt * u * u * peakY + u * u * u * peakY;
+    } else if (p <= 0.85) {
+      const u = (p - 0.55) / 0.3;
+      const omt = 1 - u;
+      mx = omt * omt * omt * pts[2].x + 3 * omt * omt * u * (gx + 182) + 3 * omt * u * u * (gx + 186) + u * u * u * pts[3].x;
+      my = omt * omt * omt * peakY + 3 * omt * omt * u * peakY + 3 * omt * u * u * pY + u * u * u * pY;
+    } else {
+      const u = (p - 0.85) / 0.15;
+      mx = pts[3].x + (pts[4].x - pts[3].x) * u;
+      my = pY;
+    }
+
+    ctx.beginPath();
+    ctx.arc(mx, my, 7, 0, Math.PI * 2);
+    ctx.fillStyle = '#eef2f6';
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = isExo ? '#fb7185' : '#38bdf8';
+    ctx.stroke();
+  }
+
+  function stepEndoExo(ts) {
+    if (!eeRunning) { eeRaf = null; return; }
+    if (!eeLastTs) eeLastTs = ts;
+    const dt = Math.min(0.05, (ts - eeLastTs) / 1000);
+    eeLastTs = ts;
+    eeProgress = Math.min(1, eeProgress + dt * 0.32);
+    updateEndoExoUI();
+    drawEndoExoFrame();
+    if (eeProgress >= 1) {
+      eeRunning = false;
+      eeRaf = null;
+      playTone('complete');
+      updateEndoExoUI();
+      return;
+    }
+    eeRaf = requestAnimationFrame(stepEndoExo);
+  }
+
+  function initEndoExo() {
+    renderEeReactionList();
+    updateEndoExoUI();
+    drawEndoExoFrame();
+
+    document.getElementById('ee-init-temp')?.addEventListener('input', (e) => {
+      eeInitTemp = parseInt(e.target.value, 10) || 25;
+      updateEndoExoUI();
+      drawEndoExoFrame();
+    });
+
+    document.getElementById('ee-amount-slider')?.addEventListener('input', (e) => {
+      eeAmount = parseFloat(e.target.value) || 1;
+      updateEndoExoUI();
+      drawEndoExoFrame();
+    });
+
+    document.getElementById('ee-start-btn')?.addEventListener('click', () => {
+      if (eeProgress >= 1) eeProgress = 0;
+      eeRunning = !eeRunning;
+      eeLastTs = 0;
+      playTone('click');
+      updateEndoExoUI();
+      if (eeRunning && !eeRaf) eeRaf = requestAnimationFrame(stepEndoExo);
+    });
+
+    document.getElementById('ee-reset-btn')?.addEventListener('click', () => {
+      eeRunning = false;
+      eeProgress = 0;
+      eeLastTs = 0;
+      playTone('click');
+      updateEndoExoUI();
+      drawEndoExoFrame();
+    });
+  }
+
+  /* =========================================================
+     EXPERIMENT 9: TEMPERATURE & REACTION RATE SIMULATION
+     ========================================================= */
+  const TR_W = 640;
+  const TR_H = 310;
+  let trTempC = 25;
+  let trRunning = false;
+  let trShowRef = true;
+  let trParticles = [];
+  let trFlashes = [];
+  let trHistory = []; // [{t, pct}]
+  let trElapsed = 0;
+  let trTotalCollisions = 0;
+  let trEffCollisions = 0;
+  let trLastTs = 0;
+  let trRaf = null;
+
+  function trRateMultiplier(tempC) {
+    const T = tempC + 273.15;
+    const Tref = 298.15;
+    // Simplified Arrhenius ratio (Ea/R ≈ 2600 K for responsive visual kinetics)
+    return Math.exp(2600 * (1 / Tref - 1 / T));
+  }
+
+  function resetTempRateParticles() {
+    trParticles = [];
+    trFlashes = [];
+    trHistory = [{ t: 0, pct: 0 }];
+    trElapsed = 0;
+    trTotalCollisions = 0;
+    trEffCollisions = 0;
+    const speedBase = 88 * Math.sqrt((trTempC + 273.15) / 298.15);
+
+    for (let i = 0; i < 36; i++) {
+      const type = i < 18 ? 'A' : 'B';
+      const angle = (i * 2.39996) % (Math.PI * 2);
+      const r = type === 'A' ? 8 : 9;
+      trParticles.push({
+        type,
+        x: 34 + ((i * 67) % (TR_W - 68)),
+        y: 34 + ((i * 97) % (TR_H - 68)),
+        vx: Math.cos(angle) * speedBase,
+        vy: Math.sin(angle) * speedBase,
+        r,
+        cooldown: 0
+      });
+    }
+  }
+
+  function rescaleTempRateSpeeds() {
+    const speedTarget = 88 * Math.sqrt((trTempC + 273.15) / 298.15);
+    trParticles.forEach((p) => {
+      const mag = Math.hypot(p.vx, p.vy) || 1;
+      p.vx = (p.vx / mag) * speedTarget;
+      p.vy = (p.vy / mag) * speedTarget;
+    });
+  }
+
+  function updateTempRateUI() {
+    const Tkelvin = trTempC + 273;
+    const relRate = trRateMultiplier(trTempC);
+    const relKE = (trTempC + 273.15) / 298.15;
+    const cCount = trParticles.filter((p) => p.type === 'C').length;
+    const pct = Math.round((cCount / 36) * 100);
+
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setTxt('tr-temp-c', `${trTempC} °C`);
+    setTxt('tr-temp-k', `${Tkelvin} K`);
+    setTxt('tr-rate-badge', `${relRate.toFixed(2)}×`);
+    setTxt('tr-eff-count', String(trEffCollisions));
+    setTxt('tr-total-count', String(trTotalCollisions));
+    setTxt('tr-ke-val', `${relKE.toFixed(2)}×`);
+    setTxt('tr-progress-val', `${pct}%`);
+
+    const refBtn = document.getElementById('tr-ref-toggle');
+    if (refBtn) {
+      refBtn.textContent = trShowRef ? t('tr_ref_toggle_on') : t('tr_ref_toggle_off');
+      refBtn.classList.toggle('active-toggle', trShowRef);
+      refBtn.setAttribute('aria-pressed', String(trShowRef));
+    }
+
+    const playBtn = document.getElementById('tr-play-btn');
+    if (playBtn) playBtn.textContent = trRunning ? t('btn_pause_sim') : t('btn_start_sim');
+
+    const expEl = document.getElementById('tr-explanation');
+    if (expEl) {
+      if (trTempC < 22) {
+        expEl.textContent = state.lang === 'fa'
+          ? 'در دمای پایین ذرات کند حرکت می‌کنند و تنها بخش کوچکی از برخوردها انرژی لازم برای عبور از Ea را دارند.'
+          : 'At low temperature particles move slowly; few collisions carry enough kinetic energy to clear Ea.';
+      } else if (trTempC <= 45) {
+        expEl.textContent = state.lang === 'fa'
+          ? 'در دمای اتاق سرعت و فراوانی برخوردها متعادل است (حالت مرجع ۱× برای مقایسه).'
+          : 'Near room temperature particle speed and collision rate provide our 1× baseline reference.';
+      } else {
+        expEl.textContent = state.lang === 'fa'
+          ? `در دمای ${trTempC}°C سرعت ذرات و انرژی برخوردها افزایش یافته و سرعت نسبی واکنش حدود ${relRate.toFixed(1)} برابر دمای اتاق است.`
+          : `At ${trTempC}°C both collision frequency and energetic impacts surge, giving roughly ${relRate.toFixed(1)}× the room-temperature rate.`;
+      }
+    }
+
+    const eduRes = document.getElementById('tr-edu-result');
+    if (eduRes) {
+      eduRes.textContent = state.lang === 'fa'
+        ? `دما: ${trTempC}°C (${Tkelvin} K) · برخورد مؤثر: ${trEffCollisions} از ${trTotalCollisions} · تبدیل: ${pct}٪.`
+        : `Temp: ${trTempC}°C (${Tkelvin} K) · Effective collisions: ${trEffCollisions}/${trTotalCollisions} · Conversion: ${pct}%.`;
+    }
+  }
+
+  function drawTempRateCanvas() {
+    const canvas = document.getElementById('tr-canvas');
+    if (!canvas) return;
+    const ctx = setupHiDpiCanvas(canvas, TR_W, TR_H);
+
+    // Subtle thermal background tint
+    const heatFrac = (trTempC - 10) / 90;
+    ctx.fillStyle = '#090c10';
+    ctx.fillRect(0, 0, TR_W, TR_H);
+    const bgGrd = ctx.createLinearGradient(0, TR_H, 0, 0);
+    bgGrd.addColorStop(0, `rgba(${Math.round(14 + heatFrac * 220)}, ${Math.round(165 - heatFrac * 80)}, ${Math.round(233 - heatFrac * 170)}, 0.14)`);
+    bgGrd.addColorStop(1, 'rgba(9,12,16,0)');
+    ctx.fillStyle = bgGrd;
+    ctx.fillRect(0, 0, TR_W, TR_H);
+
+    // Grid
+    ctx.strokeStyle = 'rgba(148,163,184,0.06)';
+    ctx.lineWidth = 1;
+    for (let x = 40; x < TR_W; x += 40) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, TR_H); ctx.stroke();
+    }
+    for (let y = 40; y < TR_H; y += 40) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(TR_W, y); ctx.stroke();
+    }
+
+    // Flashes
+    trFlashes.forEach((f) => {
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.strokeStyle = f.eff ? `rgba(52, 211, 153, ${f.alpha})` : `rgba(148, 163, 184, ${f.alpha * 0.6})`;
+      ctx.lineWidth = f.eff ? 2.6 : 1.2;
+      ctx.stroke();
+    });
+
+    // Particles
+    trParticles.forEach((p) => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.type === 'A' ? '#38bdf8' : p.type === 'B' ? '#fbbf24' : '#34d399';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = '#081018';
+      ctx.font = '700 9px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(p.type, p.x, p.y + 0.5);
+    });
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  function drawTempRateGraph() {
+    const canvas = document.getElementById('tr-graph-canvas');
+    if (!canvas) return;
+    const W = 640;
+    const H = 190;
+    const ctx = setupHiDpiCanvas(canvas, W, H);
+    ctx.fillStyle = '#090c10';
+    ctx.fillRect(0, 0, W, H);
+
+    const padL = 52;
+    const padR = 20;
+    const padT = 20;
+    const padB = 34;
+    const gw = W - padL - padR;
+    const gh = H - padT - padB;
+    const maxT = 20;
+
+    // Axes
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + gh);
+    ctx.lineTo(padL + gw, padT + gh);
+    ctx.stroke();
+
+    ctx.fillStyle = '#8492a6';
+    ctx.font = '500 10px "JetBrains Mono", monospace';
+    ctx.textAlign = 'right';
+    [0, 50, 100].forEach((pct) => {
+      const y = padT + gh - (pct / 100) * gh;
+      ctx.fillText(`${pct}%`, padL - 7, y + 3);
+      ctx.strokeStyle = 'rgba(148,163,184,0.1)';
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(padL + gw, y);
+      ctx.stroke();
+    });
+
+    ctx.textAlign = 'center';
+    ctx.fillText('Time (s)', padL + gw / 2, H - 8);
+    [0, 5, 10, 15, 20].forEach((sec) => {
+      const x = padL + (sec / maxT) * gw;
+      ctx.fillText(`${sec}s`, x, padT + gh + 14);
+    });
+
+    // Reference 25°C curve (dashed)
+    if (trShowRef) {
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.72)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const sec = (i / 40) * maxT;
+        const pct = 100 * (1 - Math.exp(-0.11 * sec));
+        const x = padL + (sec / maxT) * gw;
+        const y = padT + gh - (pct / 100) * gh;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#94a3b8';
+      ctx.textAlign = 'right';
+      ctx.fillText('Ref 25°C', padL + gw - 4, padT + 14);
+    }
+
+    // Active curve
+    if (trHistory.length > 0) {
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      trHistory.forEach((pt, i) => {
+        const x = padL + Math.min(1, pt.t / maxT) * gw;
+        const y = padT + gh - (pt.pct / 100) * gh;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+  }
+
+  function stepTempRate(ts) {
+    if (!trRunning) { trRaf = null; return; }
+    if (!trLastTs) trLastTs = ts;
+    const dt = Math.min(0.04, (ts - trLastTs) / 1000);
+    trLastTs = ts;
+    trElapsed += dt;
+
+    // Move particles & wall bounce
+    trParticles.forEach((p) => {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.cooldown > 0) p.cooldown -= dt;
+      if (p.x < p.r + 4) { p.x = p.r + 4; p.vx = Math.abs(p.vx); }
+      if (p.x > TR_W - p.r - 4) { p.x = TR_W - p.r - 4; p.vx = -Math.abs(p.vx); }
+      if (p.y < p.r + 4) { p.y = p.r + 4; p.vy = Math.abs(p.vy); }
+      if (p.y > TR_H - p.r - 4) { p.y = TR_H - p.r - 4; p.vy = -Math.abs(p.vy); }
+    });
+
+    // Effective collision probability rises strongly with T
+    const reactProb = Math.min(0.85, 0.14 * trRateMultiplier(trTempC));
+
+    for (let i = 0; i < trParticles.length; i++) {
+      for (let j = i + 1; j < trParticles.length; j++) {
+        const a = trParticles[i];
+        const b = trParticles[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy);
+        const minD = a.r + b.r;
+        if (dist < minD && dist > 0.001) {
+          // Elastic push apart
+          const nx = dx / dist;
+          const ny = dy / dist;
+          const overlap = (minD - dist) / 2;
+          a.x -= nx * overlap; a.y -= ny * overlap;
+          b.x += nx * overlap; b.y += ny * overlap;
+
+          const tvx = a.vx; const tvy = a.vy;
+          a.vx = b.vx; a.vy = b.vy;
+          b.vx = tvx; b.vy = tvy;
+
+          if (a.cooldown <= 0 && b.cooldown <= 0) {
+            a.cooldown = 0.2;
+            b.cooldown = 0.2;
+            trTotalCollisions += 1;
+            const isAB = (a.type === 'A' && b.type === 'B') || (a.type === 'B' && b.type === 'A');
+            const mx = (a.x + b.x) / 2;
+            const my = (a.y + b.y) / 2;
+            if (isAB && Math.random() < reactProb) {
+              a.type = 'C';
+              b.type = 'C';
+              trEffCollisions += 1;
+              trFlashes.push({ x: mx, y: my, r: 8, alpha: 0.95, eff: true });
+            } else {
+              trFlashes.push({ x: mx, y: my, r: 6, alpha: 0.5, eff: false });
+            }
+          }
+        }
+      }
+    }
+
+    trFlashes = trFlashes.filter((f) => {
+      f.r += dt * 48;
+      f.alpha -= dt * 2.2;
+      return f.alpha > 0.05;
+    });
+
+    const pct = Math.round((trParticles.filter((p) => p.type === 'C').length / 36) * 100);
+    if (trHistory.length === 0 || trElapsed - trHistory[trHistory.length - 1].t >= 0.25) {
+      trHistory.push({ t: trElapsed, pct });
+    }
+
+    drawTempRateCanvas();
+    drawTempRateGraph();
+    updateTempRateUI();
+
+    if (pct >= 100 || trElapsed >= 20) {
+      trRunning = false;
+      trRaf = null;
+      playTone('complete');
+      updateTempRateUI();
+      return;
+    }
+    trRaf = requestAnimationFrame(stepTempRate);
+  }
+
+  function initTempRate() {
+    resetTempRateParticles();
+    updateTempRateUI();
+    drawTempRateCanvas();
+    drawTempRateGraph();
+
+    const slider = document.getElementById('tr-temp-slider');
+    const syncPresets = () => {
+      document.querySelectorAll('.tr-preset-btn').forEach((b) => {
+        b.classList.toggle('active', parseInt(b.dataset.temp, 10) === trTempC);
+      });
+    };
+
+    slider?.addEventListener('input', (e) => {
+      trTempC = parseInt(e.target.value, 10) || 25;
+      rescaleTempRateSpeeds();
+      syncPresets();
+      updateTempRateUI();
+      drawTempRateCanvas();
+    });
+
+    document.querySelectorAll('.tr-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        trTempC = parseInt(btn.dataset.temp, 10) || 25;
+        if (slider) slider.value = String(trTempC);
+        rescaleTempRateSpeeds();
+        syncPresets();
+        playTone('click');
+        updateTempRateUI();
+        drawTempRateCanvas();
+      });
+    });
+
+    document.getElementById('tr-ref-toggle')?.addEventListener('click', () => {
+      trShowRef = !trShowRef;
+      playTone('click');
+      updateTempRateUI();
+      drawTempRateGraph();
+    });
+
+    document.getElementById('tr-play-btn')?.addEventListener('click', () => {
+      if (trElapsed >= 20 || trParticles.every((p) => p.type === 'C')) {
+        resetTempRateParticles();
+      }
+      trRunning = !trRunning;
+      trLastTs = 0;
+      playTone('click');
+      updateTempRateUI();
+      if (trRunning && !trRaf) trRaf = requestAnimationFrame(stepTempRate);
+    });
+
+    document.getElementById('tr-reset-btn')?.addEventListener('click', () => {
+      trRunning = false;
+      trLastTs = 0;
+      resetTempRateParticles();
+      playTone('click');
+      updateTempRateUI();
+      drawTempRateCanvas();
+      drawTempRateGraph();
+    });
+  }
+
+  /* =========================================================
+     EXPERIMENT 10: FACTORS AFFECTING REACTION RATE
+     ========================================================= */
+  let rfConc = 1.0;
+  let rfSurface = 'chunk'; // chunk | crushed | powder
+  let rfTempC = 25;
+  let rfCatalyst = false;
+  let rfGraphMode = 'rate'; // rate | ea
+  let rfFocus = 'conc'; // conc | surface | temp | catalyst
+  let rfRunning = false;
+  let rfElapsed = 0;
+  let rfBubbles = [];
+  let rfLastTs = 0;
+  let rfRaf = null;
+  const RF_MAX_VOL = 60; // mL CO2
+  const RF_BASE_K = 0.125;
+
+  function rfCalcRateMultiplier() {
+    const concF = rfConc / 1.0;
+    const surfF = rfSurface === 'powder' ? 3.0 : rfSurface === 'crushed' ? 1.75 : 1.0;
+    const tempF = Math.pow(2, (rfTempC - 25) / 15);
+    const catF = rfCatalyst ? 2.1 : 1.0;
+    return concF * surfF * tempF * catF;
+  }
+
+  function rfVolAt(sec, mult) {
+    return RF_MAX_VOL * (1 - Math.exp(-RF_BASE_K * mult * sec));
+  }
+
+  function updateRateFactorsUI() {
+    const mult = rfCalcRateMultiplier();
+    const vol = rfVolAt(rfElapsed, mult);
+    const endTime = Math.min(99, 3.0 / (RF_BASE_K * mult));
+    const eaVal = rfCatalyst ? 42 : 68;
+
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setTxt('rf-conc-disp', `${rfConc.toFixed(1)} M`);
+    setTxt('rf-temp-disp', `${rfTempC} °C`);
+    setTxt('rf-rate-val', `${mult.toFixed(1)}×`);
+    setTxt('rf-vol-val', `${vol.toFixed(1)} mL`);
+    setTxt('rf-end-val', `${endTime.toFixed(1)} s`);
+    setTxt('rf-ea-val', `${eaVal} kJ`);
+
+    const catBtn = document.getElementById('rf-cat-btn');
+    if (catBtn) {
+      catBtn.textContent = rfCatalyst ? t('rf_cat_on') : t('rf_cat_off');
+      catBtn.classList.toggle('active-toggle', rfCatalyst);
+      catBtn.setAttribute('aria-pressed', String(rfCatalyst));
+    }
+
+    const startBtn = document.getElementById('rf-start-btn');
+    if (startBtn) startBtn.textContent = rfRunning ? t('btn_pause_sim') : t('btn_start_rx');
+
+    const expEl = document.getElementById('rf-explanation');
+    if (expEl) {
+      const msgs = {
+        conc: {
+          fa: `افزایش غلظت HCl (الان ${rfConc.toFixed(1)} M) شمار یون‌های H⁺ در واحد حجم را بالا می‌برد و برخوردهای مؤثر بیشتری با سطح CaCO₃ ایجاد می‌کند.`,
+          en: `Raising HCl concentration (${rfConc.toFixed(1)} M) packs more H⁺ ions per unit volume, increasing collision frequency at the CaCO₃ surface.`
+        },
+        surface: {
+          fa: 'پودر کردن جامد سطح تماس در دسترس برای برخورد اسید را به‌شدت افزایش می‌دهد بدون آنکه مقدار نهایی گاز CO₂ عوض شود.',
+          en: 'Crushing or powdering CaCO₃ drastically increases exposed surface area for collisions without changing total CO₂ yield.'
+        },
+        temp: {
+          fa: `در دمای ${rfTempC}°C ذرات پرانرژی‌تر و سریع‌تر حرکت می‌کنند و درصد برخوردهایی که از انرژی فعال‌سازی عبور می‌کنند رشد می‌کند.`,
+          en: `At ${rfTempC}°C particles move faster with greater kinetic energy, increasing both collision rate and the fraction clearing Ea.`
+        },
+        catalyst: {
+          fa: rfCatalyst
+            ? 'کاتالیزور فعال است: مسیر جایگزینی با انرژی فعال‌سازی پایین‌تر (42 kJ به‌جای 68 kJ) فراهم شده و سرعت واکنش بیشتر شده است.'
+            : 'با فعال کردن کاتالیزور و تغییر تب به «نمودار انرژی (Ea)»، کاهش ارتفاع سد انرژی را مشاهده کنید.',
+          en: rfCatalyst
+            ? 'Catalyst active: an alternate pathway lowers activation energy (42 kJ vs 68 kJ), accelerating the reaction.'
+            : 'Toggle the catalyst on and switch to Energy Profile (Ea) to visualize the lowered activation barrier.'
+        }
+      };
+      expEl.textContent = msgs[rfFocus][state.lang === 'fa' ? 'fa' : 'en'];
+    }
+
+    const eduRes = document.getElementById('rf-edu-result');
+    if (eduRes) {
+      eduRes.textContent = state.lang === 'fa'
+        ? `سرعت نسبی فعلی ${mult.toFixed(1)} برابر حالت پایه است؛ زمان تخمینی اتمام: ${endTime.toFixed(1)} ثانیه (حجم نهایی ثابت: 60 mL).`
+        : `Current relative rate is ${mult.toFixed(1)}× baseline; estimated completion: ${endTime.toFixed(1)} s (final yield stays 60 mL).`;
+    }
+  }
+
+  function drawRateFactorsCanvas() {
+    const canvas = document.getElementById('rf-canvas');
+    if (!canvas) return;
+    const W = 640;
+    const H = 270;
+    const ctx = setupHiDpiCanvas(canvas, W, H);
+    ctx.fillStyle = '#090c10';
+    ctx.fillRect(0, 0, W, H);
+
+    // Beaker / flask on left
+    const fx = 90;
+    const fy = 82;
+    const fw = 152;
+    const fh = 156;
+    const liqY = fy + 58;
+
+    // Acid tint opacity scales with concentration
+    const acidAlpha = 0.16 + ((rfConc - 0.5) / 2.5) * 0.34;
+    ctx.fillStyle = `rgba(56, 189, 248, ${acidAlpha.toFixed(2)})`;
+    ctx.fillRect(fx + 4, liqY, fw - 8, fy + fh - liqY - 4);
+
+    // Solid CaCO3 shapes
+    ctx.fillStyle = '#cbd5e1';
+    if (rfSurface === 'chunk') {
+      ctx.beginPath();
+      drawRoundRect(ctx, fx + 44, fy + fh - 40, 64, 30, 6);
+      ctx.fill();
+    } else if (rfSurface === 'crushed') {
+      [26, 52, 76, 102, 42, 86].forEach((ox, idx) => {
+        ctx.beginPath();
+        drawRoundRect(ctx, fx + ox, fy + fh - (idx >= 4 ? 32 : 20), 18, 12, 3);
+        ctx.fill();
+      });
+    } else {
+      for (let i = 0; i < 28; i++) {
+        ctx.beginPath();
+        ctx.arc(fx + 22 + ((i * 19) % 108), fy + fh - 10 - (i % 3) * 6, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Catalyst shimmer particles
+    if (rfCatalyst) {
+      ctx.fillStyle = '#a78bfa';
+      for (let i = 0; i < 10; i++) {
+        ctx.beginPath();
+        ctx.arc(fx + 20 + i * 12, liqY + 34 + Math.sin(Date.now() * 0.004 + i) * 14, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Bubbles
+    rfBubbles.forEach((b) => {
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.72)';
+      ctx.fill();
+    });
+
+    // Flask outline & stopper
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(fx, fy);
+    ctx.lineTo(fx, fy + fh - 10);
+    ctx.quadraticCurveTo(fx, fy + fh, fx + 10, fy + fh);
+    ctx.lineTo(fx + fw - 10, fy + fh);
+    ctx.quadraticCurveTo(fx + fw, fy + fh, fx + fw, fy + fh - 10);
+    ctx.lineTo(fx + fw, fy);
+    ctx.stroke();
+
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(fx - 2, fy - 12, fw + 4, 16);
+
+    // Delivery tube to gas syringe
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(fx + fw / 2, fy - 12);
+    ctx.lineTo(fx + fw / 2, 42);
+    ctx.lineTo(352, 42);
+    ctx.lineTo(352, 134);
+    ctx.stroke();
+
+    // Gas Syringe on right
+    const sx = 352;
+    const sy = 104;
+    const sw = 224;
+    const sh = 60;
+    const vol = rfVolAt(rfElapsed, rfCalcRateMultiplier());
+    const fillW = Math.max(0, (vol / RF_MAX_VOL) * (sw - 26));
+
+    ctx.fillStyle = 'rgba(52, 211, 153, 0.22)';
+    ctx.fillRect(sx, sy + 2, fillW, sh - 4);
+
+    // Syringe plunger
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(sx + fillW, sy + 4, 10, sh - 8);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(sx + fillW + 10, sy + sh / 2 - 4, 34, 8);
+    ctx.fillRect(sx + fillW + 44, sy + 14, 7, sh - 28);
+
+    // Barrel
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(sx, sy, sw, sh);
+
+    // Tick marks
+    ctx.fillStyle = '#8492a6';
+    ctx.font = '500 10px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    [0, 20, 40, 60].forEach((m) => {
+      const tx = sx + (m / RF_MAX_VOL) * (sw - 26);
+      ctx.beginPath();
+      ctx.moveTo(tx, sy + sh);
+      ctx.lineTo(tx, sy + sh + 6);
+      ctx.stroke();
+      ctx.fillText(`${m}mL`, tx, sy + sh + 18);
+    });
+
+    ctx.fillStyle = '#eef2f6';
+    ctx.font = '700 13px "JetBrains Mono", monospace';
+    ctx.fillText(`CO₂: ${vol.toFixed(1)} mL`, sx + sw / 2, sy - 14);
+  }
+
+  function drawRateFactorsGraph() {
+    const canvas = document.getElementById('rf-graph-canvas');
+    if (!canvas) return;
+    const W = 640;
+    const H = 205;
+    const ctx = setupHiDpiCanvas(canvas, W, H);
+    ctx.fillStyle = '#090c10';
+    ctx.fillRect(0, 0, W, H);
+
+    const padL = 56;
+    const padR = 24;
+    const padT = 22;
+    const padB = 34;
+    const gw = W - padL - padR;
+    const gh = H - padT - padB;
+
+    // Axes
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + gh);
+    ctx.lineTo(padL + gw, padT + gh);
+    ctx.stroke();
+
+    if (rfGraphMode === 'rate') {
+      const maxT = 26;
+      const mult = rfCalcRateMultiplier();
+
+      ctx.fillStyle = '#8492a6';
+      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      [0, 30, 60].forEach((m) => {
+        const y = padT + gh - (m / RF_MAX_VOL) * gh;
+        ctx.fillText(`${m} mL`, padL - 7, y + 3);
+        ctx.strokeStyle = 'rgba(148,163,184,0.1)';
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + gw, y); ctx.stroke();
+      });
+      ctx.textAlign = 'center';
+      ctx.fillText('Time (s)', padL + gw / 2, H - 8);
+
+      // Baseline dashed curve
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(148,163,184,0.72)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const sec = (i / 50) * maxT;
+        const x = padL + (sec / maxT) * gw;
+        const y = padT + gh - (rfVolAt(sec, 1.0) / RF_MAX_VOL) * gh;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Current solid curve
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const sec = (i / 60) * maxT;
+        const x = padL + (sec / maxT) * gw;
+        const y = padT + gh - (rfVolAt(sec, mult) / RF_MAX_VOL) * gh;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Current progress dot
+      const dotX = padL + Math.min(1, rfElapsed / maxT) * gw;
+      const dotY = padT + gh - (rfVolAt(rfElapsed, mult) / RF_MAX_VOL) * gh;
+      ctx.beginPath();
+      ctx.arc(dotX, dotY, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#34d399';
+      ctx.fill();
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('--- Baseline (1.0×)', padL + gw - 4, padT + 14);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(`— Current (${mult.toFixed(1)}×)`, padL + gw - 4, padT + 30);
+    } else {
+      // Activation Energy (Ea) Profile
+      const rY = 122;
+      const pY = 148;
+      const peakNoCat = 34;
+      const peakCat = 82;
+
+      const drawPath = (peakY, color, dashed) => {
+        ctx.save();
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = dashed ? 2 : 3;
+        ctx.beginPath();
+        ctx.moveTo(padL + 16, rY);
+        ctx.lineTo(padL + 120, rY);
+        ctx.bezierCurveTo(padL + 190, rY, padL + 215, peakY, padL + gw / 2, peakY);
+        ctx.bezierCurveTo(padL + gw - 215, peakY, padL + gw - 190, pY, padL + gw - 120, pY);
+        ctx.lineTo(padL + gw - 16, pY);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      drawPath(peakNoCat, rfCatalyst ? 'rgba(148,163,184,0.62)' : '#fbbf24', rfCatalyst);
+      if (rfCatalyst) drawPath(peakCat, '#a78bfa', false);
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('Ea (No Catalyst) = 68 kJ', padL + gw / 2, peakNoCat - 8);
+      if (rfCatalyst) {
+        ctx.fillStyle = '#a78bfa';
+        ctx.fillText('Ea (Catalyzed) = 42 kJ', padL + gw / 2, peakCat + 18);
+      }
+
+      ctx.fillStyle = '#8492a6';
+      ctx.fillText('Reaction Coordinate →', padL + gw / 2, H - 8);
+      ctx.textAlign = 'left';
+      ctx.fillText('Reactants', padL + 22, rY - 8);
+      ctx.textAlign = 'right';
+      ctx.fillText('Products', padL + gw - 22, pY - 8);
+    }
+  }
+
+  function stepRateFactors(ts) {
+    if (!rfRunning) { rfRaf = null; return; }
+    if (!rfLastTs) rfLastTs = ts;
+    const dt = Math.min(0.05, (ts - rfLastTs) / 1000);
+    rfLastTs = ts;
+    const mult = rfCalcRateMultiplier();
+    rfElapsed = Math.min(26, rfElapsed + dt);
+
+    const spawnCount = Math.min(4, Math.ceil(mult * 0.7));
+    if (rfVolAt(rfElapsed, mult) < RF_MAX_VOL - 0.8 && Math.random() < 0.72) {
+      for (let i = 0; i < spawnCount; i++) {
+        rfBubbles.push({
+          x: 112 + Math.random() * 108,
+          y: 222,
+          r: 2 + Math.random() * 2.5,
+          vy: 45 + Math.random() * 45 + mult * 8
+        });
+      }
+    }
+    rfBubbles = rfBubbles.filter((b) => {
+      b.y -= b.vy * dt;
+      return b.y > 144;
+    });
+
+    updateRateFactorsUI();
+    drawRateFactorsCanvas();
+    drawRateFactorsGraph();
+
+    if (rfVolAt(rfElapsed, mult) >= RF_MAX_VOL - 0.25 || rfElapsed >= 26) {
+      rfRunning = false;
+      rfRaf = null;
+      playTone('complete');
+      updateRateFactorsUI();
+      return;
+    }
+    rfRaf = requestAnimationFrame(stepRateFactors);
+  }
+
+  function initRateFactors() {
+    updateRateFactorsUI();
+    drawRateFactorsCanvas();
+    drawRateFactorsGraph();
+
+    document.getElementById('rf-conc-slider')?.addEventListener('input', (e) => {
+      rfConc = parseFloat(e.target.value) || 1.0;
+      rfFocus = 'conc';
+      syncRfFocus();
+      updateRateFactorsUI();
+      drawRateFactorsCanvas();
+      drawRateFactorsGraph();
+    });
+
+    document.getElementById('rf-temp-slider')?.addEventListener('input', (e) => {
+      rfTempC = parseInt(e.target.value, 10) || 25;
+      rfFocus = 'temp';
+      syncRfFocus();
+      updateRateFactorsUI();
+      drawRateFactorsGraph();
+    });
+
+    document.querySelectorAll('[data-rf-surface]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rfSurface = btn.dataset.rfSurface;
+        rfFocus = 'surface';
+        document.querySelectorAll('[data-rf-surface]').forEach((b) => b.classList.toggle('active', b === btn));
+        syncRfFocus();
+        playTone('click');
+        updateRateFactorsUI();
+        drawRateFactorsCanvas();
+        drawRateFactorsGraph();
+      });
+    });
+
+    document.getElementById('rf-cat-btn')?.addEventListener('click', () => {
+      rfCatalyst = !rfCatalyst;
+      rfFocus = 'catalyst';
+      syncRfFocus();
+      playTone('click');
+      updateRateFactorsUI();
+      drawRateFactorsCanvas();
+      drawRateFactorsGraph();
+    });
+
+    document.querySelectorAll('[data-rf-gmode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rfGraphMode = btn.dataset.rfGmode;
+        document.querySelectorAll('[data-rf-gmode]').forEach((b) => b.classList.toggle('active', b === btn));
+        playTone('click');
+        drawRateFactorsGraph();
+      });
+    });
+
+    const syncRfFocus = () => {
+      document.querySelectorAll('.rf-focus-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.rfFocus === rfFocus);
+      });
+    };
+    document.querySelectorAll('.rf-focus-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rfFocus = btn.dataset.rfFocus;
+        syncRfFocus();
+        playTone('click');
+        updateRateFactorsUI();
+      });
+    });
+
+    document.getElementById('rf-start-btn')?.addEventListener('click', () => {
+      if (rfElapsed >= 25.5 || rfVolAt(rfElapsed, rfCalcRateMultiplier()) >= RF_MAX_VOL - 0.3) {
+        rfElapsed = 0;
+        rfBubbles = [];
+      }
+      rfRunning = !rfRunning;
+      rfLastTs = 0;
+      playTone('click');
+      updateRateFactorsUI();
+      if (rfRunning && !rfRaf) rfRaf = requestAnimationFrame(stepRateFactors);
+    });
+
+    document.getElementById('rf-reset-btn')?.addEventListener('click', () => {
+      rfRunning = false;
+      rfElapsed = 0;
+      rfBubbles = [];
+      rfConc = 1.0;
+      rfSurface = 'chunk';
+      rfTempC = 25;
+      rfCatalyst = false;
+      const cSl = document.getElementById('rf-conc-slider');
+      const tSl = document.getElementById('rf-temp-slider');
+      if (cSl) cSl.value = '1.0';
+      if (tSl) tSl.value = '25';
+      document.querySelectorAll('[data-rf-surface]').forEach((b) => b.classList.toggle('active', b.dataset.rfSurface === 'chunk'));
+      playTone('click');
+      updateRateFactorsUI();
+      drawRateFactorsCanvas();
+      drawRateFactorsGraph();
+    });
+  }
+
   /* ---------------------------------------------------------
      LANGUAGE SWITCH HANDLER
      --------------------------------------------------------- */
@@ -4982,6 +7378,18 @@
     selectMolecule(molSelected, false);
     updateFlameUI();
     if (currentView === 'flame-test') drawFlameFrame(0);
+
+    renderEqbPresetList();
+    renderEquationBalancer();
+    renderEeReactionList();
+    updateEndoExoUI();
+    drawEndoExoFrame();
+    updateTempRateUI();
+    drawTempRateCanvas();
+    drawTempRateGraph();
+    updateRateFactorsUI();
+    drawRateFactorsCanvas();
+    drawRateFactorsGraph();
 
     if (activeModalKey) {
       openModal(activeModalKey);
@@ -5064,6 +7472,11 @@
     window.addEventListener('resize', () => {
       if (window.innerWidth > 860) {
         closeMobileDrawer();
+      } else {
+        const sb = document.getElementById('lab-sidebar');
+        if (sb && !sb.classList.contains('open')) {
+          sb.setAttribute('aria-hidden', 'true');
+        }
       }
     });
 
@@ -5073,6 +7486,10 @@
     initWaterElectrolysis();
     initMoleculeBuilder();
     initFlameTest();
+    initEquationBalancer();
+    initEndoExo();
+    initTempRate();
+    initRateFactors();
 
     applyLanguage();
     navigateTo('dashboard');
