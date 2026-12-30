@@ -1459,6 +1459,70 @@ html[dir="rtl"] .ab-scale-legend {
 .fam-halogen { background: rgba(139, 92, 246, 0.16); border-color: rgba(167, 139, 250, 0.36); }
 .fam-noble { background: rgba(59, 130, 246, 0.16); border-color: rgba(96, 165, 250, 0.36); }
 .fam-transition { background: rgba(100, 116, 139, 0.18); border-color: rgba(148, 163, 184, 0.32); }
+.fam-post-transition { background: rgba(6, 182, 212, 0.15); border-color: rgba(34, 211, 238, 0.32); }
+.fam-lanthanide { background: rgba(236, 72, 153, 0.15); border-color: rgba(244, 114, 182, 0.34); }
+.fam-actinide { background: rgba(249, 115, 22, 0.16); border-color: rgba(251, 146, 60, 0.34); }
+
+.ptable-spacer {
+  height: 10px;
+}
+
+.ptable-series-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 4px 2px;
+  border-radius: 5px;
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-secondary);
+  text-align: center;
+  user-select: none;
+}
+
+.ptable-series-marker strong {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  direction: ltr;
+}
+
+.ptable-series-marker span {
+  font-size: 0.5rem;
+  line-height: 1.1;
+  opacity: 0.9;
+}
+
+.ptable-series-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-primary);
+  text-align: center;
+  user-select: none;
+}
+
+.ptable-series-label strong {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ptable-series-label span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+  direction: ltr;
+}
 
 .combiner-lower-grid {
   display: grid;

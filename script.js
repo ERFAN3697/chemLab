@@ -144,14 +144,17 @@
 
       /* Exp 2 */
       exp2_full_title: 'ترکیب‌کننده عناصر و جدول تناوبی',
-      exp2_ptable_label: 'جدول تناوبی تعاملی (ساده‌شده)',
+      exp2_ptable_label: 'جدول تناوبی کامل (۱۱۸ عنصر)',
       fam_nonmetal: 'نافلز واکنش‌پذیر',
       fam_alkali: 'فلز قلیایی',
       fam_alkaline: 'قلیایی خاکی',
       fam_metalloid: 'شبه‌فلز',
       fam_halogen: 'هالوژن',
       fam_noble: 'گاز نجیب',
-      fam_transition: 'فلز واسطه / سایر',
+      fam_transition: 'فلز واسطه',
+      fam_post_transition: 'فلز پس‌واسطه',
+      fam_lanthanide: 'لانتانید',
+      fam_actinide: 'اکتینید',
       exp2_chamber_title: 'محفظه ترکیب عناصر',
       btn_clear_sel: 'پاک کردن انتخاب',
       exp2_chamber_hint: '۲ تا ۴ عنصر را انتخاب کنید تا بلافاصله نام و فرمول ترکیب ساخته شود.',
@@ -542,14 +545,17 @@
 
       /* Exp 2 */
       exp2_full_title: 'Element Combiner & Periodic Table',
-      exp2_ptable_label: 'Interactive Simplified Periodic Table',
+      exp2_ptable_label: 'Full Interactive Periodic Table (118 Elements)',
       fam_nonmetal: 'Reactive Nonmetal',
       fam_alkali: 'Alkali Metal',
       fam_alkaline: 'Alkaline Earth',
       fam_metalloid: 'Metalloid',
       fam_halogen: 'Halogen',
       fam_noble: 'Noble Gas',
-      fam_transition: 'Transition / Other Metal',
+      fam_transition: 'Transition Metal',
+      fam_post_transition: 'Post-Transition',
+      fam_lanthanide: 'Lanthanide',
+      fam_actinide: 'Actinide',
       exp2_chamber_title: 'Element Synthesis Chamber',
       btn_clear_sel: 'Clear Selection',
       exp2_chamber_hint: 'Click 2–4 elements to immediately build their chemical name and formula.',
@@ -2117,7 +2123,7 @@
     { z: 12, sym: 'Mg', mass: '24.305', row: 3, col: 2, fam: 'alkaline', role: 'metal', ox: 2, color: '#f59e0b',
       fa: { name: 'منیزیم', famLabel: 'فلز قلیایی خاکی', desc: 'یون Mg²⁺ تشکیل می‌دهد و با اکسیژن و هالوژن‌ها ترکیبات یونی محکم می‌سازد.' },
       en: { name: 'Magnesium', famLabel: 'Alkaline Earth', desc: 'Forms Mg²⁺ ions and reacts readily with oxygen and halogens to form ionic solids.' } },
-    { z: 13, sym: 'Al', mass: '26.982', row: 3, col: 13, fam: 'transition', role: 'metal', ox: 3, color: '#64748b',
+    { z: 13, sym: 'Al', mass: '26.982', row: 3, col: 13, fam: 'post-transition', role: 'metal', ox: 3, color: '#64748b',
       fa: { name: 'آلومینیوم', famLabel: 'فلز پس‌واسطه', desc: 'فلز سبک و مقاوم که معمولاً با از دست دادن ۳ الکترون، کاتیون Al³⁺ تشکیل می‌دهد.' },
       en: { name: 'Aluminum', famLabel: 'Post-Transition Metal', desc: 'Lightweight metal that typically forms +3 cations (Al³⁺).' } },
     { z: 14, sym: 'Si', mass: '28.085', row: 3, col: 14, fam: 'metalloid', role: 'metalloid', ox: 4, color: '#14b8a6',
@@ -2160,6 +2166,148 @@
       fa: { name: 'ید', famLabel: 'هالوژن', desc: 'هالوژن سنگین که با فلزات قلیایی نمک‌های یدید (مانند KI) می‌سازد و برای تیروئید ضروری است.' },
       en: { name: 'Iodine', famLabel: 'Halogen', desc: 'Heavy halogen forming iodide salts (like KI) and essential for thyroid hormones.' } }
   ];
+
+  // Family metadata for the remaining 92 IUPAC elements
+  const EXTRA_FAMILY_META = {
+    nonmetal: { fa: 'نافلز واکنش‌پذیر', en: 'Reactive Nonmetal' },
+    alkali: { fa: 'فلز قلیایی', en: 'Alkali Metal' },
+    alkaline: { fa: 'فلز قلیایی خاکی', en: 'Alkaline Earth' },
+    metalloid: { fa: 'شبه‌فلز', en: 'Metalloid' },
+    halogen: { fa: 'هالوژن', en: 'Halogen' },
+    noble: { fa: 'گاز نجیب', en: 'Noble Gas' },
+    transition: { fa: 'فلز واسطه', en: 'Transition Metal' },
+    'post-transition': { fa: 'فلز پس‌واسطه', en: 'Post-Transition Metal' },
+    lanthanide: { fa: 'لانتانید', en: 'Lanthanide' },
+    actinide: { fa: 'اکتینید', en: 'Actinide' }
+  };
+
+  // [z, sym, mass, row, col, fam, role, ox, negOx, color, faName, enName, faDesc, enDesc]
+  const EXTRA_ELEMENTS_118 = [
+    // Period 4
+    [21, 'Sc', '44.956', 4, 3, 'transition', 'metal', 3, 0, '#64748b', 'اسکاندیم', 'Scandium', 'فلز واسطه سبک که در آلیاژهای هوافضا به کار می‌رود.', 'Lightweight transition metal used in aerospace alloys.'],
+    [22, 'Ti', '47.867', 4, 4, 'transition', 'metal', 4, 0, '#94a3b8', 'تیتانیم', 'Titanium', 'فلز سبک، بسیار مقاوم در برابر خوردگی و زیست‌سازگار.', 'Strong, lightweight, corrosion-resistant metal used in implants and aircraft.'],
+    [23, 'V', '50.942', 4, 5, 'transition', 'metal', 5, 0, '#64748b', 'وانادیم', 'Vanadium', 'فلز واسطه سخت که در تولید فولادهای مقاوم به کار می‌رود.', 'Hard transition metal that strengthens steel alloys.'],
+    [24, 'Cr', '51.996', 4, 6, 'transition', 'metal', 3, 0, '#94a3b8', 'کروم', 'Chromium', 'فلز براق و ضدزنگ؛ ترکیبات آن رنگ‌های درخشان ایجاد می‌کنند.', 'Lustrous metal famous for stainless steel and vivid compounds.'],
+    [25, 'Mn', '54.938', 4, 7, 'transition', 'metal', 2, 0, '#64748b', 'منگنز', 'Manganese', 'در فولادسازی، باتری‌های خشک و آنزیم‌های زیستی نقش دارد.', 'Key element in steelmaking, batteries, and biological enzymes.'],
+    [27, 'Co', '58.933', 4, 9, 'transition', 'metal', 2, 0, '#3b82f6', 'کبالت', 'Cobalt', 'فلز فرومغناطیس که در رنگدانه‌های آبی و باتری‌های لیتیومی کاربرد دارد.', 'Ferromagnetic metal used in blue pigments and lithium-ion batteries.'],
+    [28, 'Ni', '58.693', 4, 10, 'transition', 'metal', 2, 0, '#64748b', 'نیکل', 'Nickel', 'فلز مقاوم در برابر خوردگی که در آلیاژهای فولاد ضدزنگ و سکه به کار می‌رود.', 'Corrosion-resistant metal used in stainless steel and coins.'],
+    [31, 'Ga', '69.723', 4, 13, 'post-transition', 'metal', 3, 0, '#14b8a6', 'گالیم', 'Gallium', 'فلزی نرم که کمی بالاتر از دمای اتاق (۲۹٫۸°C) ذوب می‌شود.', 'Soft metal that melts just above room temperature (29.8 °C).'],
+    [32, 'Ge', '72.630', 4, 14, 'metalloid', 'metalloid', 4, 0, '#0d9488', 'ژرمانیم', 'Germanium', 'شبه‌فلز نیمه‌رسانا که در فیبر نوری و تجهیزات الکترونیکی کاربرد دارد.', 'Semiconductor metalloid used in fiber optics and infrared lenses.'],
+    [33, 'As', '74.922', 4, 15, 'metalloid', 'metalloid', 3, -3, '#14b8a6', 'آرسنیک', 'Arsenic', 'شبه‌فلز سمی که در برخی نیمه‌رساناها مانند گالیم آرسنید استفاده می‌شود.', 'Toxic metalloid used in GaAs semiconductors and alloys.'],
+    [34, 'Se', '78.971', 4, 16, 'nonmetal', 'nonmetal', 4, -2, '#f97316', 'سلنیم', 'Selenium', 'نافلز نیمه‌رسانا با کاربرد در سلول‌های خورشیدی و تغذیه سلولی.', 'Nonmetal used in solar cells, glass decolorizing, and enzymes.'],
+    [36, 'Kr', '83.798', 4, 18, 'noble', 'noble', 0, 0, '#818cf8', 'کریپتون', 'Krypton', 'گاز نجیب بی‌اثر که در لامپ‌های تخلیه الکتریکی و لیزرها کاربرد دارد.', 'Inert noble gas used in flash lamps and specialized lighting.'],
+
+    // Period 5
+    [37, 'Rb', '85.468', 5, 1, 'alkali', 'metal', 1, 0, '#e11d48', 'روبیدیم', 'Rubidium', 'فلز قلیایی بسیار واکنش‌پذیر که در ساعت‌های اتمی به کار می‌رود.', 'Highly reactive alkali metal used in precision atomic clocks.'],
+    [38, 'Sr', '87.62', 5, 2, 'alkaline', 'metal', 2, 0, '#f59e0b', 'استرانسیم', 'Strontium', 'فلز قلیایی خاکی که رنگ قرمز درخشانی در شعله ایجاد می‌کند.', 'Alkaline earth metal that produces a crimson flame test color.'],
+    [39, 'Y', '88.906', 5, 3, 'transition', 'metal', 3, 0, '#64748b', 'ایتریم', 'Yttrium', 'در ساخت فسفرهای LED، لیزرها و ابررساناهای دما‌بالا کاربرد دارد.', 'Used in LED phosphors, lasers, and high-temperature superconductors.'],
+    [40, 'Zr', '91.224', 5, 4, 'transition', 'metal', 4, 0, '#94a3b8', 'زیرکونیم', 'Zirconium', 'فلز مقاوم در برابر حرارت و خوردگی با کاربرد در راکتورهای هسته‌ای.', 'Heat- and corrosion-resistant metal used in nuclear cladding.'],
+    [41, 'Nb', '92.906', 5, 5, 'transition', 'metal', 5, 0, '#64748b', 'نیوبیم', 'Niobium', 'فلز ابررسانا که در آهنرباهای دستگاه MRI به کار می‌رود.', 'Superconducting metal used in MRI magnets and specialty steels.'],
+    [42, 'Mo', '95.95', 5, 6, 'transition', 'metal', 6, 0, '#64748b', 'مولیبدن', 'Molybdenum', 'نقطه ذوب بسیار بالایی دارد و برای تقویت فولاد ضروری است.', 'High-melting transition metal vital for alloy steels and enzymes.'],
+    [43, 'Tc', '[98]', 5, 7, 'transition', 'metal', 7, 0, '#64748b', 'تکنسیم', 'Technetium', 'سبک‌ترین عنصر رادیواکتیو با کاربرد گسترده در تصویربرداری پزشکی.', 'Lightest radioactive element; widely used in medical imaging.'],
+    [44, 'Ru', '101.07', 5, 8, 'transition', 'metal', 3, 0, '#64748b', 'روتنیم', 'Ruthenium', 'فلز گروه پلاتین که به عنوان کاتالیزور و در اتصالات الکتریکی کاربرد دارد.', 'Platinum-group metal used in catalysts and electrical contacts.'],
+    [45, 'Rh', '102.91', 5, 9, 'transition', 'metal', 3, 0, '#94a3b8', 'رودیم', 'Rhodium', 'فلزی نادر و بسیار بازتابنده با کاربرد در مبدل‌های کاتالیزوری.', 'Rare reflective metal essential in automotive catalytic converters.'],
+    [46, 'Pd', '106.42', 5, 10, 'transition', 'metal', 2, 0, '#94a3b8', 'پالادیم', 'Palladium', 'کاتالیزور مؤثر در واکنش‌های هیدروژن‌دار کردن و پیل‌های سوختی.', 'Key catalyst for organic synthesis and fuel cells.'],
+    [48, 'Cd', '112.41', 5, 12, 'transition', 'metal', 2, 0, '#64748b', 'کادمیم', 'Cadmium', 'فلز نرم و سمی با کاربرد پیشین در باتری‌های NiCd و رنگدانه‌ها.', 'Soft toxic metal historically used in NiCd batteries and pigments.'],
+    [49, 'In', '114.82', 5, 13, 'post-transition', 'metal', 3, 0, '#14b8a6', 'ایندیم', 'Indium', 'فلز نرم با کاربرد گسترده در صفحه‌نمایش‌های لمسی (ITO).', 'Soft metal critical for transparent touchscreens (ITO).'],
+    [50, 'Sn', '118.71', 5, 14, 'post-transition', 'metal', 4, 0, '#64748b', 'قلع', 'Tin', 'در ساخت برنز، لحیم و پوشش ضدزنگ قوطی‌ها به کار می‌رود.', 'Used in bronze alloys, solder, and protective tinplate coatings.'],
+    [51, 'Sb', '121.76', 5, 15, 'metalloid', 'metalloid', 3, 0, '#0d9488', 'آنتیموان', 'Antimony', 'شبه‌فلز با کاربرد در بازدارنده‌های شعله و آلیاژهای باتری.', 'Metalloid used in flame retardants and lead-acid battery alloys.'],
+    [52, 'Te', '127.60', 5, 16, 'metalloid', 'metalloid', 4, -2, '#14b8a6', 'تلوریم', 'Tellurium', 'شبه‌فلز نادر که در پنل‌های خورشیدی و آلیاژها استفاده می‌شود.', 'Rare metalloid used in thermoelectric devices and solar panels.'],
+    [54, 'Xe', '131.29', 5, 18, 'noble', 'noble', 0, 0, '#6366f1', 'زنون', 'Xenon', 'گاز نجیب سنگین که در لامپ‌های پرنور و پیشرانه‌های یونی کاربرد دارد.', 'Heavy noble gas used in arc lamps and spacecraft ion thrusters.'],
+
+    // Period 6 (57–71 are placed in the Lanthanides row)
+    [55, 'Cs', '132.91', 6, 1, 'alkali', 'metal', 1, 0, '#e11d48', 'سزیم', 'Cesium', 'فلز قلیایی بسیار واکنش‌پذیر و استاندارد اصلی در ساعت‌های اتمی.', 'Extremely reactive alkali metal defining the SI second in atomic clocks.'],
+    [56, 'Ba', '137.33', 6, 2, 'alkaline', 'metal', 2, 0, '#d97706', 'باریم', 'Barium', 'فلز قلیایی خاکی که رنگ سبز در شعله می‌دهد؛ ترکیبات آن در تصویربرداری گوارشی به کار می‌روند.', 'Alkaline earth metal producing a green flame; BaSO₄ aids X-ray imaging.'],
+    [72, 'Hf', '178.49', 6, 4, 'transition', 'metal', 4, 0, '#64748b', 'هافنیم', 'Hafnium', 'جاذب قوی نوترون با کاربرد در میله‌های کنترل راکتور و تراشه‌ها.', 'Neutron absorber used in nuclear control rods and microchips.'],
+    [73, 'Ta', '180.95', 6, 5, 'transition', 'metal', 5, 0, '#64748b', 'تانتالم', 'Tantalum', 'فلز بسیار مقاوم در برابر اسید با کاربرد در خازن‌های الکترونیکی.', 'Acid-resistant metal used in compact electronic capacitors.'],
+    [74, 'W', '183.84', 6, 6, 'transition', 'metal', 6, 0, '#475569', 'تنگستن', 'Tungsten', 'بالاترین نقطه ذوب را در میان تمام فلزات (۳۴۲۲°C) دارد.', 'Highest melting point of all metals (3422 °C); used in filaments and tools.'],
+    [75, 'Re', '186.21', 6, 7, 'transition', 'metal', 7, 0, '#64748b', 'رنیم', 'Rhenium', 'فلز بسیار نادر و مقاوم در دماهای بالا برای سوپرآلیاژهای موتور جت.', 'Rare refractory metal used in jet-engine superalloys.'],
+    [76, 'Os', '190.23', 6, 8, 'transition', 'metal', 4, 0, '#475569', 'اسمیم', 'Osmium', 'چگال‌ترین عنصر طبیعی شناخته‌شده روی زمین.', 'Densest naturally occurring element on Earth.'],
+    [77, 'Ir', '192.22', 6, 9, 'transition', 'metal', 4, 0, '#64748b', 'ایریدیم', 'Iridium', 'یکی از مقاوم‌ترین فلزات در برابر خوردگی در دمای بالا.', 'One of the most corrosion-resistant elements even at high heat.'],
+    [78, 'Pt', '195.08', 6, 10, 'transition', 'metal', 2, 0, '#cbd5e1', 'پلاتین', 'Platinum', 'فلز نجیب و کاتالیزور عالی در شیمی، جواهرات و پزشکی.', 'Dense noble metal valued as a catalyst, in jewelry, and in medicine.'],
+    [79, 'Au', '196.97', 6, 11, 'transition', 'metal', 3, 0, '#eab308', 'طلا', 'Gold', 'فلز نجیب زردرنگ، بسیار چکش‌خوار و مقاوم در برابر اکسایش.', 'Ductile yellow noble metal highly resistant to oxidation and corrosion.'],
+    [80, 'Hg', '200.59', 6, 12, 'transition', 'metal', 2, 0, '#94a3b8', 'جیوه', 'Mercury', 'تنها فلزی که در دمای اتاق به حالت مایع است.', 'The only metallic element that is liquid at room temperature.'],
+    [81, 'Tl', '204.38', 6, 13, 'post-transition', 'metal', 1, 0, '#0d9488', 'تالیم', 'Thallium', 'فلز نرم و سمی با کاربرد محدود در اپتیک و تصویربرداری قلب.', 'Soft toxic metal used in specialized optics and cardiac imaging.'],
+    [82, 'Pb', '207.2', 6, 14, 'post-transition', 'metal', 2, 0, '#475569', 'سرب', 'Lead', 'فلز سنگین و نرم با کاربرد در محافظ پرتو و باتری‌های خودرو.', 'Dense soft metal used for radiation shielding and car batteries.'],
+    [83, 'Bi', '208.98', 6, 15, 'post-transition', 'metal', 3, 0, '#14b8a6', 'بیسموت', 'Bismuth', 'فلز سنگین کم‌سم که بلورهای رنگین‌کمانی زیبایی تشکیل می‌دهد.', 'Low-toxicity heavy metal forming iridescent hopper crystals.'],
+    [84, 'Po', '[209]', 6, 16, 'post-transition', 'metal', 4, 0, '#0d9488', 'پولونیم', 'Polonium', 'عنصر نادر و به‌شدت رادیواکتیو کشف‌شده توسط ماری کوری.', 'Rare, intensely radioactive element discovered by Marie Curie.'],
+    [85, 'At', '[210]', 6, 17, 'halogen', 'nonmetal', -1, -1, '#7c3aed', 'استاتین', 'Astatine', 'نادرترین هالوژن طبیعی که بسیار ناپایدار و رادیواکتیو است.', 'Rarest naturally occurring halogen; intensely radioactive.'],
+    [86, 'Rn', '[222]', 6, 18, 'noble', 'noble', 0, 0, '#6366f1', 'رادون', 'Radon', 'گاز نجیب سنگین و رادیواکتیو حاصل از واپاشی رادیم.', 'Heavy radioactive noble gas formed from the decay of radium.'],
+
+    // Period 7 (89–103 are placed in the Actinides row)
+    [87, 'Fr', '[223]', 7, 1, 'alkali', 'metal', 1, 0, '#f43f5e', 'فرانسیم', 'Francium', 'فلز قلیایی بسیار نادر و رادیواکتیو با نیمه‌عمر کوتاه.', 'Extremely rare, short-lived radioactive alkali metal.'],
+    [88, 'Ra', '[226]', 7, 2, 'alkaline', 'metal', 2, 0, '#f59e0b', 'رادیم', 'Radium', 'فلز قلیایی خاکی رادیواکتیو که به طور طبیعی می‌درخشد.', 'Radioactive alkaline earth metal discovered in pitchblende ore.'],
+    [104, 'Rf', '[267]', 7, 4, 'transition', 'metal', 4, 0, '#64748b', 'رادرفوردیم', 'Rutherfordium', 'عنصر مصنوعی فرااورانیم نام‌گذاری‌شده به یاد ارنست رادرفورد.', 'Synthetic superheavy element named after Ernest Rutherford.'],
+    [105, 'Db', '[268]', 7, 5, 'transition', 'metal', 5, 0, '#64748b', 'دابنیم', 'Dubnium', 'عنصر مصنوعی کوتاه‌عمر گروه ۵ که در شتاب‌دهنده‌ها ساخته می‌شود.', 'Short-lived synthetic Group 5 transition metal.'],
+    [106, 'Sg', '[269]', 7, 6, 'transition', 'metal', 6, 0, '#64748b', 'سیبورگیم', 'Seaborgium', 'عنصر مصنوعی گروه ۶ نام‌گذاری‌شده به افتخار گلن سیبورگ.', 'Synthetic Group 6 element named after Glenn T. Seaborg.'],
+    [107, 'Bh', '[270]', 7, 7, 'transition', 'metal', 7, 0, '#64748b', 'بوهریم', 'Bohrium', 'عنصر مصنوعی سنگین نام‌گذاری‌شده به یاد نیلز بور.', 'Synthetic superheavy element named after Niels Bohr.'],
+    [108, 'Hs', '[277]', 7, 8, 'transition', 'metal', 8, 0, '#64748b', 'هاسیم', 'Hassium', 'عنصر مصنوعی گروه ۸ با نیمه‌عمر بسیار کوتاه.', 'Very short-lived synthetic Group 8 element.'],
+    [109, 'Mt', '[278]', 7, 9, 'transition', 'metal', 3, 0, '#64748b', 'مایتنریم', 'Meitnerium', 'عنصر مصنوعی نام‌گذاری‌شده به افتخار فیزیکدان لیزه مایتنر.', 'Synthetic element named in honor of physicist Lise Meitner.'],
+    [110, 'Ds', '[281]', 7, 10, 'transition', 'metal', 2, 0, '#64748b', 'دارمشتاتیم', 'Darmstadtium', 'عنصر مصنوعی فوق‌سنگین ساخته‌شده در آزمایشگاه GSI.', 'Synthetic superheavy element created at GSI in Darmstadt.'],
+    [111, 'Rg', '[282]', 7, 11, 'transition', 'metal', 1, 0, '#64748b', 'رونتگنیم', 'Roentgenium', 'عنصر مصنوعی گروه ۱۱ نام‌گذاری‌شده به یاد ویلهلم رونتگن.', 'Synthetic Group 11 element named after Wilhelm Röntgen.'],
+    [112, 'Cn', '[285]', 7, 12, 'transition', 'metal', 2, 0, '#64748b', 'کوپرنیسیم', 'Copernicium', 'عنصر فوق‌سنگین فرار نام‌گذاری‌شده به یاد نیکلاس کوپرنیک.', 'Volatile superheavy element named after Nicolaus Copernicus.'],
+    [113, 'Nh', '[286]', 7, 13, 'post-transition', 'metal', 1, 0, '#14b8a6', 'نیهونیم', 'Nihonium', 'عنصر مصنوعی گروه ۱۳ کشف‌شده در مؤسسه RIKEN ژاپن.', 'Synthetic Group 13 element discovered at RIKEN in Japan.'],
+    [114, 'Fl', '[289]', 7, 14, 'post-transition', 'metal', 2, 0, '#14b8a6', 'فلروویم', 'Flerovium', 'عنصر مصنوعی گروه ۱۴ نزدیک به جزیره پایداری هسته‌ای.', 'Synthetic Group 14 element near the predicted island of stability.'],
+    [115, 'Mc', '[290]', 7, 15, 'post-transition', 'metal', 1, 0, '#14b8a6', 'مسکوویم', 'Moscovium', 'عنصر فوق‌سنگین گروه ۱۵ با نیمه‌عمر کسری از ثانیه.', 'Superheavy Group 15 element decaying in fractions of a second.'],
+    [116, 'Lv', '[293]', 7, 16, 'post-transition', 'metal', 2, 0, '#14b8a6', 'لیورموریم', 'Livermorium', 'عنصر مصنوعی گروه ۱۶ نام‌گذاری‌شده به یاد آزمایشگاه لیورمور.', 'Synthetic Group 16 element named after Livermore Laboratory.'],
+    [117, 'Ts', '[294]', 7, 17, 'halogen', 'nonmetal', -1, -1, '#7c3aed', 'تنسین', 'Tennessine', 'دومین عنصر سنگین جدول در گروه هالوژن‌ها.', 'Second-heaviest known element, sitting in the halogen group.'],
+    [118, 'Og', '[294]', 7, 18, 'noble', 'noble', 0, 0, '#6366f1', 'اوگانسون', 'Oganesson', 'سنگین‌ترین عنصر شناخته‌شده جدول تناوبی با عدد اتمی ۱۱۸.', 'Heaviest known element (Z = 118), completing Period 7.'],
+
+    // Lanthanides (Row 9, Cols 4–18)
+    [57, 'La', '138.91', 9, 4, 'lanthanide', 'metal', 3, 0, '#f472b6', 'لانتان', 'Lanthanum', 'نخستین عنصر سری لانتانیدها با کاربرد در لنزهای دوربین و باتری‌ها.', 'First element of the lanthanide series; used in optics and batteries.'],
+    [58, 'Ce', '140.12', 9, 5, 'lanthanide', 'metal', 3, 0, '#ec4899', 'سریم', 'Cerium', 'فراوان‌ترین عنصر خاکی نادر با کاربرد در کاتالیزورها و شیشه.', 'Most abundant rare-earth metal; used in catalysts and glass polishing.'],
+    [59, 'Pr', '140.91', 9, 6, 'lanthanide', 'metal', 3, 0, '#f472b6', 'پرازئودیمیم', 'Praseodymium', 'در ساخت آهنرباهای قوی و شیشه‌های محافظ جوشکاری کاربرد دارد.', 'Used in strong permanent magnets and welder’s safety glass.'],
+    [60, 'Nd', '144.24', 9, 7, 'lanthanide', 'metal', 3, 0, '#ec4899', 'نئودیمیم', 'Neodymium', 'قوی‌ترین آهنرباهای دائمی جهان (NdFeB) از آن ساخته می‌شوند.', 'Forms the world’s strongest permanent magnets (NdFeB).'],
+    [61, 'Pm', '[145]', 9, 8, 'lanthanide', 'metal', 3, 0, '#f472b6', 'پرومتیم', 'Promethium', 'تنها لانتانید کاملاً رادیواکتیو با کاربرد در باتری‌های هسته‌ای.', 'The only radioactive lanthanide, used in beta-voltaic cells.'],
+    [62, 'Sm', '150.36', 9, 9, 'lanthanide', 'metal', 3, 0, '#ec4899', 'ساماریم', 'Samarium', 'در آهنرباهای مقاوم به دما و درمان برخی سرطان‌ها به کار می‌رود.', 'Used in high-temperature magnets and cancer radiotherapy.'],
+    [63, 'Eu', '151.96', 9, 10, 'lanthanide', 'metal', 3, 0, '#f472b6', 'یوروپیم', 'Europium', 'مسئول نور قرمز در صفحه‌نمایش‌ها و جوهر امنیتی اسکناس‌ها.', 'Produces vivid red phosphors in displays and anti-counterfeit inks.'],
+    [64, 'Gd', '157.25', 9, 11, 'lanthanide', 'metal', 3, 0, '#ec4899', 'گادولینیم', 'Gadolinium', 'به عنوان ماده حاجب در تصویربرداری MRI استفاده می‌شود.', 'Widely used as a contrast agent in MRI medical scans.'],
+    [65, 'Tb', '158.93', 9, 12, 'lanthanide', 'metal', 3, 0, '#f472b6', 'تربیم', 'Terbium', 'در فسفرهای سبز، لیزرهای حالت جامد و حسگرهای صوتی به کار می‌رود.', 'Used in green phosphors, solid-state lasers, and sonar actuators.'],
+    [66, 'Dy', '162.50', 9, 13, 'lanthanide', 'metal', 3, 0, '#ec4899', 'دیسپروزیم', 'Dysprosium', 'مقاومت حرارتی آهنرباهای نئودیمیمی را در خودروهای برقی افزایش می‌دهد.', 'Boosts heat tolerance of EV traction-motor magnets.'],
+    [67, 'Ho', '164.93', 9, 14, 'lanthanide', 'metal', 3, 0, '#f472b6', 'هولمیم', 'Holmium', 'بالاترین گشتاور مغناطیسی را در بین عناصر دارد و در لیزرهای جراحی به کار می‌رود.', 'Possesses the highest magnetic moment; used in surgical lasers.'],
+    [68, 'Er', '167.26', 9, 15, 'lanthanide', 'metal', 3, 0, '#ec4899', 'اربیم', 'Erbium', 'عنصر کلیدی در تقویت‌کننده‌های فیبر نوری اینترنت جهانی.', 'Essential dopant for long-distance optical fiber amplifiers.'],
+    [69, 'Tm', '168.93', 9, 16, 'lanthanide', 'metal', 3, 0, '#f472b6', 'تولیم', 'Thulium', 'در دستگاه‌های پرتو ایکس قابل حمل و لیزرهای دقیق کاربرد دارد.', 'Used in portable X-ray sources and medical fiber lasers.'],
+    [70, 'Yb', '173.05', 9, 17, 'lanthanide', 'metal', 3, 0, '#ec4899', 'ایتربیم', 'Ytterbium', 'در لیزرهای صنعتی، فولاد ضدزنگ و ساعت‌های اتمی دقیق کاربرد دارد.', 'Used in industrial fiber lasers and ultra-precise optical clocks.'],
+    [71, 'Lu', '174.97', 9, 18, 'lanthanide', 'metal', 3, 0, '#f472b6', 'لوتتیم', 'Lutetium', 'سنگین‌ترین و سخت‌ترین لانتانید با کاربرد در اسکنرهای PET.', 'Densest and hardest lanthanide; used in PET scan detectors.'],
+
+    // Actinides (Row 10, Cols 4–18)
+    [89, 'Ac', '[227]', 10, 4, 'actinide', 'metal', 3, 0, '#fb923c', 'اکتینیم', 'Actinium', 'عنصر رادیواکتیو آغازگر سری اکتینیدها که در نور آبی می‌درخشد.', 'Radioactive starter of the actinide series with a faint blue glow.'],
+    [90, 'Th', '232.04', 10, 5, 'actinide', 'metal', 4, 0, '#f97316', 'توریم', 'Thorium', 'اکتینید کم‌خطرتر با کاربرد در راکتورهای نسل آینده و سرامیک‌های نسوز.', 'Weakly radioactive actinide studied for next-generation reactors.'],
+    [91, 'Pa', '231.04', 10, 6, 'actinide', 'metal', 5, 0, '#fb923c', 'پروتاکتینیم', 'Protactinium', 'عنصر نادر، متراکم و رادیواکتیو در سنگ معدن اورانیم.', 'Rare, dense, radioactive metal found in trace uranium ores.'],
+    [92, 'U', '238.03', 10, 7, 'actinide', 'metal', 6, 0, '#22c55e', 'اورانیم', 'Uranium', 'سوخت اصلی نیروگاه‌های هسته‌ای؛ ایزوتوپ U-235 شکافت‌پذیر است.', 'Primary fuel for nuclear power reactors (fissile U-235).'],
+    [93, 'Np', '[237]', 10, 8, 'actinide', 'metal', 5, 0, '#fb923c', 'نپتونیم', 'Neptunium', 'نخستین عنصر فرااورانیم که در سال ۱۹۴۰ ساخته شد.', 'First synthetic transuranium element, produced in 1940.'],
+    [94, 'Pu', '[244]', 10, 9, 'actinide', 'metal', 4, 0, '#f97316', 'پلوتونیم', 'Plutonium', 'عنصر شکافت‌پذیر با کاربرد در منابع تغذیه فضاپیماهای دوربرد.', 'Fissile actinide used in deep-space RTG power generators.'],
+    [95, 'Am', '[243]', 10, 10, 'actinide', 'metal', 3, 0, '#fb923c', 'امریسیم', 'Americium', 'ایزوتوپ Am-241 در آشکارسازهای دود خانگی به کار می‌رود.', 'Am-241 is commonly used in household ionization smoke detectors.'],
+    [96, 'Cm', '[247]', 10, 11, 'actinide', 'metal', 3, 0, '#f97316', 'کوریم', 'Curium', 'به افتخار ماری و پیر کوری نام‌گذاری شده و منبع پرتو آلفا است.', 'Named after Marie and Pierre Curie; used in Mars rover spectrometers.'],
+    [97, 'Bk', '[247]', 10, 12, 'actinide', 'metal', 3, 0, '#fb923c', 'برکلیم', 'Berkelium', 'عنصر مصنوعی رادیواکتیو برای سنتز عناصر فوق‌سنگین‌تر.', 'Synthetic radioactive actinide used to synthesize heavier elements.'],
+    [98, 'Cf', '[251]', 10, 13, 'actinide', 'metal', 3, 0, '#f97316', 'کالیفرنیم', 'Californium', 'منبع قدرتمند نوترون برای راه‌اندازی راکتورها و آنالیز مواد.', 'Strong neutron emitter used to start nuclear reactors and test materials.'],
+    [99, 'Es', '[252]', 10, 14, 'actinide', 'metal', 3, 0, '#fb923c', 'اینشتینیم', 'Einsteinium', 'عنصر مصنوعی نام‌گذاری‌شده به افتخار آلبرت اینشتین.', 'Synthetic actinide named in honor of Albert Einstein.'],
+    [100, 'Fm', '[257]', 10, 15, 'actinide', 'metal', 3, 0, '#f97316', 'فرمیم', 'Fermium', 'سنگین‌ترین عنصری که با بمباران نوترونی ساخته می‌شود.', 'Heaviest element producible by neutron bombardment of lighter actinides.'],
+    [101, 'Md', '[258]', 10, 16, 'actinide', 'metal', 3, 0, '#fb923c', 'مندلیفیم', 'Mendelevium', 'به افتخار دیمیتری مندلیف، طراح جدول تناوبی، نام‌گذاری شده است.', 'Named after Dmitri Mendeleev, creator of the periodic table.'],
+    [102, 'No', '[259]', 10, 17, 'actinide', 'metal', 2, 0, '#f97316', 'نوبلیم', 'Nobelium', 'عنصر مصنوعی کوتاه‌عمر نام‌گذاری‌شده به یاد آلفرد نوبل.', 'Short-lived synthetic actinide named after Alfred Nobel.'],
+    [103, 'Lr', '[266]', 10, 18, 'actinide', 'metal', 3, 0, '#fb923c', 'لارنسیم', 'Lawrencium', 'واپسین عنصر سری اکتینیدها با عدد اتمی ۱۰۳.', 'Final element of the actinide series (atomic number 103).']
+  ];
+
+  EXTRA_ELEMENTS_118.forEach((t) => {
+    const [z, sym, mass, row, col, fam, role, ox, negOx, color, faName, enName, faDesc, enDesc] = t;
+    const famMeta = EXTRA_FAMILY_META[fam] || { fa: fam, en: fam };
+    const entry = {
+      z,
+      sym,
+      mass,
+      row,
+      col,
+      fam,
+      role,
+      ox,
+      color,
+      fa: { name: faName, famLabel: famMeta.fa, desc: faDesc },
+      en: { name: enName, famLabel: famMeta.en, desc: enDesc }
+    };
+    if (negOx < 0) entry.negOx = negOx;
+    ELEMENTS.push(entry);
+  });
+  ELEMENTS.sort((a, b) => a.z - b.z);
 
   const COMPOUNDS = {
     H2O: {
@@ -3647,7 +3795,12 @@
     N: { fa: 'نیترید', en: 'nitride', enCap: 'Nitride' },
     P: { fa: 'فسفید', en: 'phosphide', enCap: 'Phosphide' },
     C: { fa: 'کاربید', en: 'carbide', enCap: 'Carbide' },
-    H: { fa: 'هیدرید', en: 'hydride', enCap: 'Hydride' }
+    H: { fa: 'هیدرید', en: 'hydride', enCap: 'Hydride' },
+    Se: { fa: 'سلنید', en: 'selenide', enCap: 'Selenide' },
+    Te: { fa: 'تلورید', en: 'telluride', enCap: 'Telluride' },
+    As: { fa: 'آرسنید', en: 'arsenide', enCap: 'Arsenide' },
+    At: { fa: 'استاتید', en: 'astatide', enCap: 'Astatide' },
+    Ts: { fa: 'تنسید', en: 'tennesside', enCap: 'Tennesside' }
   };
 
   const SPECIAL_BINARY = {
@@ -3884,7 +4037,7 @@
       ani = a;
       isIonic = b.role === 'metal';
     } else if (!isMetalA && !isMetalB) {
-      const orderPriority = ['H', 'C', 'P', 'N', 'S', 'I', 'Br', 'Cl', 'O', 'F'];
+      const orderPriority = ['H', 'C', 'P', 'N', 'Se', 'S', 'Ts', 'At', 'I', 'Br', 'Cl', 'O', 'F'];
       const pA = orderPriority.indexOf(a.sym);
       const pB = orderPriority.indexOf(b.sym);
       if (pA < pB && a.ox > 0 && b.negOx < 0) {
@@ -4127,6 +4280,41 @@
       });
       grid.appendChild(tile);
     });
+
+    // Series placeholders (57–71, 89–103), spacer row, and row labels for Lanthanides / Actinides
+    const markers = [
+      { row: 6, col: 3, range: '57–71', label: state.lang === 'fa' ? 'لانتانید' : 'Lanthanides', fam: 'lanthanide', targetRow: 9 },
+      { row: 7, col: 3, range: '89–103', label: state.lang === 'fa' ? 'اکتینید' : 'Actinides', fam: 'actinide', targetRow: 10 }
+    ];
+    markers.forEach((m) => {
+      const cell = document.createElement('div');
+      cell.className = `ptable-series-marker fam-${m.fam}`;
+      cell.style.gridRow = String(m.row);
+      cell.style.gridColumn = String(m.col);
+      cell.innerHTML = `<strong>${m.range}</strong><span>${m.label}</span>`;
+      grid.appendChild(cell);
+    });
+
+    const spacer = document.createElement('div');
+    spacer.className = 'ptable-spacer';
+    spacer.style.gridRow = '8';
+    spacer.style.gridColumn = '1 / -1';
+    spacer.setAttribute('aria-hidden', 'true');
+    grid.appendChild(spacer);
+
+    const rowLabels = [
+      { row: 9, range: '57–71', title: state.lang === 'fa' ? 'لانتانیدها (La–Lu)' : 'Lanthanides (La–Lu)', fam: 'lanthanide' },
+      { row: 10, range: '89–103', title: state.lang === 'fa' ? 'اکتینیدها (Ac–Lr)' : 'Actinides (Ac–Lr)', fam: 'actinide' }
+    ];
+    rowLabels.forEach((rl) => {
+      const lbl = document.createElement('div');
+      lbl.className = `ptable-series-label fam-${rl.fam}`;
+      lbl.style.gridRow = String(rl.row);
+      lbl.style.gridColumn = '1 / 4';
+      lbl.innerHTML = `<strong>${rl.title}</strong><span>${rl.range}</span>`;
+      grid.appendChild(lbl);
+    });
+
     applyPeriodicFilter();
   }
 
@@ -6194,8 +6382,15 @@
 
       const tr = document.createElement('tr');
       const nameObj = EQB_ELEMENT_NAMES[el];
+      const ptEl = !nameObj ? ELEMENTS.find((item) => item.sym === el) : null;
       const tdEl = document.createElement('td');
-      tdEl.textContent = nameObj ? `${el} (${state.lang === 'fa' ? nameObj.fa : nameObj.en})` : el;
+      if (nameObj) {
+        tdEl.textContent = `${el} (${state.lang === 'fa' ? nameObj.fa : nameObj.en})`;
+      } else if (ptEl) {
+        tdEl.textContent = `${el} (${(ptEl[state.lang] || ptEl.fa).name})`;
+      } else {
+        tdEl.textContent = el;
+      }
 
       const tdL = document.createElement('td');
       tdL.className = 'tabular ltr-isolate';
