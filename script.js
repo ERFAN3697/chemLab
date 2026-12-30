@@ -2950,11 +2950,158 @@
     return `rgb(${r}, ${g}, ${b})`;
   }
 
+  function hexToRgbObj(hex) {
+    if (!hex || !hex.startsWith('#') || hex.length !== 7) {
+      return { r: 226, g: 232, b: 240 };
+    }
+    const num = parseInt(hex.slice(1), 16);
+    return {
+      r: (num >> 16) & 255,
+      g: (num >> 8) & 255,
+      b: num & 255
+    };
+  }
+
+  function rgbCss(c, alpha = 1) {
+    const r = Math.max(0, Math.min(255, Math.round(c.r)));
+    const g = Math.max(0, Math.min(255, Math.round(c.g)));
+    const b = Math.max(0, Math.min(255, Math.round(c.b)));
+    return alpha >= 1 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function mixRgb(a, b, t) {
+    const k = Math.max(0, Math.min(1, t));
+    return {
+      r: a.r + (b.r - a.r) * k,
+      g: a.g + (b.g - a.g) * k,
+      b: a.b + (b.b - a.b) * k
+    };
+  }
+
+  function getDepthNorm(z, zMin, zMax) {
+    const span = Math.max(0.6, zMax - zMin);
+    return Math.max(0, Math.min(1, (z - zMin) / span));
+  }
+
+  function drawStudioStage3D(ctx, w, h, projected, rx, ry, opts) {
+    const { scale, fov, zFactor, floorRadius, zMin, zMax, centerY, maxAtomBottom } = opts;
+
+    // 1. Studio key-light backdrop (upper-left warm-neutral light over dark slate)
+    const bgGrad = ctx.createRadialGradient(
+      w * 0.28, h * 0.16, Math.min(w, h) * 0.04,
+      w * 0.5, h * 0.52, Math.max(w, h) * 0.85
+    );
+    bgGrad.addColorStop(0, '#1e293b');
+    bgGrad.addColorStop(0.52, '#0e1520');
+    bgGrad.addColorStop(1, '#070a0f');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle cool rim ambient lift at bottom-right
+    const rimBg = ctx.createRadialGradient(
+      w * 0.82, h * 0.88, 10,
+      w * 0.82, h * 0.88, Math.max(w, h) * 0.55
+    );
+    rimBg.addColorStop(0, 'rgba(56, 189, 248, 0.09)');
+    rimBg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = rimBg;
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. Projected 3D perspective floor turntable positioned cleanly inside canvas bounds
+    const tilt = Math.max(0.24, Math.min(0.42, 0.27 + Math.abs(Math.sin(rx)) * 0.16));
+    const maxRingRx = Math.min(w * 0.42, floorRadius * scale);
+    const maxRingRy = Math.min(h * 0.14, maxRingRx * tilt);
+    const floorCenterY = Math.min(h - maxRingRy - 6, Math.max(centerY + scale * 0.88, maxAtomBottom + 10));
+
+    const projFloor = (fx, fz) => {
+      const cosY = Math.cos(ry);
+      const sinY = Math.sin(ry);
+      const rx1 = fx * cosY + fz * sinY;
+      const rz1 = -fx * sinY + fz * cosY;
+      const persp = fov / Math.max(160, fov + rz1 * zFactor * 0.6);
+      const nx = rx1 / floorRadius;
+      const nz = rz1 / floorRadius;
+      return {
+        x: w / 2 + nx * maxRingRx * persp,
+        y: floorCenterY + nz * maxRingRy * persp,
+        p: persp
+      };
+    };
+
+    const segs = 40;
+    const drawFloorRing = (radScale, strokeStyle, fillStyle, lineWidth = 1) => {
+      ctx.beginPath();
+      for (let i = 0; i <= segs; i++) {
+        const ang = (i / segs) * Math.PI * 2;
+        const pt = projFloor(Math.cos(ang) * floorRadius * radScale, Math.sin(ang) * floorRadius * radScale);
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.closePath();
+      if (fillStyle) {
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+      if (strokeStyle) {
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
+    };
+
+    drawFloorRing(1.0, 'rgba(148, 163, 184, 0.2)', 'rgba(148, 163, 184, 0.045)', 1.1);
+    drawFloorRing(0.58, 'rgba(56, 189, 248, 0.12)', null, 1);
+
+    // Rotating cross-axes on floor so rotation direction is immediately obvious
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.13)';
+    ctx.lineWidth = 1;
+    [
+      [[-floorRadius, 0], [floorRadius, 0]],
+      [[0, -floorRadius], [0, floorRadius]]
+    ].forEach(([a, b]) => {
+      const pA = projFloor(a[0], a[1]);
+      const pB = projFloor(b[0], b[1]);
+      ctx.beginPath();
+      ctx.moveTo(pA.x, pA.y);
+      ctx.lineTo(pB.x, pB.y);
+      ctx.stroke();
+    });
+
+    // 3. Soft cast drop shadows projected directly onto the turntable floor
+    projected.forEach((p) => {
+      const depthT = getDepthNorm(p.z, zMin, zMax);
+      const distToFloor = Math.max(0, floorCenterY - (p.y + p.radius * 0.5));
+      const liftNorm = Math.max(0, Math.min(1, distToFloor / Math.max(40, h * 0.45)));
+      const shadowX = p.x + 7 * (0.4 + liftNorm * 0.8) * p.scale;
+      const nz = Math.max(-0.95, Math.min(0.95, p.z3d / Math.max(0.9, floorRadius)));
+      const shadowY = floorCenterY + nz * maxRingRy * 0.82;
+      const rxS = p.radius * (0.76 + liftNorm * 0.52);
+      const ryS = rxS * Math.max(0.28, tilt * 0.85);
+      const alpha = (0.5 - liftNorm * 0.24) * (1 - depthT * 0.32);
+      if (alpha <= 0.04) return;
+
+      const sGrad = ctx.createRadialGradient(shadowX, shadowY, 1, shadowX, shadowY, rxS);
+      sGrad.addColorStop(0, `rgba(2, 5, 10, ${alpha.toFixed(3)})`);
+      sGrad.addColorStop(0.55, `rgba(2, 5, 10, ${(alpha * 0.45).toFixed(3)})`);
+      sGrad.addColorStop(1, 'rgba(2, 5, 10, 0)');
+      ctx.save();
+      ctx.translate(shadowX, shadowY);
+      ctx.scale(1, ryS / Math.max(1, rxS));
+      ctx.fillStyle = sGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, rxS, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+
   function drawClippedBond3D(ctx, p1, p2, opts) {
     const order = opts.order || 1;
     const ionic = !!opts.ionic;
     const baseWidth = opts.width || 6;
     const doubleOffset = opts.doubleOffset || 4;
+    const zMin = opts.zMin ?? -1.2;
+    const zMax = opts.zMax ?? 1.2;
     const avgScale = (p1.scale + p2.scale) / 2;
 
     const far = p1.z >= p2.z ? p1 : p2;
@@ -2968,6 +3115,10 @@
     const uy = dy / len;
     const nx = -uy;
     const ny = ux;
+
+    const depthFar = getDepthNorm(far.z, zMin, zMax);
+    const depthNear = getDepthNorm(near.z, zMin, zMax);
+    const depthMid = (depthFar + depthNear) / 2;
 
     const scaledOff = doubleOffset * avgScale;
     const offsets =
@@ -2985,6 +3136,12 @@
           ? Math.max(2.2, baseWidth * 0.82)
           : Math.max(2.5, baseWidth);
     const hw = lw / 2;
+
+    const fogRgb = { r: 16, g: 24, b: 38 };
+    const edgeRgb = mixRgb({ r: 66, g: 80, b: 98 }, fogRgb, depthMid * 0.55);
+    const midRgb = mixRgb({ r: 158, g: 174, b: 194 }, fogRgb, depthMid * 0.52);
+    const hiRgb = mixRgb({ r: 238, g: 244, b: 252 }, fogRgb, depthMid * 0.45);
+    const lowRgb = mixRgb({ r: 42, g: 52, b: 68 }, fogRgb, depthMid * 0.58);
 
     offsets.forEach((off) => {
       const clampFar = Math.min(far.radius * 0.88, Math.abs(off) + (ionic ? 0 : hw * 0.35));
@@ -3011,40 +3168,164 @@
       ctx.save();
       ctx.lineCap = 'butt';
       if (ionic) {
+        const ionicAlpha = (0.86 - depthMid * 0.42).toFixed(2);
         ctx.setLineDash([4, 3.5]);
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.82)';
+        ctx.strokeStyle = `rgba(56, 189, 248, ${ionicAlpha})`;
         ctx.lineWidth = lw;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(ex, ey);
         ctx.stroke();
       } else {
-        // Subtle dark casing so rods stand out cleanly over dark backgrounds or rear atoms
-        ctx.strokeStyle = 'rgba(9, 12, 16, 0.55)';
-        ctx.lineWidth = lw + 1.6;
+        // Dark casing separates rod cleanly from backdrop and nearby atoms
+        ctx.strokeStyle = `rgba(5, 8, 14, ${(0.65 - depthMid * 0.2).toFixed(2)})`;
+        ctx.lineWidth = lw + 1.8;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(ex, ey);
         ctx.stroke();
 
-        // Perpendicular cross-section gradient for true 3D cylindrical lighting
-        const grad = ctx.createLinearGradient(
+        // Cylindrical cross-section shading lit from upper-left key light
+        const cylGrad = ctx.createLinearGradient(
           mx - nx * hw, my - ny * hw,
           mx + nx * hw, my + ny * hw
         );
-        grad.addColorStop(0, '#475569');
-        grad.addColorStop(0.32, '#e2e8f0');
-        grad.addColorStop(0.62, '#94a3b8');
-        grad.addColorStop(1, '#334155');
-        ctx.strokeStyle = grad;
+        cylGrad.addColorStop(0, rgbCss(edgeRgb));
+        cylGrad.addColorStop(0.28, rgbCss(hiRgb));
+        cylGrad.addColorStop(0.58, rgbCss(midRgb));
+        cylGrad.addColorStop(1, rgbCss(lowRgb));
+        ctx.strokeStyle = cylGrad;
         ctx.lineWidth = lw;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(ex, ey);
         ctx.stroke();
+
+        // Subtle longitudinal depth shading (darker at the far socket, brighter toward the near atom)
+        if (Math.abs(near.z - far.z) > 0.14) {
+          const longGrad = ctx.createLinearGradient(sx, sy, ex, ey);
+          longGrad.addColorStop(0, 'rgba(6, 10, 18, 0.46)');
+          longGrad.addColorStop(0.55, 'rgba(6, 10, 18, 0.06)');
+          longGrad.addColorStop(1, 'rgba(255, 255, 255, 0.16)');
+          ctx.strokeStyle = longGrad;
+          ctx.lineWidth = lw;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+        }
       }
       ctx.restore();
     });
+  }
+
+  function drawAtomSphere3D(ctx, p, baseColor, label, opts) {
+    const zMin = opts.zMin ?? -1.2;
+    const zMax = opts.zMax ?? 1.2;
+    const showLabel = opts.showLabel !== false;
+    const textColor = opts.textColor || '#ffffff';
+    const fontScale = opts.fontScale || 0.66;
+    const minFont = opts.minFont || 9;
+    const radius = p.radius;
+    const depthT = getDepthNorm(p.z, zMin, zMax);
+
+    const baseRgb = hexToRgbObj(baseColor);
+    const fogRgb = { r: 14, g: 21, b: 33 };
+    const whiteRgb = { r: 255, g: 255, b: 255 };
+    const darkRgb = mixRgb(baseRgb, { r: 6, g: 10, b: 18 }, 0.72);
+
+    // Depth cueing: front spheres vivid & bright, rear spheres noticeably recessed
+    const fogMix = depthT * 0.34;
+    const midTone = mixRgb(baseRgb, fogRgb, fogMix);
+    const litTone = mixRgb(mixRgb(baseRgb, whiteRgb, 0.56), fogRgb, fogMix * 0.75);
+    const shadowTone = mixRgb(darkRgb, fogRgb, fogMix * 0.5);
+
+    ctx.save();
+
+    // 1. Subtle soft contact glow / halo separates front atoms from rear atoms
+    const haloGrad = ctx.createRadialGradient(p.x, p.y, radius * 0.7, p.x, p.y, radius * 1.24);
+    haloGrad.addColorStop(0, `rgba(2, 6, 12, ${(0.34 * (1 - depthT * 0.45)).toFixed(3)})`);
+    haloGrad.addColorStop(1, 'rgba(2, 6, 12, 0)');
+    ctx.fillStyle = haloGrad;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, radius * 1.24, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Main 3D diffuse sphere body (hue-preserving shading from upper-left key light)
+    const bodyGrad = ctx.createRadialGradient(
+      p.x - radius * 0.34,
+      p.y - radius * 0.36,
+      radius * 0.08,
+      p.x + radius * 0.14,
+      p.y + radius * 0.16,
+      radius * 1.15
+    );
+    bodyGrad.addColorStop(0, rgbCss(litTone));
+    bodyGrad.addColorStop(0.36, rgbCss(midTone));
+    bodyGrad.addColorStop(0.84, rgbCss(mixRgb(baseRgb, shadowTone, 0.65)));
+    bodyGrad.addColorStop(1, rgbCss(shadowTone));
+
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 3. Cool lower-right bounce/rim light (keeps dark Carbon & metals crisp against dark canvas)
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+    ctx.clip();
+    const rimGrad = ctx.createRadialGradient(
+      p.x + radius * 0.62,
+      p.y + radius * 0.64,
+      radius * 0.08,
+      p.x + radius * 0.45,
+      p.y + radius * 0.45,
+      radius * 0.92
+    );
+    const rimAlpha = (0.32 - depthT * 0.12).toFixed(3);
+    rimGrad.addColorStop(0, `rgba(148, 210, 255, ${rimAlpha})`);
+    rimGrad.addColorStop(0.55, 'rgba(148, 210, 255, 0)');
+    ctx.fillStyle = rimGrad;
+    ctx.fillRect(p.x - radius, p.y - radius, radius * 2, radius * 2);
+
+    // 4. Crisp glossy specular pinpoint highlight (fixed upper-left studio lamp)
+    const specX = p.x - radius * 0.34;
+    const specY = p.y - radius * 0.36;
+    const specAlpha = (0.78 - depthT * 0.38).toFixed(3);
+    ctx.translate(specX, specY);
+    ctx.rotate(-0.62);
+    ctx.scale(1.25, 0.72);
+    const specGrad = ctx.createRadialGradient(0, 0, 0.4, 0, 0, radius * 0.28);
+    specGrad.addColorStop(0, `rgba(255, 255, 255, ${specAlpha})`);
+    specGrad.addColorStop(0.55, `rgba(255, 255, 255, ${(specAlpha * 0.28).toFixed(3)})`);
+    specGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = specGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.28, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 5. Hairline silhouette rim stroke so overlapping spheres stay clearly distinct
+    ctx.strokeStyle = `rgba(226, 238, 255, ${(0.22 - depthT * 0.13).toFixed(3)})`;
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, radius - 0.45, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 6. Clean element symbol label (slightly dimmed in back for depth cueing)
+    if (showLabel && label) {
+      ctx.globalAlpha = 1 - depthT * 0.28;
+      ctx.fillStyle = textColor;
+      ctx.font = `700 ${Math.max(minFont, Math.round(radius * fontScale))}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = textColor === '#0f172a' ? 'rgba(255,255,255,0.45)' : 'rgba(2,6,14,0.65)';
+      ctx.shadowBlur = 3;
+      ctx.fillText(label, p.x, p.y + 0.5);
+    }
+
+    ctx.restore();
   }
 
   function drawEcCompound3D() {
@@ -3053,31 +3334,42 @@
     const w = 320;
     const h = 175;
     const ctx = setupHiDpiCanvas(canvas, w, h);
-    ctx.clearRect(0, 0, w, h);
 
-    // Subtle reference orbit ring
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.1)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.ellipse(w / 2, h / 2, 110, 30, 0, 0, Math.PI * 2);
-    ctx.stroke();
-
-    const scale = ec3dModel.atoms.length > 6 ? 44 : 52;
-    const fov = 360;
+    const scale = ec3dModel.atoms.length > 6 ? 43 : 51;
+    const fov = 320;
+    const zFactor = 82;
     const projected = ec3dModel.atoms.map((a, idx) => {
       const r = rotatePoint(a, ec3dRotX, ec3dRotY);
-      const perspective = fov / (fov + r.z * 70);
+      const perspective = fov / Math.max(150, fov + r.z * zFactor);
       const baseR = a.el === 'H' ? 12 : ec3dModel.atoms.length > 6 ? 14 : 17;
       return {
         idx,
         el: a.el,
         customColor: a.customColor,
         x: w / 2 + r.x * scale * perspective,
-        y: h / 2 + r.y * scale * perspective,
+        y: h * 0.46 + r.y * scale * perspective,
+        y3d: r.y,
+        z3d: r.z,
         z: r.z,
         scale: perspective,
         radius: baseR * perspective
       };
+    });
+
+    const zVals = projected.map((p) => p.z);
+    const zMin = zVals.length ? Math.min(...zVals) : -1;
+    const zMax = zVals.length ? Math.max(...zVals) : 1;
+    const maxAtomBottom = projected.length ? Math.max(...projected.map((p) => p.y + p.radius)) : h * 0.72;
+
+    drawStudioStage3D(ctx, w, h, projected, ec3dRotX, ec3dRotY, {
+      scale,
+      fov,
+      zFactor,
+      centerY: h * 0.46,
+      maxAtomBottom,
+      floorRadius: 1.9,
+      zMin,
+      zMax
     });
 
     const items = [];
@@ -3097,33 +3389,23 @@
           order,
           ionic,
           width: 5.2 * ((p1.scale + p2.scale) / 2),
-          doubleOffset: 3.4
+          doubleOffset: 3.4,
+          zMin,
+          zMax
         });
       } else {
         const { p } = item;
         const elObj = ELEMENTS.find((e) => e.sym === p.el);
         const baseColor = p.customColor || (elObj && elObj.color) || '#38bdf8';
-        const radius = p.radius;
-
-        const grad = ctx.createRadialGradient(
-          p.x - radius * 0.32, p.y - radius * 0.32, radius * 0.12,
-          p.x, p.y, radius
-        );
-        grad.addColorStop(0, lightenHex(baseColor, 0.52));
-        grad.addColorStop(0.58, baseColor);
-        grad.addColorStop(1, darkenHex(baseColor, 0.38));
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-        ctx.fill();
-
         const lightColors = ['#e2e8f0', '#22d3ee', '#eab308', '#f59e0b'];
-        ctx.fillStyle = lightColors.includes(baseColor) ? '#0f172a' : '#ffffff';
-        ctx.font = `700 ${Math.max(9, Math.round(radius * 0.68))}px sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(p.el, p.x, p.y);
+        drawAtomSphere3D(ctx, p, baseColor, p.el, {
+          zMin,
+          zMax,
+          showLabel: true,
+          textColor: lightColors.includes(baseColor) ? '#0f172a' : '#ffffff',
+          fontScale: 0.68,
+          minFont: 9
+        });
       }
     });
   }
@@ -4861,30 +5143,41 @@
     const ctx = setupHiDpiCanvas(canvas, w, h);
     const mol = MOLECULES_3D[molSelected];
 
-    ctx.clearRect(0, 0, w, h);
-
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.ellipse(w / 2, h / 2, 165 * molZoom, 50 * molZoom, 0, 0, Math.PI * 2);
-    ctx.stroke();
-
-    const scale = 92 * molZoom;
-    const fov = 480;
+    const scale = 90 * molZoom;
+    const fov = 420;
+    const zFactor = 108;
 
     const projected = mol.atoms.map((a, idx) => {
       const r = rotatePoint(a, molRotX, molRotY);
-      const perspective = fov / (fov + r.z * 90);
+      const perspective = fov / Math.max(170, fov + r.z * zFactor);
       const style = ATOM_STYLES[a.el] || ATOM_STYLES.H;
       return {
         idx,
         el: a.el,
         x: w / 2 + r.x * scale * perspective,
-        y: h / 2 + r.y * scale * perspective,
+        y: h * 0.46 + r.y * scale * perspective,
+        y3d: r.y,
+        z3d: r.z,
         z: r.z,
         scale: perspective,
         radius: style.r * perspective * molZoom
       };
+    });
+
+    const zVals = projected.map((p) => p.z);
+    const zMin = zVals.length ? Math.min(...zVals) : -1;
+    const zMax = zVals.length ? Math.max(...zVals) : 1;
+    const maxAtomBottom = projected.length ? Math.max(...projected.map((p) => p.y + p.radius)) : h * 0.72;
+
+    drawStudioStage3D(ctx, w, h, projected, molRotX, molRotY, {
+      scale,
+      fov,
+      zFactor,
+      centerY: h * 0.46,
+      maxAtomBottom,
+      floorRadius: 2.0,
+      zMin,
+      zMax
     });
 
     const renderItems = [];
@@ -4914,37 +5207,21 @@
           order,
           ionic: false,
           width: 7.5 * ((p1.scale + p2.scale) / 2) * molZoom,
-          doubleOffset: 5.5 * molZoom
+          doubleOffset: 5.5 * molZoom,
+          zMin,
+          zMax
         });
       } else {
         const { p } = item;
         const style = ATOM_STYLES[p.el] || ATOM_STYLES.H;
-        const radius = p.radius;
-
-        const grad = ctx.createRadialGradient(
-          p.x - radius * 0.32,
-          p.y - radius * 0.32,
-          radius * 0.12,
-          p.x,
-          p.y,
-          radius
-        );
-        grad.addColorStop(0, style.highlight);
-        grad.addColorStop(0.55, style.color);
-        grad.addColorStop(1, '#0f172a');
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (molShowLabels) {
-          ctx.fillStyle = style.text;
-          ctx.font = `700 ${Math.max(10, Math.round(radius * 0.65))}px sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(p.el, p.x, p.y);
-        }
+        drawAtomSphere3D(ctx, p, style.color, p.el, {
+          zMin,
+          zMax,
+          showLabel: molShowLabels,
+          textColor: style.text,
+          fontScale: 0.65,
+          minFont: 10
+        });
       }
     });
   }
