@@ -143,7 +143,7 @@
       ab_scale_legend_phenol: 'فنل‌فتالئین: تا پیش از pH ≈ ۸٫۲ بی‌رنگ است و از ۸٫۲ به بالا صورتی تا ارغوانی می‌شود.',
 
       /* Exp 2 */
-      exp2_full_title: 'ترکیب‌کننده عناصر و جدول تناوبی',
+      exp2_full_title: 'ترکیب‌کننده عناصر',
       exp2_ptable_label: 'جدول تناوبی کامل (۱۱۸ عنصر)',
       fam_nonmetal: 'نافلز واکنش‌پذیر',
       fam_alkali: 'فلز قلیایی',
@@ -156,9 +156,11 @@
       fam_lanthanide: 'لانتانید',
       fam_actinide: 'اکتینید',
       exp2_chamber_title: 'محفظه ترکیب عناصر',
-      btn_clear_sel: 'پاک کردن انتخاب',
-      exp2_chamber_hint: '۲ تا ۴ عنصر را انتخاب کنید تا بلافاصله نام و فرمول ترکیب ساخته شود.',
-      exp2_empty_slots: 'روی خانه‌های جدول بالا کلیک کنید تا عناصر ترکیب شوند.',
+      btn_clear_sel: 'پاک کردن',
+      exp2_chamber_hint: '۲ تا ۴ عنصر انتخاب کنید.',
+      exp2_empty_slots: 'هنوز عنصری انتخاب نشده است.',
+      ec_open_ptable: 'انتخاب عنصر',
+      ec_done_picking: 'مشاهده مدل',
       btn_analyze_combine: 'تحلیل و ترکیب عناصر',
       exp2_analysis_caption: 'نام و فرمول ترکیب',
       exp2_presets_caption: 'ترکیبات پرکاربرد',
@@ -544,8 +546,8 @@
       ab_scale_legend_phenol: 'Phenolphthalein: colorless below pH 8.2; turns soft pink to deep magenta above pH 8.2.',
 
       /* Exp 2 */
-      exp2_full_title: 'Element Combiner & Periodic Table',
-      exp2_ptable_label: 'Full Interactive Periodic Table (118 Elements)',
+      exp2_full_title: 'Element Combiner',
+      exp2_ptable_label: 'Full Periodic Table (118 Elements)',
       fam_nonmetal: 'Reactive Nonmetal',
       fam_alkali: 'Alkali Metal',
       fam_alkaline: 'Alkaline Earth',
@@ -557,9 +559,11 @@
       fam_lanthanide: 'Lanthanide',
       fam_actinide: 'Actinide',
       exp2_chamber_title: 'Element Synthesis Chamber',
-      btn_clear_sel: 'Clear Selection',
-      exp2_chamber_hint: 'Click 2–4 elements to immediately build their chemical name and formula.',
-      exp2_empty_slots: 'Click elements on the periodic table above to combine them.',
+      btn_clear_sel: 'Clear',
+      exp2_chamber_hint: 'Select 2–4 elements.',
+      exp2_empty_slots: 'No elements selected yet.',
+      ec_open_ptable: 'Pick Element',
+      ec_done_picking: 'View Model',
       btn_analyze_combine: 'Analyze & Combine Elements',
       exp2_analysis_caption: 'Compound Name & Formula',
       exp2_presets_caption: 'Common Compounds',
@@ -1065,6 +1069,10 @@
         rfRaf = null;
       }
       updateRateFactorsUI();
+    }
+    if (nextViewId !== 'element-combiner') {
+      if (typeof closePeriodicTableModal === 'function') closePeriodicTableModal();
+      if (typeof closeEcBondPopover === 'function') closeEcBondPopover();
     }
   }
 
@@ -2760,7 +2768,7 @@
   let ecSelectedSymbols = [];
   let ecInspectedElement = ELEMENTS[0];
   let ecCurrentMode = { type: 'compound', key: 'H2O', data: null };
-  let ecDimMode = '2d';
+  let ecDimMode = '3d';
   let ec3dModel = null;
   let ec3dRotX = 0.35;
   let ec3dRotY = 0.55;
@@ -3479,23 +3487,23 @@
   function drawEcCompound3D() {
     const canvas = document.getElementById('ec-compound-3d-canvas');
     if (!canvas || !ec3dModel) return;
-    const w = 320;
-    const h = 175;
+    const w = 460;
+    const h = 250;
     const ctx = setupHiDpiCanvas(canvas, w, h);
 
-    const scale = ec3dModel.atoms.length > 6 ? 43 : 51;
-    const fov = 320;
-    const zFactor = 82;
+    const scale = ec3dModel.atoms.length > 6 ? 60 : 72;
+    const fov = 440;
+    const zFactor = 112;
     const projected = ec3dModel.atoms.map((a, idx) => {
       const r = rotatePoint(a, ec3dRotX, ec3dRotY);
-      const perspective = fov / Math.max(150, fov + r.z * zFactor);
-      const baseR = a.el === 'H' ? 12 : ec3dModel.atoms.length > 6 ? 14 : 17;
+      const perspective = fov / Math.max(190, fov + r.z * zFactor);
+      const baseR = a.el === 'H' ? 16 : ec3dModel.atoms.length > 6 ? 19 : 23;
       return {
         idx,
         el: a.el,
         customColor: a.customColor,
         x: w / 2 + r.x * scale * perspective,
-        y: h * 0.46 + r.y * scale * perspective,
+        y: h * 0.45 + r.y * scale * perspective,
         y3d: r.y,
         z3d: r.z,
         z: r.z,
@@ -3507,15 +3515,15 @@
     const zVals = projected.map((p) => p.z);
     const zMin = zVals.length ? Math.min(...zVals) : -1;
     const zMax = zVals.length ? Math.max(...zVals) : 1;
-    const maxAtomBottom = projected.length ? Math.max(...projected.map((p) => p.y + p.radius)) : h * 0.72;
+    const maxAtomBottom = projected.length ? Math.max(...projected.map((p) => p.y + p.radius)) : h * 0.74;
 
     drawStudioStage3D(ctx, w, h, projected, ec3dRotX, ec3dRotY, {
       scale,
       fov,
       zFactor,
-      centerY: h * 0.46,
+      centerY: h * 0.45,
       maxAtomBottom,
-      floorRadius: 1.9,
+      floorRadius: 2.0,
       zMin,
       zMax
     });
@@ -3536,8 +3544,8 @@
         drawClippedBond3D(ctx, p1, p2, {
           order,
           ionic,
-          width: 5.2 * ((p1.scale + p2.scale) / 2),
-          doubleOffset: 3.4,
+          width: 7.0 * ((p1.scale + p2.scale) / 2),
+          doubleOffset: 4.5,
           zMin,
           zMax
         });
@@ -3647,19 +3655,179 @@
     return `${lines}${nodes}`;
   }
 
+  const EC_BOND_TERMS = {
+    ionic: {
+      fa: { title: 'ترکیب یونی', desc: 'فلز الکترون‌هایش را به نافلز می‌دهد و یون‌های مثبت و منفی با جاذبه الکتریکی به هم وصل می‌شوند.' },
+      en: { title: 'Ionic Compound', desc: 'A metal transfers electrons to a nonmetal, forming oppositely charged ions held by electrostatic attraction.' }
+    },
+    polyatomic: {
+      fa: { title: 'ترکیب یونی چنداتمی', desc: 'شامل یک یون چنداتمی (مثل سولفات یا کربنات) است که با یون مقابل خود پیوند یونی می‌سازد.' },
+      en: { title: 'Polyatomic Ionic', desc: 'Contains a charged group of atoms (like sulfate or carbonate) bonded ionically to a counter-ion.' }
+    },
+    polarCovalent: {
+      fa: { title: 'کووالانسی قطبی', desc: 'اتم‌ها الکترون را به اشتراک می‌گذارند، اما اتم الکترونگاتیوتر الکترون‌ها را بیشتر سمت خود می‌کشد.' },
+      en: { title: 'Polar Covalent', desc: 'Atoms share electrons unequally because one atom pulls shared electrons more strongly.' }
+    },
+    covalent: {
+      fa: { title: 'ترکیب کووالانسی', desc: 'اتم‌های نافلز برای پایداری، یک یا چند جفت الکترون را با یکدیگر به اشتراک می‌گذارند.' },
+      en: { title: 'Covalent Compound', desc: 'Nonmetal atoms share one or more pairs of valence electrons to reach stability.' }
+    },
+    network: {
+      fa: { title: 'شبکه کووالانسی', desc: 'اتم‌ها در یک شبکه سه‌بعدی پیوسته با پیوندهای کووالانسی بسیار محکم به هم متصل شده‌اند.' },
+      en: { title: 'Covalent Network', desc: 'Atoms form a continuous 3D lattice of strong covalent bonds, creating very hard solids.' }
+    },
+    interhalogen: {
+      fa: { title: 'بین‌هالوژنی کووالانسی', desc: 'دو عنصر از گروه هالوژن‌ها با اشتراک یک جفت الکترون این مولکول را تشکیل می‌دهند.' },
+      en: { title: 'Interhalogen Covalent', desc: 'Two different halogen atoms share an electron pair to form a covalent bond.' }
+    },
+    alloy: {
+      fa: { title: 'آلیاژ فلزی', desc: 'اتم‌های دو یا چند فلز در یک دریای الکترونی مشترک مخلوط می‌شوند و ماده‌ای مقاوم‌تر می‌سازند.' },
+      en: { title: 'Metallic Alloy', desc: 'Metal atoms blend inside a shared sea of delocalized electrons rather than forming an ionic salt.' }
+    },
+    noble: {
+      fa: { title: 'گاز نجیب', desc: 'لایه ظرفیت آن کامل است؛ بنابراین در شرایط عادی با عناصر دیگر واکنش شیمیایی نمی‌دهد.' },
+      en: { title: 'Noble Gas', desc: 'Has a complete outer electron shell, so it stays chemically inert under normal conditions.' }
+    },
+    single: {
+      fa: { title: 'تک‌عنصر خالص', desc: 'فقط یک عنصر انتخاب شده است. برای تشکیل ترکیب، حداقل یک عنصر دیگر اضافه کنید.' },
+      en: { title: 'Pure Element', desc: 'Only one element is selected. Add at least one more element to build a compound.' }
+    },
+    unpaired: {
+      fa: { title: 'ترکیب تعریف‌نشده', desc: 'این ترکیب در شرایط عادی فرمول پایدار ساده‌ای ندارد؛ دو عنصر مکمل را امتحان کنید.' },
+      en: { title: 'Unpaired Set', desc: 'This set has no simple stable formula here; try pairing two complementary elements.' }
+    }
+  };
+
+  function resolveEcBondTermKey(bondTypeStr) {
+    const s = String(bondTypeStr || '').toLowerCase();
+    if (s.includes('آلیاژ') || s.includes('فلزی') || s.includes('alloy') || s.includes('metallic')) return 'alloy';
+    if (s.includes('چنداتمی') || s.includes('polyatomic')) return 'polyatomic';
+    if (s.includes('شبکه') || s.includes('network')) return 'network';
+    if (s.includes('بین‌هالوژن') || s.includes('interhalogen')) return 'interhalogen';
+    if (s.includes('یونی') || s.includes('ionic')) return 'ionic';
+    if (s.includes('قطبی') || s.includes('polar')) return 'polarCovalent';
+    if (s.includes('کووالانسی') || s.includes('covalent')) return 'covalent';
+    return 'covalent';
+  }
+
+  function closeEcBondPopover() {
+    const pop = document.getElementById('ec-bond-popover');
+    if (pop) pop.hidden = true;
+    document.querySelectorAll('.bond-term-link').forEach((btn) => {
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function openEcBondPopover(termKey, triggerBtn) {
+    const pop = document.getElementById('ec-bond-popover');
+    const titleEl = document.getElementById('ec-bond-pop-title');
+    const descEl = document.getElementById('ec-bond-pop-desc');
+    const entry = EC_BOND_TERMS[termKey];
+    if (!pop || !titleEl || !descEl || !entry) return;
+    const isAlreadyOpen = !pop.hidden && triggerBtn.getAttribute('aria-expanded') === 'true';
+    closeEcBondPopover();
+    if (isAlreadyOpen) return;
+    const loc = entry[state.lang] || entry.fa;
+    titleEl.textContent = loc.title;
+    descEl.textContent = loc.desc;
+    pop.hidden = false;
+    triggerBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  function renderEcBondLine(termKey, customLabel) {
+    const line = document.getElementById('ec-bond-line');
+    if (!line) return;
+    closeEcBondPopover();
+    line.innerHTML = '';
+
+    if (!termKey) {
+      line.textContent = state.lang === 'fa' ? 'یک عنصر انتخاب کنید.' : 'Pick an element to start.';
+      return;
+    }
+
+    const entry = EC_BOND_TERMS[termKey] || EC_BOND_TERMS.covalent;
+    const loc = entry[state.lang] || entry.fa;
+    const linkLabel = customLabel || loc.title;
+
+    let prefix = '';
+    let suffix = '';
+    if (state.lang === 'fa') {
+      if (termKey === 'noble') {
+        prefix = 'شامل ';
+        suffix = ' است (واکنش نمی‌دهد).';
+      } else if (termKey === 'single') {
+        prefix = 'این یک ';
+        suffix = ' است؛ عنصر دیگری اضافه کنید.';
+      } else if (termKey === 'unpaired') {
+        prefix = 'این یک ';
+        suffix = ' است.';
+      } else {
+        prefix = 'این یک ';
+        suffix = ' است.';
+      }
+    } else {
+      if (termKey === 'noble') {
+        prefix = 'Contains an inert ';
+        suffix = ' (no reaction).';
+      } else if (termKey === 'single') {
+        prefix = 'This is a ';
+        suffix = '. Add another element.';
+      } else {
+        const useAn = /^[aeiou]/i.test(linkLabel);
+        prefix = `This is ${useAn ? 'an' : 'a'} `;
+        suffix = '.';
+      }
+    }
+
+    line.appendChild(document.createTextNode(prefix));
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bond-term-link';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'ec-bond-popover');
+    btn.textContent = linkLabel;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playTone('click');
+      openEcBondPopover(termKey, btn);
+    });
+    line.appendChild(btn);
+    line.appendChild(document.createTextNode(suffix));
+  }
+
+  function openPeriodicTableModal() {
+    const modal = document.getElementById('ptable-modal');
+    if (!modal) return;
+    closeEcBondPopover();
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    const search = document.getElementById('ptable-search');
+    if (search) {
+      search.value = '';
+      applyPeriodicFilter();
+    }
+  }
+
+  function closePeriodicTableModal() {
+    const modal = document.getElementById('ptable-modal');
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
   function inspectElement(el) {
+    if (!el) return;
     ecInspectedElement = el;
     const loc = el[state.lang] || el.fa;
-    document.getElementById('el-insp-num').textContent = String(el.z);
-    document.getElementById('el-insp-sym').textContent = el.sym;
-    document.getElementById('el-insp-mass').textContent = el.mass;
-    document.getElementById('el-insp-name').textContent = loc.name;
-    const oxDisplay = el.ox === 0 ? '0' : el.ox > 0 ? `+${el.ox}` : `${el.ox}`;
-    document.getElementById('el-insp-meta').textContent =
-      state.lang === 'fa'
-        ? `عدد اتمی: ${el.z} · جرم: ${el.mass} u · ظرفیت: ${oxDisplay} · ${loc.famLabel}`
-        : `Atomic No: ${el.z} · Mass: ${el.mass} u · Valence: ${oxDisplay} · ${loc.famLabel}`;
-    document.getElementById('el-insp-desc').textContent = loc.desc;
+    const symEl = document.getElementById('el-insp-sym');
+    const nameEl = document.getElementById('el-insp-name');
+    const metaEl = document.getElementById('el-insp-meta');
+    if (symEl) symEl.textContent = el.sym;
+    if (nameEl) nameEl.textContent = loc.name;
+    if (metaEl) {
+      const oxDisplay = el.ox === 0 ? '0' : el.ox > 0 ? `+${el.ox}` : `${el.ox}`;
+      metaEl.textContent = `Z=${el.z} · ${el.mass} u · ${oxDisplay} · ${loc.famLabel}`;
+    }
   }
 
   function renderEmptyCompoundState() {
@@ -3668,17 +3836,10 @@
 
     const titleEl = document.getElementById('ec-compound-title');
     const formulaEl = document.getElementById('ec-compound-formula');
-    const badgeEl = document.getElementById('ec-compound-badge');
     const svgWrap = document.getElementById('ec-compound-svg-wrap');
-    const explainEl = document.getElementById('ec-compound-explanation');
-    const eduRes = document.getElementById('ec-edu-result');
 
     if (titleEl) titleEl.textContent = t('ec_empty_title');
     if (formulaEl) formulaEl.textContent = '';
-    if (badgeEl) {
-      badgeEl.textContent = t('ec_empty_badge');
-      badgeEl.className = 'compound-status';
-    }
     if (svgWrap) {
       svgWrap.innerHTML = `
         <svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${t('ec_empty_title')}">
@@ -3690,15 +3851,14 @@
         </svg>
       `;
     }
-    if (explainEl) explainEl.textContent = t('ec_empty_explain');
-    if (eduRes) eduRes.textContent = t('exp2_edu_idle');
+    renderEcBondLine(null);
     refreshEc3dIfVisible();
   }
 
   function renderSelectedSlots() {
     const container = document.getElementById('ec-selected-slots');
-    if (!container) return;
-    container.innerHTML = '';
+    const countPill = document.getElementById('ptable-modal-count');
+    if (countPill) countPill.textContent = `${ecSelectedSymbols.length} / 4`;
 
     document.querySelectorAll('.el-tile').forEach((tile) => {
       const orderIdx = ecSelectedSymbols.indexOf(tile.dataset.sym);
@@ -3710,6 +3870,9 @@
         delete tile.dataset.order;
       }
     });
+
+    if (!container) return;
+    container.innerHTML = '';
 
     if (ecSelectedSymbols.length === 0) {
       const span = document.createElement('span');
@@ -3760,13 +3923,10 @@
       chip.classList.toggle('active', chip.dataset.compound === key);
     });
 
-    document.getElementById('ec-compound-title').textContent = loc.name;
+    const titleEl = document.getElementById('ec-compound-title');
+    if (titleEl) titleEl.textContent = loc.name;
     const formulaEl = document.getElementById('ec-compound-formula');
     if (formulaEl) formulaEl.textContent = comp.formula;
-
-    const badge = document.getElementById('ec-compound-badge');
-    badge.textContent = state.lang === 'fa' ? `پایدار · ${loc.bondType}` : `Stable · ${loc.bondType}`;
-    badge.className = 'compound-status known';
 
     const isIonic = comp.elements.some((s) => {
       const el = ELEMENTS.find((e) => e.sym === s);
@@ -3774,14 +3934,11 @@
     });
     const svgInner = comp.svg || buildAutoCompoundSvg(comp.elements, isIonic);
 
-    document.getElementById('ec-compound-svg-wrap').innerHTML = `<svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${loc.name}">${svgInner}</svg>`;
-    document.getElementById('ec-compound-explanation').textContent = loc.explanation;
-    document.getElementById('ec-edu-result').textContent =
-      countProgress
-        ? (state.lang === 'fa'
-            ? `ترکیب ${loc.name} (${comp.formula}) با پیوند ${loc.bondType} ساخته شد.`
-            : `Formed ${loc.name} (${comp.formula}) via ${loc.bondType.toLowerCase()} bonding.`)
-        : t('exp2_edu_idle');
+    const svgWrap = document.getElementById('ec-compound-svg-wrap');
+    if (svgWrap) svgWrap.innerHTML = `<svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${loc.name}">${svgInner}</svg>`;
+
+    const termKey = resolveEcBondTermKey(loc.bondType);
+    renderEcBondLine(termKey, loc.bondType);
     refreshEc3dIfVisible();
   }
 
@@ -4108,23 +4265,17 @@
     document.querySelectorAll('.preset-chip').forEach((chip) => chip.classList.remove('active'));
     const loc = dyn[state.lang] || dyn.fa;
 
-    document.getElementById('ec-compound-title').textContent = loc.name;
+    const titleEl = document.getElementById('ec-compound-title');
+    if (titleEl) titleEl.textContent = loc.name;
     const formulaEl = document.getElementById('ec-compound-formula');
     if (formulaEl) formulaEl.textContent = dyn.formula;
 
-    const badge = document.getElementById('ec-compound-badge');
-    badge.textContent = state.lang === 'fa' ? `${dyn.isAlloy ? 'آلیاژ' : 'پایدار'} · ${loc.bondType}` : `${dyn.isAlloy ? 'Alloy' : 'Stable'} · ${loc.bondType}`;
-    badge.className = 'compound-status known';
-
     const svgInner = buildAutoCompoundSvg(dyn.elements, dyn.isIonic);
-    document.getElementById('ec-compound-svg-wrap').innerHTML = `<svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${loc.name}">${svgInner}</svg>`;
-    document.getElementById('ec-compound-explanation').textContent = loc.explanation;
-    document.getElementById('ec-edu-result').textContent =
-      countProgress
-        ? (state.lang === 'fa'
-            ? `ترکیب ${loc.name} (${dyn.formula}) ساخته شد.`
-            : `Synthesized ${loc.name} (${dyn.formula}).`)
-        : t('exp2_edu_idle');
+    const svgWrap = document.getElementById('ec-compound-svg-wrap');
+    if (svgWrap) svgWrap.innerHTML = `<svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${loc.name}">${svgInner}</svg>`;
+
+    const termKey = dyn.isAlloy ? 'alloy' : resolveEcBondTermKey(loc.bondType);
+    renderEcBondLine(termKey, loc.bondType);
     refreshEc3dIfVisible();
   }
 
@@ -4135,42 +4286,21 @@
     const selectedObjs = ecSelectedSymbols.map((s) => ELEMENTS.find((e) => e.sym === s)).filter(Boolean);
     const hasNoble = selectedObjs.some((e) => e.fam === 'noble');
 
+    const titleEl = document.getElementById('ec-compound-title');
     const formulaEl = document.getElementById('ec-compound-formula');
     if (formulaEl) formulaEl.textContent = '';
 
-    const badge = document.getElementById('ec-compound-badge');
-    badge.className = 'compound-status hypothetical';
-
-    let reason = '';
     if (ecSelectedSymbols.length === 1) {
       const elLoc = selectedObjs[0][state.lang] || selectedObjs[0].fa;
-      document.getElementById('ec-compound-title').textContent = `${elLoc.name} (${selectedObjs[0].sym})`;
-      badge.textContent = state.lang === 'fa' ? 'تک‌عنصر خالص' : 'Single Element';
-      reason =
-        state.lang === 'fa'
-          ? `${elLoc.name} انتخاب شد؛ برای ساخت ترکیب یا آلیاژ، دست‌کم یک عنصر دیگر از جدول اضافه کنید.`
-          : `${elLoc.name} selected; pick at least one more element from the periodic table to form a compound.`;
+      if (titleEl) titleEl.textContent = `${elLoc.name} (${selectedObjs[0].sym})`;
+      renderEcBondLine(selectedObjs[0].fam === 'noble' ? 'noble' : 'single');
     } else if (hasNoble) {
-      document.getElementById('ec-compound-title').textContent = ecSelectedSymbols.join(' + ');
-      badge.textContent = state.lang === 'fa' ? 'بی‌اثر / بدون واکنش' : 'Inert / No Reaction';
-      reason =
-        state.lang === 'fa'
-          ? 'گازهای نجیب (He، Ne، Ar) لایه ظرفیت کامل دارند و در شرایط عادی ترکیب شیمیایی نمی‌سازند.'
-          : 'Noble gases (He, Ne, Ar) have full outer shells and do not form compounds under standard conditions.';
+      if (titleEl) titleEl.textContent = ecSelectedSymbols.join(' + ');
+      renderEcBondLine('noble');
     } else {
-      document.getElementById('ec-compound-title').textContent = ecSelectedSymbols.join(' + ');
-      badge.textContent = state.lang === 'fa' ? 'ترکیب تعریف‌نشده' : 'Unpaired Set';
-      reason =
-        state.lang === 'fa'
-          ? `این ترکیب چندعنصری (${ecSelectedSymbols.join('، ')}) فرمول پایدار ثابتی ندارد؛ ۲ عنصر مکمل یا یکی از بنیان‌های شناخته‌شده را امتحان کنید.`
-          : `This combination (${ecSelectedSymbols.join(', ')}) has no single stable formula here; try pairing 2 complementary elements or a common polyatomic set.`;
+      if (titleEl) titleEl.textContent = ecSelectedSymbols.join(' + ');
+      renderEcBondLine('unpaired');
     }
-
-    document.getElementById('ec-compound-explanation').textContent = reason;
-    document.getElementById('ec-edu-result').textContent =
-      state.lang === 'fa'
-        ? `وضعیت عناصر ${ecSelectedSymbols.join(' + ')} بررسی شد.`
-        : `Evaluated ${ecSelectedSymbols.join(' + ')}.`;
 
     const diagLabel = state.lang === 'fa' ? 'نمودار عناصر انتخاب‌شده' : 'Selected element diagram';
     let svgInner = '';
@@ -4206,11 +4336,14 @@
       `).join('');
     }
 
-    document.getElementById('ec-compound-svg-wrap').innerHTML = `
-      <svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${diagLabel}">
-        ${svgInner}
-      </svg>
-    `;
+    const svgWrap = document.getElementById('ec-compound-svg-wrap');
+    if (svgWrap) {
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${diagLabel}">
+          ${svgInner}
+        </svg>
+      `;
+    }
     refreshEc3dIfVisible();
   }
 
@@ -4355,15 +4488,48 @@
 
     document.getElementById('ptable-search')?.addEventListener('input', applyPeriodicFilter);
 
+    document.getElementById('ec-open-ptable-btn')?.addEventListener('click', () => {
+      playTone('click');
+      openPeriodicTableModal();
+    });
+    document.getElementById('ptable-close-btn')?.addEventListener('click', () => {
+      playTone('click');
+      closePeriodicTableModal();
+    });
+    document.getElementById('ptable-done-btn')?.addEventListener('click', () => {
+      playTone('click');
+      closePeriodicTableModal();
+    });
+    const ptModal = document.getElementById('ptable-modal');
+    if (ptModal) {
+      ptModal.addEventListener('click', (e) => {
+        if (e.target === ptModal) closePeriodicTableModal();
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('ec-bond-popover');
+      if (pop && !pop.hidden && !pop.contains(e.target) && !e.target.closest('.bond-term-link')) {
+        closeEcBondPopover();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const modal = document.getElementById('ptable-modal');
+      if (modal && !modal.hidden) {
+        closePeriodicTableModal();
+        return;
+      }
+      closeEcBondPopover();
+    });
+
     document.querySelectorAll('.preset-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         playTone('drop');
         showCompoundResult(chip.dataset.compound, true);
       });
     });
-
-    const combineBtn = document.getElementById('ec-combine-btn');
-    if (combineBtn) combineBtn.addEventListener('click', () => analyzeCustomSelection(false));
 
     const resetBtn = document.getElementById('ec-reset-btn');
     if (resetBtn) {
@@ -4378,7 +4544,7 @@
 
     document.querySelectorAll('.ec-view-toggle .seg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        setEcDimMode(btn.dataset.ecDim || '2d');
+        setEcDimMode(btn.dataset.ecDim || '3d');
         playTone('click');
       });
     });
@@ -4409,7 +4575,8 @@
     }
 
     inspectElement(ELEMENTS[0]);
-    showCompoundResult('H2O', false);
+    setEcDimMode('3d');
+    showCompoundResult('NaCl', false);
     requestAnimationFrame(animateEcCompound3D);
   }
 
