@@ -143,24 +143,19 @@
       ab_scale_legend_phenol: 'فنل‌فتالئین: تا پیش از pH ≈ ۸٫۲ بی‌رنگ است و از ۸٫۲ به بالا صورتی تا ارغوانی می‌شود.',
 
       /* Exp 2 */
-      exp2_full_title: 'ترکیب‌کننده عناصر',
-      exp2_ptable_label: 'جدول تناوبی کامل (۱۱۸ عنصر)',
+      exp2_full_title: 'ترکیب‌کننده عناصر و جدول تناوبی',
+      exp2_ptable_label: 'جدول تناوبی تعاملی (ساده‌شده)',
       fam_nonmetal: 'نافلز واکنش‌پذیر',
       fam_alkali: 'فلز قلیایی',
       fam_alkaline: 'قلیایی خاکی',
       fam_metalloid: 'شبه‌فلز',
       fam_halogen: 'هالوژن',
       fam_noble: 'گاز نجیب',
-      fam_transition: 'فلز واسطه',
-      fam_post_transition: 'فلز پس‌واسطه',
-      fam_lanthanide: 'لانتانید',
-      fam_actinide: 'اکتینید',
+      fam_transition: 'فلز واسطه / سایر',
       exp2_chamber_title: 'محفظه ترکیب عناصر',
-      btn_clear_sel: 'پاک کردن',
-      exp2_chamber_hint: '۲ تا ۴ عنصر انتخاب کنید.',
-      exp2_empty_slots: 'هنوز عنصری انتخاب نشده است.',
-      ec_open_ptable: 'انتخاب عنصر',
-      ec_done_picking: 'مشاهده مدل',
+      btn_clear_sel: 'پاک کردن انتخاب',
+      exp2_chamber_hint: '۲ تا ۴ عنصر را انتخاب کنید تا بلافاصله نام و فرمول ترکیب ساخته شود.',
+      exp2_empty_slots: 'روی خانه‌های جدول بالا کلیک کنید تا عناصر ترکیب شوند.',
       btn_analyze_combine: 'تحلیل و ترکیب عناصر',
       exp2_analysis_caption: 'نام و فرمول ترکیب',
       exp2_presets_caption: 'ترکیبات پرکاربرد',
@@ -546,24 +541,19 @@
       ab_scale_legend_phenol: 'Phenolphthalein: colorless below pH 8.2; turns soft pink to deep magenta above pH 8.2.',
 
       /* Exp 2 */
-      exp2_full_title: 'Element Combiner',
-      exp2_ptable_label: 'Full Periodic Table (118 Elements)',
+      exp2_full_title: 'Element Combiner & Periodic Table',
+      exp2_ptable_label: 'Interactive Simplified Periodic Table',
       fam_nonmetal: 'Reactive Nonmetal',
       fam_alkali: 'Alkali Metal',
       fam_alkaline: 'Alkaline Earth',
       fam_metalloid: 'Metalloid',
       fam_halogen: 'Halogen',
       fam_noble: 'Noble Gas',
-      fam_transition: 'Transition Metal',
-      fam_post_transition: 'Post-Transition',
-      fam_lanthanide: 'Lanthanide',
-      fam_actinide: 'Actinide',
+      fam_transition: 'Transition / Other Metal',
       exp2_chamber_title: 'Element Synthesis Chamber',
-      btn_clear_sel: 'Clear',
-      exp2_chamber_hint: 'Select 2–4 elements.',
-      exp2_empty_slots: 'No elements selected yet.',
-      ec_open_ptable: 'Pick Element',
-      ec_done_picking: 'View Model',
+      btn_clear_sel: 'Clear Selection',
+      exp2_chamber_hint: 'Click 2–4 elements to immediately build their chemical name and formula.',
+      exp2_empty_slots: 'Click elements on the periodic table above to combine them.',
       btn_analyze_combine: 'Analyze & Combine Elements',
       exp2_analysis_caption: 'Compound Name & Formula',
       exp2_presets_caption: 'Common Compounds',
@@ -1069,10 +1059,6 @@
         rfRaf = null;
       }
       updateRateFactorsUI();
-    }
-    if (nextViewId !== 'element-combiner') {
-      if (typeof closePeriodicTableModal === 'function') closePeriodicTableModal();
-      if (typeof closeEcBondPopover === 'function') closeEcBondPopover();
     }
   }
 
@@ -2131,7 +2117,7 @@
     { z: 12, sym: 'Mg', mass: '24.305', row: 3, col: 2, fam: 'alkaline', role: 'metal', ox: 2, color: '#f59e0b',
       fa: { name: 'منیزیم', famLabel: 'فلز قلیایی خاکی', desc: 'یون Mg²⁺ تشکیل می‌دهد و با اکسیژن و هالوژن‌ها ترکیبات یونی محکم می‌سازد.' },
       en: { name: 'Magnesium', famLabel: 'Alkaline Earth', desc: 'Forms Mg²⁺ ions and reacts readily with oxygen and halogens to form ionic solids.' } },
-    { z: 13, sym: 'Al', mass: '26.982', row: 3, col: 13, fam: 'post-transition', role: 'metal', ox: 3, color: '#64748b',
+    { z: 13, sym: 'Al', mass: '26.982', row: 3, col: 13, fam: 'transition', role: 'metal', ox: 3, color: '#64748b',
       fa: { name: 'آلومینیوم', famLabel: 'فلز پس‌واسطه', desc: 'فلز سبک و مقاوم که معمولاً با از دست دادن ۳ الکترون، کاتیون Al³⁺ تشکیل می‌دهد.' },
       en: { name: 'Aluminum', famLabel: 'Post-Transition Metal', desc: 'Lightweight metal that typically forms +3 cations (Al³⁺).' } },
     { z: 14, sym: 'Si', mass: '28.085', row: 3, col: 14, fam: 'metalloid', role: 'metalloid', ox: 4, color: '#14b8a6',
@@ -2174,148 +2160,6 @@
       fa: { name: 'ید', famLabel: 'هالوژن', desc: 'هالوژن سنگین که با فلزات قلیایی نمک‌های یدید (مانند KI) می‌سازد و برای تیروئید ضروری است.' },
       en: { name: 'Iodine', famLabel: 'Halogen', desc: 'Heavy halogen forming iodide salts (like KI) and essential for thyroid hormones.' } }
   ];
-
-  // Family metadata for the remaining 92 IUPAC elements
-  const EXTRA_FAMILY_META = {
-    nonmetal: { fa: 'نافلز واکنش‌پذیر', en: 'Reactive Nonmetal' },
-    alkali: { fa: 'فلز قلیایی', en: 'Alkali Metal' },
-    alkaline: { fa: 'فلز قلیایی خاکی', en: 'Alkaline Earth' },
-    metalloid: { fa: 'شبه‌فلز', en: 'Metalloid' },
-    halogen: { fa: 'هالوژن', en: 'Halogen' },
-    noble: { fa: 'گاز نجیب', en: 'Noble Gas' },
-    transition: { fa: 'فلز واسطه', en: 'Transition Metal' },
-    'post-transition': { fa: 'فلز پس‌واسطه', en: 'Post-Transition Metal' },
-    lanthanide: { fa: 'لانتانید', en: 'Lanthanide' },
-    actinide: { fa: 'اکتینید', en: 'Actinide' }
-  };
-
-  // [z, sym, mass, row, col, fam, role, ox, negOx, color, faName, enName, faDesc, enDesc]
-  const EXTRA_ELEMENTS_118 = [
-    // Period 4
-    [21, 'Sc', '44.956', 4, 3, 'transition', 'metal', 3, 0, '#64748b', 'اسکاندیم', 'Scandium', 'فلز واسطه سبک که در آلیاژهای هوافضا به کار می‌رود.', 'Lightweight transition metal used in aerospace alloys.'],
-    [22, 'Ti', '47.867', 4, 4, 'transition', 'metal', 4, 0, '#94a3b8', 'تیتانیم', 'Titanium', 'فلز سبک، بسیار مقاوم در برابر خوردگی و زیست‌سازگار.', 'Strong, lightweight, corrosion-resistant metal used in implants and aircraft.'],
-    [23, 'V', '50.942', 4, 5, 'transition', 'metal', 5, 0, '#64748b', 'وانادیم', 'Vanadium', 'فلز واسطه سخت که در تولید فولادهای مقاوم به کار می‌رود.', 'Hard transition metal that strengthens steel alloys.'],
-    [24, 'Cr', '51.996', 4, 6, 'transition', 'metal', 3, 0, '#94a3b8', 'کروم', 'Chromium', 'فلز براق و ضدزنگ؛ ترکیبات آن رنگ‌های درخشان ایجاد می‌کنند.', 'Lustrous metal famous for stainless steel and vivid compounds.'],
-    [25, 'Mn', '54.938', 4, 7, 'transition', 'metal', 2, 0, '#64748b', 'منگنز', 'Manganese', 'در فولادسازی، باتری‌های خشک و آنزیم‌های زیستی نقش دارد.', 'Key element in steelmaking, batteries, and biological enzymes.'],
-    [27, 'Co', '58.933', 4, 9, 'transition', 'metal', 2, 0, '#3b82f6', 'کبالت', 'Cobalt', 'فلز فرومغناطیس که در رنگدانه‌های آبی و باتری‌های لیتیومی کاربرد دارد.', 'Ferromagnetic metal used in blue pigments and lithium-ion batteries.'],
-    [28, 'Ni', '58.693', 4, 10, 'transition', 'metal', 2, 0, '#64748b', 'نیکل', 'Nickel', 'فلز مقاوم در برابر خوردگی که در آلیاژهای فولاد ضدزنگ و سکه به کار می‌رود.', 'Corrosion-resistant metal used in stainless steel and coins.'],
-    [31, 'Ga', '69.723', 4, 13, 'post-transition', 'metal', 3, 0, '#14b8a6', 'گالیم', 'Gallium', 'فلزی نرم که کمی بالاتر از دمای اتاق (۲۹٫۸°C) ذوب می‌شود.', 'Soft metal that melts just above room temperature (29.8 °C).'],
-    [32, 'Ge', '72.630', 4, 14, 'metalloid', 'metalloid', 4, 0, '#0d9488', 'ژرمانیم', 'Germanium', 'شبه‌فلز نیمه‌رسانا که در فیبر نوری و تجهیزات الکترونیکی کاربرد دارد.', 'Semiconductor metalloid used in fiber optics and infrared lenses.'],
-    [33, 'As', '74.922', 4, 15, 'metalloid', 'metalloid', 3, -3, '#14b8a6', 'آرسنیک', 'Arsenic', 'شبه‌فلز سمی که در برخی نیمه‌رساناها مانند گالیم آرسنید استفاده می‌شود.', 'Toxic metalloid used in GaAs semiconductors and alloys.'],
-    [34, 'Se', '78.971', 4, 16, 'nonmetal', 'nonmetal', 4, -2, '#f97316', 'سلنیم', 'Selenium', 'نافلز نیمه‌رسانا با کاربرد در سلول‌های خورشیدی و تغذیه سلولی.', 'Nonmetal used in solar cells, glass decolorizing, and enzymes.'],
-    [36, 'Kr', '83.798', 4, 18, 'noble', 'noble', 0, 0, '#818cf8', 'کریپتون', 'Krypton', 'گاز نجیب بی‌اثر که در لامپ‌های تخلیه الکتریکی و لیزرها کاربرد دارد.', 'Inert noble gas used in flash lamps and specialized lighting.'],
-
-    // Period 5
-    [37, 'Rb', '85.468', 5, 1, 'alkali', 'metal', 1, 0, '#e11d48', 'روبیدیم', 'Rubidium', 'فلز قلیایی بسیار واکنش‌پذیر که در ساعت‌های اتمی به کار می‌رود.', 'Highly reactive alkali metal used in precision atomic clocks.'],
-    [38, 'Sr', '87.62', 5, 2, 'alkaline', 'metal', 2, 0, '#f59e0b', 'استرانسیم', 'Strontium', 'فلز قلیایی خاکی که رنگ قرمز درخشانی در شعله ایجاد می‌کند.', 'Alkaline earth metal that produces a crimson flame test color.'],
-    [39, 'Y', '88.906', 5, 3, 'transition', 'metal', 3, 0, '#64748b', 'ایتریم', 'Yttrium', 'در ساخت فسفرهای LED، لیزرها و ابررساناهای دما‌بالا کاربرد دارد.', 'Used in LED phosphors, lasers, and high-temperature superconductors.'],
-    [40, 'Zr', '91.224', 5, 4, 'transition', 'metal', 4, 0, '#94a3b8', 'زیرکونیم', 'Zirconium', 'فلز مقاوم در برابر حرارت و خوردگی با کاربرد در راکتورهای هسته‌ای.', 'Heat- and corrosion-resistant metal used in nuclear cladding.'],
-    [41, 'Nb', '92.906', 5, 5, 'transition', 'metal', 5, 0, '#64748b', 'نیوبیم', 'Niobium', 'فلز ابررسانا که در آهنرباهای دستگاه MRI به کار می‌رود.', 'Superconducting metal used in MRI magnets and specialty steels.'],
-    [42, 'Mo', '95.95', 5, 6, 'transition', 'metal', 6, 0, '#64748b', 'مولیبدن', 'Molybdenum', 'نقطه ذوب بسیار بالایی دارد و برای تقویت فولاد ضروری است.', 'High-melting transition metal vital for alloy steels and enzymes.'],
-    [43, 'Tc', '[98]', 5, 7, 'transition', 'metal', 7, 0, '#64748b', 'تکنسیم', 'Technetium', 'سبک‌ترین عنصر رادیواکتیو با کاربرد گسترده در تصویربرداری پزشکی.', 'Lightest radioactive element; widely used in medical imaging.'],
-    [44, 'Ru', '101.07', 5, 8, 'transition', 'metal', 3, 0, '#64748b', 'روتنیم', 'Ruthenium', 'فلز گروه پلاتین که به عنوان کاتالیزور و در اتصالات الکتریکی کاربرد دارد.', 'Platinum-group metal used in catalysts and electrical contacts.'],
-    [45, 'Rh', '102.91', 5, 9, 'transition', 'metal', 3, 0, '#94a3b8', 'رودیم', 'Rhodium', 'فلزی نادر و بسیار بازتابنده با کاربرد در مبدل‌های کاتالیزوری.', 'Rare reflective metal essential in automotive catalytic converters.'],
-    [46, 'Pd', '106.42', 5, 10, 'transition', 'metal', 2, 0, '#94a3b8', 'پالادیم', 'Palladium', 'کاتالیزور مؤثر در واکنش‌های هیدروژن‌دار کردن و پیل‌های سوختی.', 'Key catalyst for organic synthesis and fuel cells.'],
-    [48, 'Cd', '112.41', 5, 12, 'transition', 'metal', 2, 0, '#64748b', 'کادمیم', 'Cadmium', 'فلز نرم و سمی با کاربرد پیشین در باتری‌های NiCd و رنگدانه‌ها.', 'Soft toxic metal historically used in NiCd batteries and pigments.'],
-    [49, 'In', '114.82', 5, 13, 'post-transition', 'metal', 3, 0, '#14b8a6', 'ایندیم', 'Indium', 'فلز نرم با کاربرد گسترده در صفحه‌نمایش‌های لمسی (ITO).', 'Soft metal critical for transparent touchscreens (ITO).'],
-    [50, 'Sn', '118.71', 5, 14, 'post-transition', 'metal', 4, 0, '#64748b', 'قلع', 'Tin', 'در ساخت برنز، لحیم و پوشش ضدزنگ قوطی‌ها به کار می‌رود.', 'Used in bronze alloys, solder, and protective tinplate coatings.'],
-    [51, 'Sb', '121.76', 5, 15, 'metalloid', 'metalloid', 3, 0, '#0d9488', 'آنتیموان', 'Antimony', 'شبه‌فلز با کاربرد در بازدارنده‌های شعله و آلیاژهای باتری.', 'Metalloid used in flame retardants and lead-acid battery alloys.'],
-    [52, 'Te', '127.60', 5, 16, 'metalloid', 'metalloid', 4, -2, '#14b8a6', 'تلوریم', 'Tellurium', 'شبه‌فلز نادر که در پنل‌های خورشیدی و آلیاژها استفاده می‌شود.', 'Rare metalloid used in thermoelectric devices and solar panels.'],
-    [54, 'Xe', '131.29', 5, 18, 'noble', 'noble', 0, 0, '#6366f1', 'زنون', 'Xenon', 'گاز نجیب سنگین که در لامپ‌های پرنور و پیشرانه‌های یونی کاربرد دارد.', 'Heavy noble gas used in arc lamps and spacecraft ion thrusters.'],
-
-    // Period 6 (57–71 are placed in the Lanthanides row)
-    [55, 'Cs', '132.91', 6, 1, 'alkali', 'metal', 1, 0, '#e11d48', 'سزیم', 'Cesium', 'فلز قلیایی بسیار واکنش‌پذیر و استاندارد اصلی در ساعت‌های اتمی.', 'Extremely reactive alkali metal defining the SI second in atomic clocks.'],
-    [56, 'Ba', '137.33', 6, 2, 'alkaline', 'metal', 2, 0, '#d97706', 'باریم', 'Barium', 'فلز قلیایی خاکی که رنگ سبز در شعله می‌دهد؛ ترکیبات آن در تصویربرداری گوارشی به کار می‌روند.', 'Alkaline earth metal producing a green flame; BaSO₄ aids X-ray imaging.'],
-    [72, 'Hf', '178.49', 6, 4, 'transition', 'metal', 4, 0, '#64748b', 'هافنیم', 'Hafnium', 'جاذب قوی نوترون با کاربرد در میله‌های کنترل راکتور و تراشه‌ها.', 'Neutron absorber used in nuclear control rods and microchips.'],
-    [73, 'Ta', '180.95', 6, 5, 'transition', 'metal', 5, 0, '#64748b', 'تانتالم', 'Tantalum', 'فلز بسیار مقاوم در برابر اسید با کاربرد در خازن‌های الکترونیکی.', 'Acid-resistant metal used in compact electronic capacitors.'],
-    [74, 'W', '183.84', 6, 6, 'transition', 'metal', 6, 0, '#475569', 'تنگستن', 'Tungsten', 'بالاترین نقطه ذوب را در میان تمام فلزات (۳۴۲۲°C) دارد.', 'Highest melting point of all metals (3422 °C); used in filaments and tools.'],
-    [75, 'Re', '186.21', 6, 7, 'transition', 'metal', 7, 0, '#64748b', 'رنیم', 'Rhenium', 'فلز بسیار نادر و مقاوم در دماهای بالا برای سوپرآلیاژهای موتور جت.', 'Rare refractory metal used in jet-engine superalloys.'],
-    [76, 'Os', '190.23', 6, 8, 'transition', 'metal', 4, 0, '#475569', 'اسمیم', 'Osmium', 'چگال‌ترین عنصر طبیعی شناخته‌شده روی زمین.', 'Densest naturally occurring element on Earth.'],
-    [77, 'Ir', '192.22', 6, 9, 'transition', 'metal', 4, 0, '#64748b', 'ایریدیم', 'Iridium', 'یکی از مقاوم‌ترین فلزات در برابر خوردگی در دمای بالا.', 'One of the most corrosion-resistant elements even at high heat.'],
-    [78, 'Pt', '195.08', 6, 10, 'transition', 'metal', 2, 0, '#cbd5e1', 'پلاتین', 'Platinum', 'فلز نجیب و کاتالیزور عالی در شیمی، جواهرات و پزشکی.', 'Dense noble metal valued as a catalyst, in jewelry, and in medicine.'],
-    [79, 'Au', '196.97', 6, 11, 'transition', 'metal', 3, 0, '#eab308', 'طلا', 'Gold', 'فلز نجیب زردرنگ، بسیار چکش‌خوار و مقاوم در برابر اکسایش.', 'Ductile yellow noble metal highly resistant to oxidation and corrosion.'],
-    [80, 'Hg', '200.59', 6, 12, 'transition', 'metal', 2, 0, '#94a3b8', 'جیوه', 'Mercury', 'تنها فلزی که در دمای اتاق به حالت مایع است.', 'The only metallic element that is liquid at room temperature.'],
-    [81, 'Tl', '204.38', 6, 13, 'post-transition', 'metal', 1, 0, '#0d9488', 'تالیم', 'Thallium', 'فلز نرم و سمی با کاربرد محدود در اپتیک و تصویربرداری قلب.', 'Soft toxic metal used in specialized optics and cardiac imaging.'],
-    [82, 'Pb', '207.2', 6, 14, 'post-transition', 'metal', 2, 0, '#475569', 'سرب', 'Lead', 'فلز سنگین و نرم با کاربرد در محافظ پرتو و باتری‌های خودرو.', 'Dense soft metal used for radiation shielding and car batteries.'],
-    [83, 'Bi', '208.98', 6, 15, 'post-transition', 'metal', 3, 0, '#14b8a6', 'بیسموت', 'Bismuth', 'فلز سنگین کم‌سم که بلورهای رنگین‌کمانی زیبایی تشکیل می‌دهد.', 'Low-toxicity heavy metal forming iridescent hopper crystals.'],
-    [84, 'Po', '[209]', 6, 16, 'post-transition', 'metal', 4, 0, '#0d9488', 'پولونیم', 'Polonium', 'عنصر نادر و به‌شدت رادیواکتیو کشف‌شده توسط ماری کوری.', 'Rare, intensely radioactive element discovered by Marie Curie.'],
-    [85, 'At', '[210]', 6, 17, 'halogen', 'nonmetal', -1, -1, '#7c3aed', 'استاتین', 'Astatine', 'نادرترین هالوژن طبیعی که بسیار ناپایدار و رادیواکتیو است.', 'Rarest naturally occurring halogen; intensely radioactive.'],
-    [86, 'Rn', '[222]', 6, 18, 'noble', 'noble', 0, 0, '#6366f1', 'رادون', 'Radon', 'گاز نجیب سنگین و رادیواکتیو حاصل از واپاشی رادیم.', 'Heavy radioactive noble gas formed from the decay of radium.'],
-
-    // Period 7 (89–103 are placed in the Actinides row)
-    [87, 'Fr', '[223]', 7, 1, 'alkali', 'metal', 1, 0, '#f43f5e', 'فرانسیم', 'Francium', 'فلز قلیایی بسیار نادر و رادیواکتیو با نیمه‌عمر کوتاه.', 'Extremely rare, short-lived radioactive alkali metal.'],
-    [88, 'Ra', '[226]', 7, 2, 'alkaline', 'metal', 2, 0, '#f59e0b', 'رادیم', 'Radium', 'فلز قلیایی خاکی رادیواکتیو که به طور طبیعی می‌درخشد.', 'Radioactive alkaline earth metal discovered in pitchblende ore.'],
-    [104, 'Rf', '[267]', 7, 4, 'transition', 'metal', 4, 0, '#64748b', 'رادرفوردیم', 'Rutherfordium', 'عنصر مصنوعی فرااورانیم نام‌گذاری‌شده به یاد ارنست رادرفورد.', 'Synthetic superheavy element named after Ernest Rutherford.'],
-    [105, 'Db', '[268]', 7, 5, 'transition', 'metal', 5, 0, '#64748b', 'دابنیم', 'Dubnium', 'عنصر مصنوعی کوتاه‌عمر گروه ۵ که در شتاب‌دهنده‌ها ساخته می‌شود.', 'Short-lived synthetic Group 5 transition metal.'],
-    [106, 'Sg', '[269]', 7, 6, 'transition', 'metal', 6, 0, '#64748b', 'سیبورگیم', 'Seaborgium', 'عنصر مصنوعی گروه ۶ نام‌گذاری‌شده به افتخار گلن سیبورگ.', 'Synthetic Group 6 element named after Glenn T. Seaborg.'],
-    [107, 'Bh', '[270]', 7, 7, 'transition', 'metal', 7, 0, '#64748b', 'بوهریم', 'Bohrium', 'عنصر مصنوعی سنگین نام‌گذاری‌شده به یاد نیلز بور.', 'Synthetic superheavy element named after Niels Bohr.'],
-    [108, 'Hs', '[277]', 7, 8, 'transition', 'metal', 8, 0, '#64748b', 'هاسیم', 'Hassium', 'عنصر مصنوعی گروه ۸ با نیمه‌عمر بسیار کوتاه.', 'Very short-lived synthetic Group 8 element.'],
-    [109, 'Mt', '[278]', 7, 9, 'transition', 'metal', 3, 0, '#64748b', 'مایتنریم', 'Meitnerium', 'عنصر مصنوعی نام‌گذاری‌شده به افتخار فیزیکدان لیزه مایتنر.', 'Synthetic element named in honor of physicist Lise Meitner.'],
-    [110, 'Ds', '[281]', 7, 10, 'transition', 'metal', 2, 0, '#64748b', 'دارمشتاتیم', 'Darmstadtium', 'عنصر مصنوعی فوق‌سنگین ساخته‌شده در آزمایشگاه GSI.', 'Synthetic superheavy element created at GSI in Darmstadt.'],
-    [111, 'Rg', '[282]', 7, 11, 'transition', 'metal', 1, 0, '#64748b', 'رونتگنیم', 'Roentgenium', 'عنصر مصنوعی گروه ۱۱ نام‌گذاری‌شده به یاد ویلهلم رونتگن.', 'Synthetic Group 11 element named after Wilhelm Röntgen.'],
-    [112, 'Cn', '[285]', 7, 12, 'transition', 'metal', 2, 0, '#64748b', 'کوپرنیسیم', 'Copernicium', 'عنصر فوق‌سنگین فرار نام‌گذاری‌شده به یاد نیکلاس کوپرنیک.', 'Volatile superheavy element named after Nicolaus Copernicus.'],
-    [113, 'Nh', '[286]', 7, 13, 'post-transition', 'metal', 1, 0, '#14b8a6', 'نیهونیم', 'Nihonium', 'عنصر مصنوعی گروه ۱۳ کشف‌شده در مؤسسه RIKEN ژاپن.', 'Synthetic Group 13 element discovered at RIKEN in Japan.'],
-    [114, 'Fl', '[289]', 7, 14, 'post-transition', 'metal', 2, 0, '#14b8a6', 'فلروویم', 'Flerovium', 'عنصر مصنوعی گروه ۱۴ نزدیک به جزیره پایداری هسته‌ای.', 'Synthetic Group 14 element near the predicted island of stability.'],
-    [115, 'Mc', '[290]', 7, 15, 'post-transition', 'metal', 1, 0, '#14b8a6', 'مسکوویم', 'Moscovium', 'عنصر فوق‌سنگین گروه ۱۵ با نیمه‌عمر کسری از ثانیه.', 'Superheavy Group 15 element decaying in fractions of a second.'],
-    [116, 'Lv', '[293]', 7, 16, 'post-transition', 'metal', 2, 0, '#14b8a6', 'لیورموریم', 'Livermorium', 'عنصر مصنوعی گروه ۱۶ نام‌گذاری‌شده به یاد آزمایشگاه لیورمور.', 'Synthetic Group 16 element named after Livermore Laboratory.'],
-    [117, 'Ts', '[294]', 7, 17, 'halogen', 'nonmetal', -1, -1, '#7c3aed', 'تنسین', 'Tennessine', 'دومین عنصر سنگین جدول در گروه هالوژن‌ها.', 'Second-heaviest known element, sitting in the halogen group.'],
-    [118, 'Og', '[294]', 7, 18, 'noble', 'noble', 0, 0, '#6366f1', 'اوگانسون', 'Oganesson', 'سنگین‌ترین عنصر شناخته‌شده جدول تناوبی با عدد اتمی ۱۱۸.', 'Heaviest known element (Z = 118), completing Period 7.'],
-
-    // Lanthanides (Row 9, Cols 4–18)
-    [57, 'La', '138.91', 9, 4, 'lanthanide', 'metal', 3, 0, '#f472b6', 'لانتان', 'Lanthanum', 'نخستین عنصر سری لانتانیدها با کاربرد در لنزهای دوربین و باتری‌ها.', 'First element of the lanthanide series; used in optics and batteries.'],
-    [58, 'Ce', '140.12', 9, 5, 'lanthanide', 'metal', 3, 0, '#ec4899', 'سریم', 'Cerium', 'فراوان‌ترین عنصر خاکی نادر با کاربرد در کاتالیزورها و شیشه.', 'Most abundant rare-earth metal; used in catalysts and glass polishing.'],
-    [59, 'Pr', '140.91', 9, 6, 'lanthanide', 'metal', 3, 0, '#f472b6', 'پرازئودیمیم', 'Praseodymium', 'در ساخت آهنرباهای قوی و شیشه‌های محافظ جوشکاری کاربرد دارد.', 'Used in strong permanent magnets and welder’s safety glass.'],
-    [60, 'Nd', '144.24', 9, 7, 'lanthanide', 'metal', 3, 0, '#ec4899', 'نئودیمیم', 'Neodymium', 'قوی‌ترین آهنرباهای دائمی جهان (NdFeB) از آن ساخته می‌شوند.', 'Forms the world’s strongest permanent magnets (NdFeB).'],
-    [61, 'Pm', '[145]', 9, 8, 'lanthanide', 'metal', 3, 0, '#f472b6', 'پرومتیم', 'Promethium', 'تنها لانتانید کاملاً رادیواکتیو با کاربرد در باتری‌های هسته‌ای.', 'The only radioactive lanthanide, used in beta-voltaic cells.'],
-    [62, 'Sm', '150.36', 9, 9, 'lanthanide', 'metal', 3, 0, '#ec4899', 'ساماریم', 'Samarium', 'در آهنرباهای مقاوم به دما و درمان برخی سرطان‌ها به کار می‌رود.', 'Used in high-temperature magnets and cancer radiotherapy.'],
-    [63, 'Eu', '151.96', 9, 10, 'lanthanide', 'metal', 3, 0, '#f472b6', 'یوروپیم', 'Europium', 'مسئول نور قرمز در صفحه‌نمایش‌ها و جوهر امنیتی اسکناس‌ها.', 'Produces vivid red phosphors in displays and anti-counterfeit inks.'],
-    [64, 'Gd', '157.25', 9, 11, 'lanthanide', 'metal', 3, 0, '#ec4899', 'گادولینیم', 'Gadolinium', 'به عنوان ماده حاجب در تصویربرداری MRI استفاده می‌شود.', 'Widely used as a contrast agent in MRI medical scans.'],
-    [65, 'Tb', '158.93', 9, 12, 'lanthanide', 'metal', 3, 0, '#f472b6', 'تربیم', 'Terbium', 'در فسفرهای سبز، لیزرهای حالت جامد و حسگرهای صوتی به کار می‌رود.', 'Used in green phosphors, solid-state lasers, and sonar actuators.'],
-    [66, 'Dy', '162.50', 9, 13, 'lanthanide', 'metal', 3, 0, '#ec4899', 'دیسپروزیم', 'Dysprosium', 'مقاومت حرارتی آهنرباهای نئودیمیمی را در خودروهای برقی افزایش می‌دهد.', 'Boosts heat tolerance of EV traction-motor magnets.'],
-    [67, 'Ho', '164.93', 9, 14, 'lanthanide', 'metal', 3, 0, '#f472b6', 'هولمیم', 'Holmium', 'بالاترین گشتاور مغناطیسی را در بین عناصر دارد و در لیزرهای جراحی به کار می‌رود.', 'Possesses the highest magnetic moment; used in surgical lasers.'],
-    [68, 'Er', '167.26', 9, 15, 'lanthanide', 'metal', 3, 0, '#ec4899', 'اربیم', 'Erbium', 'عنصر کلیدی در تقویت‌کننده‌های فیبر نوری اینترنت جهانی.', 'Essential dopant for long-distance optical fiber amplifiers.'],
-    [69, 'Tm', '168.93', 9, 16, 'lanthanide', 'metal', 3, 0, '#f472b6', 'تولیم', 'Thulium', 'در دستگاه‌های پرتو ایکس قابل حمل و لیزرهای دقیق کاربرد دارد.', 'Used in portable X-ray sources and medical fiber lasers.'],
-    [70, 'Yb', '173.05', 9, 17, 'lanthanide', 'metal', 3, 0, '#ec4899', 'ایتربیم', 'Ytterbium', 'در لیزرهای صنعتی، فولاد ضدزنگ و ساعت‌های اتمی دقیق کاربرد دارد.', 'Used in industrial fiber lasers and ultra-precise optical clocks.'],
-    [71, 'Lu', '174.97', 9, 18, 'lanthanide', 'metal', 3, 0, '#f472b6', 'لوتتیم', 'Lutetium', 'سنگین‌ترین و سخت‌ترین لانتانید با کاربرد در اسکنرهای PET.', 'Densest and hardest lanthanide; used in PET scan detectors.'],
-
-    // Actinides (Row 10, Cols 4–18)
-    [89, 'Ac', '[227]', 10, 4, 'actinide', 'metal', 3, 0, '#fb923c', 'اکتینیم', 'Actinium', 'عنصر رادیواکتیو آغازگر سری اکتینیدها که در نور آبی می‌درخشد.', 'Radioactive starter of the actinide series with a faint blue glow.'],
-    [90, 'Th', '232.04', 10, 5, 'actinide', 'metal', 4, 0, '#f97316', 'توریم', 'Thorium', 'اکتینید کم‌خطرتر با کاربرد در راکتورهای نسل آینده و سرامیک‌های نسوز.', 'Weakly radioactive actinide studied for next-generation reactors.'],
-    [91, 'Pa', '231.04', 10, 6, 'actinide', 'metal', 5, 0, '#fb923c', 'پروتاکتینیم', 'Protactinium', 'عنصر نادر، متراکم و رادیواکتیو در سنگ معدن اورانیم.', 'Rare, dense, radioactive metal found in trace uranium ores.'],
-    [92, 'U', '238.03', 10, 7, 'actinide', 'metal', 6, 0, '#22c55e', 'اورانیم', 'Uranium', 'سوخت اصلی نیروگاه‌های هسته‌ای؛ ایزوتوپ U-235 شکافت‌پذیر است.', 'Primary fuel for nuclear power reactors (fissile U-235).'],
-    [93, 'Np', '[237]', 10, 8, 'actinide', 'metal', 5, 0, '#fb923c', 'نپتونیم', 'Neptunium', 'نخستین عنصر فرااورانیم که در سال ۱۹۴۰ ساخته شد.', 'First synthetic transuranium element, produced in 1940.'],
-    [94, 'Pu', '[244]', 10, 9, 'actinide', 'metal', 4, 0, '#f97316', 'پلوتونیم', 'Plutonium', 'عنصر شکافت‌پذیر با کاربرد در منابع تغذیه فضاپیماهای دوربرد.', 'Fissile actinide used in deep-space RTG power generators.'],
-    [95, 'Am', '[243]', 10, 10, 'actinide', 'metal', 3, 0, '#fb923c', 'امریسیم', 'Americium', 'ایزوتوپ Am-241 در آشکارسازهای دود خانگی به کار می‌رود.', 'Am-241 is commonly used in household ionization smoke detectors.'],
-    [96, 'Cm', '[247]', 10, 11, 'actinide', 'metal', 3, 0, '#f97316', 'کوریم', 'Curium', 'به افتخار ماری و پیر کوری نام‌گذاری شده و منبع پرتو آلفا است.', 'Named after Marie and Pierre Curie; used in Mars rover spectrometers.'],
-    [97, 'Bk', '[247]', 10, 12, 'actinide', 'metal', 3, 0, '#fb923c', 'برکلیم', 'Berkelium', 'عنصر مصنوعی رادیواکتیو برای سنتز عناصر فوق‌سنگین‌تر.', 'Synthetic radioactive actinide used to synthesize heavier elements.'],
-    [98, 'Cf', '[251]', 10, 13, 'actinide', 'metal', 3, 0, '#f97316', 'کالیفرنیم', 'Californium', 'منبع قدرتمند نوترون برای راه‌اندازی راکتورها و آنالیز مواد.', 'Strong neutron emitter used to start nuclear reactors and test materials.'],
-    [99, 'Es', '[252]', 10, 14, 'actinide', 'metal', 3, 0, '#fb923c', 'اینشتینیم', 'Einsteinium', 'عنصر مصنوعی نام‌گذاری‌شده به افتخار آلبرت اینشتین.', 'Synthetic actinide named in honor of Albert Einstein.'],
-    [100, 'Fm', '[257]', 10, 15, 'actinide', 'metal', 3, 0, '#f97316', 'فرمیم', 'Fermium', 'سنگین‌ترین عنصری که با بمباران نوترونی ساخته می‌شود.', 'Heaviest element producible by neutron bombardment of lighter actinides.'],
-    [101, 'Md', '[258]', 10, 16, 'actinide', 'metal', 3, 0, '#fb923c', 'مندلیفیم', 'Mendelevium', 'به افتخار دیمیتری مندلیف، طراح جدول تناوبی، نام‌گذاری شده است.', 'Named after Dmitri Mendeleev, creator of the periodic table.'],
-    [102, 'No', '[259]', 10, 17, 'actinide', 'metal', 2, 0, '#f97316', 'نوبلیم', 'Nobelium', 'عنصر مصنوعی کوتاه‌عمر نام‌گذاری‌شده به یاد آلفرد نوبل.', 'Short-lived synthetic actinide named after Alfred Nobel.'],
-    [103, 'Lr', '[266]', 10, 18, 'actinide', 'metal', 3, 0, '#fb923c', 'لارنسیم', 'Lawrencium', 'واپسین عنصر سری اکتینیدها با عدد اتمی ۱۰۳.', 'Final element of the actinide series (atomic number 103).']
-  ];
-
-  EXTRA_ELEMENTS_118.forEach((t) => {
-    const [z, sym, mass, row, col, fam, role, ox, negOx, color, faName, enName, faDesc, enDesc] = t;
-    const famMeta = EXTRA_FAMILY_META[fam] || { fa: fam, en: fam };
-    const entry = {
-      z,
-      sym,
-      mass,
-      row,
-      col,
-      fam,
-      role,
-      ox,
-      color,
-      fa: { name: faName, famLabel: famMeta.fa, desc: faDesc },
-      en: { name: enName, famLabel: famMeta.en, desc: enDesc }
-    };
-    if (negOx < 0) entry.negOx = negOx;
-    ELEMENTS.push(entry);
-  });
-  ELEMENTS.sort((a, b) => a.z - b.z);
 
   const COMPOUNDS = {
     H2O: {
@@ -2768,7 +2612,7 @@
   let ecSelectedSymbols = [];
   let ecInspectedElement = ELEMENTS[0];
   let ecCurrentMode = { type: 'compound', key: 'H2O', data: null };
-  let ecDimMode = '3d';
+  let ecDimMode = '2d';
   let ec3dModel = null;
   let ec3dRotX = 0.35;
   let ec3dRotY = 0.55;
@@ -3106,158 +2950,11 @@
     return `rgb(${r}, ${g}, ${b})`;
   }
 
-  function hexToRgbObj(hex) {
-    if (!hex || !hex.startsWith('#') || hex.length !== 7) {
-      return { r: 226, g: 232, b: 240 };
-    }
-    const num = parseInt(hex.slice(1), 16);
-    return {
-      r: (num >> 16) & 255,
-      g: (num >> 8) & 255,
-      b: num & 255
-    };
-  }
-
-  function rgbCss(c, alpha = 1) {
-    const r = Math.max(0, Math.min(255, Math.round(c.r)));
-    const g = Math.max(0, Math.min(255, Math.round(c.g)));
-    const b = Math.max(0, Math.min(255, Math.round(c.b)));
-    return alpha >= 1 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${alpha})`;
-  }
-
-  function mixRgb(a, b, t) {
-    const k = Math.max(0, Math.min(1, t));
-    return {
-      r: a.r + (b.r - a.r) * k,
-      g: a.g + (b.g - a.g) * k,
-      b: a.b + (b.b - a.b) * k
-    };
-  }
-
-  function getDepthNorm(z, zMin, zMax) {
-    const span = Math.max(0.6, zMax - zMin);
-    return Math.max(0, Math.min(1, (z - zMin) / span));
-  }
-
-  function drawStudioStage3D(ctx, w, h, projected, rx, ry, opts) {
-    const { scale, fov, zFactor, floorRadius, zMin, zMax, centerY, maxAtomBottom } = opts;
-
-    // 1. Studio key-light backdrop (upper-left warm-neutral light over dark slate)
-    const bgGrad = ctx.createRadialGradient(
-      w * 0.28, h * 0.16, Math.min(w, h) * 0.04,
-      w * 0.5, h * 0.52, Math.max(w, h) * 0.85
-    );
-    bgGrad.addColorStop(0, '#1e293b');
-    bgGrad.addColorStop(0.52, '#0e1520');
-    bgGrad.addColorStop(1, '#070a0f');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle cool rim ambient lift at bottom-right
-    const rimBg = ctx.createRadialGradient(
-      w * 0.82, h * 0.88, 10,
-      w * 0.82, h * 0.88, Math.max(w, h) * 0.55
-    );
-    rimBg.addColorStop(0, 'rgba(56, 189, 248, 0.09)');
-    rimBg.addColorStop(1, 'rgba(56, 189, 248, 0)');
-    ctx.fillStyle = rimBg;
-    ctx.fillRect(0, 0, w, h);
-
-    // 2. Projected 3D perspective floor turntable positioned cleanly inside canvas bounds
-    const tilt = Math.max(0.24, Math.min(0.42, 0.27 + Math.abs(Math.sin(rx)) * 0.16));
-    const maxRingRx = Math.min(w * 0.42, floorRadius * scale);
-    const maxRingRy = Math.min(h * 0.14, maxRingRx * tilt);
-    const floorCenterY = Math.min(h - maxRingRy - 6, Math.max(centerY + scale * 0.88, maxAtomBottom + 10));
-
-    const projFloor = (fx, fz) => {
-      const cosY = Math.cos(ry);
-      const sinY = Math.sin(ry);
-      const rx1 = fx * cosY + fz * sinY;
-      const rz1 = -fx * sinY + fz * cosY;
-      const persp = fov / Math.max(160, fov + rz1 * zFactor * 0.6);
-      const nx = rx1 / floorRadius;
-      const nz = rz1 / floorRadius;
-      return {
-        x: w / 2 + nx * maxRingRx * persp,
-        y: floorCenterY + nz * maxRingRy * persp,
-        p: persp
-      };
-    };
-
-    const segs = 40;
-    const drawFloorRing = (radScale, strokeStyle, fillStyle, lineWidth = 1) => {
-      ctx.beginPath();
-      for (let i = 0; i <= segs; i++) {
-        const ang = (i / segs) * Math.PI * 2;
-        const pt = projFloor(Math.cos(ang) * floorRadius * radScale, Math.sin(ang) * floorRadius * radScale);
-        if (i === 0) ctx.moveTo(pt.x, pt.y);
-        else ctx.lineTo(pt.x, pt.y);
-      }
-      ctx.closePath();
-      if (fillStyle) {
-        ctx.fillStyle = fillStyle;
-        ctx.fill();
-      }
-      if (strokeStyle) {
-        ctx.strokeStyle = strokeStyle;
-        ctx.lineWidth = lineWidth;
-        ctx.stroke();
-      }
-    };
-
-    drawFloorRing(1.0, 'rgba(148, 163, 184, 0.2)', 'rgba(148, 163, 184, 0.045)', 1.1);
-    drawFloorRing(0.58, 'rgba(56, 189, 248, 0.12)', null, 1);
-
-    // Rotating cross-axes on floor so rotation direction is immediately obvious
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.13)';
-    ctx.lineWidth = 1;
-    [
-      [[-floorRadius, 0], [floorRadius, 0]],
-      [[0, -floorRadius], [0, floorRadius]]
-    ].forEach(([a, b]) => {
-      const pA = projFloor(a[0], a[1]);
-      const pB = projFloor(b[0], b[1]);
-      ctx.beginPath();
-      ctx.moveTo(pA.x, pA.y);
-      ctx.lineTo(pB.x, pB.y);
-      ctx.stroke();
-    });
-
-    // 3. Soft cast drop shadows projected directly onto the turntable floor
-    projected.forEach((p) => {
-      const depthT = getDepthNorm(p.z, zMin, zMax);
-      const distToFloor = Math.max(0, floorCenterY - (p.y + p.radius * 0.5));
-      const liftNorm = Math.max(0, Math.min(1, distToFloor / Math.max(40, h * 0.45)));
-      const shadowX = p.x + 7 * (0.4 + liftNorm * 0.8) * p.scale;
-      const nz = Math.max(-0.95, Math.min(0.95, p.z3d / Math.max(0.9, floorRadius)));
-      const shadowY = floorCenterY + nz * maxRingRy * 0.82;
-      const rxS = p.radius * (0.76 + liftNorm * 0.52);
-      const ryS = rxS * Math.max(0.28, tilt * 0.85);
-      const alpha = (0.5 - liftNorm * 0.24) * (1 - depthT * 0.32);
-      if (alpha <= 0.04) return;
-
-      const sGrad = ctx.createRadialGradient(shadowX, shadowY, 1, shadowX, shadowY, rxS);
-      sGrad.addColorStop(0, `rgba(2, 5, 10, ${alpha.toFixed(3)})`);
-      sGrad.addColorStop(0.55, `rgba(2, 5, 10, ${(alpha * 0.45).toFixed(3)})`);
-      sGrad.addColorStop(1, 'rgba(2, 5, 10, 0)');
-      ctx.save();
-      ctx.translate(shadowX, shadowY);
-      ctx.scale(1, ryS / Math.max(1, rxS));
-      ctx.fillStyle = sGrad;
-      ctx.beginPath();
-      ctx.arc(0, 0, rxS, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    });
-  }
-
   function drawClippedBond3D(ctx, p1, p2, opts) {
     const order = opts.order || 1;
     const ionic = !!opts.ionic;
     const baseWidth = opts.width || 6;
     const doubleOffset = opts.doubleOffset || 4;
-    const zMin = opts.zMin ?? -1.2;
-    const zMax = opts.zMax ?? 1.2;
     const avgScale = (p1.scale + p2.scale) / 2;
 
     const far = p1.z >= p2.z ? p1 : p2;
@@ -3271,10 +2968,6 @@
     const uy = dy / len;
     const nx = -uy;
     const ny = ux;
-
-    const depthFar = getDepthNorm(far.z, zMin, zMax);
-    const depthNear = getDepthNorm(near.z, zMin, zMax);
-    const depthMid = (depthFar + depthNear) / 2;
 
     const scaledOff = doubleOffset * avgScale;
     const offsets =
@@ -3292,12 +2985,6 @@
           ? Math.max(2.2, baseWidth * 0.82)
           : Math.max(2.5, baseWidth);
     const hw = lw / 2;
-
-    const fogRgb = { r: 16, g: 24, b: 38 };
-    const edgeRgb = mixRgb({ r: 66, g: 80, b: 98 }, fogRgb, depthMid * 0.55);
-    const midRgb = mixRgb({ r: 158, g: 174, b: 194 }, fogRgb, depthMid * 0.52);
-    const hiRgb = mixRgb({ r: 238, g: 244, b: 252 }, fogRgb, depthMid * 0.45);
-    const lowRgb = mixRgb({ r: 42, g: 52, b: 68 }, fogRgb, depthMid * 0.58);
 
     offsets.forEach((off) => {
       const clampFar = Math.min(far.radius * 0.88, Math.abs(off) + (ionic ? 0 : hw * 0.35));
@@ -3324,208 +3011,73 @@
       ctx.save();
       ctx.lineCap = 'butt';
       if (ionic) {
-        const ionicAlpha = (0.86 - depthMid * 0.42).toFixed(2);
         ctx.setLineDash([4, 3.5]);
-        ctx.strokeStyle = `rgba(56, 189, 248, ${ionicAlpha})`;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.82)';
         ctx.lineWidth = lw;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(ex, ey);
         ctx.stroke();
       } else {
-        // Dark casing separates rod cleanly from backdrop and nearby atoms
-        ctx.strokeStyle = `rgba(5, 8, 14, ${(0.65 - depthMid * 0.2).toFixed(2)})`;
-        ctx.lineWidth = lw + 1.8;
+        // Subtle dark casing so rods stand out cleanly over dark backgrounds or rear atoms
+        ctx.strokeStyle = 'rgba(9, 12, 16, 0.55)';
+        ctx.lineWidth = lw + 1.6;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(ex, ey);
         ctx.stroke();
 
-        // Cylindrical cross-section shading lit from upper-left key light
-        const cylGrad = ctx.createLinearGradient(
+        // Perpendicular cross-section gradient for true 3D cylindrical lighting
+        const grad = ctx.createLinearGradient(
           mx - nx * hw, my - ny * hw,
           mx + nx * hw, my + ny * hw
         );
-        cylGrad.addColorStop(0, rgbCss(edgeRgb));
-        cylGrad.addColorStop(0.28, rgbCss(hiRgb));
-        cylGrad.addColorStop(0.58, rgbCss(midRgb));
-        cylGrad.addColorStop(1, rgbCss(lowRgb));
-        ctx.strokeStyle = cylGrad;
+        grad.addColorStop(0, '#475569');
+        grad.addColorStop(0.32, '#e2e8f0');
+        grad.addColorStop(0.62, '#94a3b8');
+        grad.addColorStop(1, '#334155');
+        ctx.strokeStyle = grad;
         ctx.lineWidth = lw;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.lineTo(ex, ey);
         ctx.stroke();
-
-        // Subtle longitudinal depth shading (darker at the far socket, brighter toward the near atom)
-        if (Math.abs(near.z - far.z) > 0.14) {
-          const longGrad = ctx.createLinearGradient(sx, sy, ex, ey);
-          longGrad.addColorStop(0, 'rgba(6, 10, 18, 0.46)');
-          longGrad.addColorStop(0.55, 'rgba(6, 10, 18, 0.06)');
-          longGrad.addColorStop(1, 'rgba(255, 255, 255, 0.16)');
-          ctx.strokeStyle = longGrad;
-          ctx.lineWidth = lw;
-          ctx.beginPath();
-          ctx.moveTo(sx, sy);
-          ctx.lineTo(ex, ey);
-          ctx.stroke();
-        }
       }
       ctx.restore();
     });
   }
 
-  function drawAtomSphere3D(ctx, p, baseColor, label, opts) {
-    const zMin = opts.zMin ?? -1.2;
-    const zMax = opts.zMax ?? 1.2;
-    const showLabel = opts.showLabel !== false;
-    const textColor = opts.textColor || '#ffffff';
-    const fontScale = opts.fontScale || 0.66;
-    const minFont = opts.minFont || 9;
-    const radius = p.radius;
-    const depthT = getDepthNorm(p.z, zMin, zMax);
-
-    const baseRgb = hexToRgbObj(baseColor);
-    const fogRgb = { r: 14, g: 21, b: 33 };
-    const whiteRgb = { r: 255, g: 255, b: 255 };
-    const darkRgb = mixRgb(baseRgb, { r: 6, g: 10, b: 18 }, 0.72);
-
-    // Depth cueing: front spheres vivid & bright, rear spheres noticeably recessed
-    const fogMix = depthT * 0.34;
-    const midTone = mixRgb(baseRgb, fogRgb, fogMix);
-    const litTone = mixRgb(mixRgb(baseRgb, whiteRgb, 0.56), fogRgb, fogMix * 0.75);
-    const shadowTone = mixRgb(darkRgb, fogRgb, fogMix * 0.5);
-
-    ctx.save();
-
-    // 1. Subtle soft contact glow / halo separates front atoms from rear atoms
-    const haloGrad = ctx.createRadialGradient(p.x, p.y, radius * 0.7, p.x, p.y, radius * 1.24);
-    haloGrad.addColorStop(0, `rgba(2, 6, 12, ${(0.34 * (1 - depthT * 0.45)).toFixed(3)})`);
-    haloGrad.addColorStop(1, 'rgba(2, 6, 12, 0)');
-    ctx.fillStyle = haloGrad;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, radius * 1.24, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 2. Main 3D diffuse sphere body (hue-preserving shading from upper-left key light)
-    const bodyGrad = ctx.createRadialGradient(
-      p.x - radius * 0.34,
-      p.y - radius * 0.36,
-      radius * 0.08,
-      p.x + radius * 0.14,
-      p.y + radius * 0.16,
-      radius * 1.15
-    );
-    bodyGrad.addColorStop(0, rgbCss(litTone));
-    bodyGrad.addColorStop(0.36, rgbCss(midTone));
-    bodyGrad.addColorStop(0.84, rgbCss(mixRgb(baseRgb, shadowTone, 0.65)));
-    bodyGrad.addColorStop(1, rgbCss(shadowTone));
-
-    ctx.fillStyle = bodyGrad;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 3. Cool lower-right bounce/rim light (keeps dark Carbon & metals crisp against dark canvas)
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-    ctx.clip();
-    const rimGrad = ctx.createRadialGradient(
-      p.x + radius * 0.62,
-      p.y + radius * 0.64,
-      radius * 0.08,
-      p.x + radius * 0.45,
-      p.y + radius * 0.45,
-      radius * 0.92
-    );
-    const rimAlpha = (0.32 - depthT * 0.12).toFixed(3);
-    rimGrad.addColorStop(0, `rgba(148, 210, 255, ${rimAlpha})`);
-    rimGrad.addColorStop(0.55, 'rgba(148, 210, 255, 0)');
-    ctx.fillStyle = rimGrad;
-    ctx.fillRect(p.x - radius, p.y - radius, radius * 2, radius * 2);
-
-    // 4. Crisp glossy specular pinpoint highlight (fixed upper-left studio lamp)
-    const specX = p.x - radius * 0.34;
-    const specY = p.y - radius * 0.36;
-    const specAlpha = (0.78 - depthT * 0.38).toFixed(3);
-    ctx.translate(specX, specY);
-    ctx.rotate(-0.62);
-    ctx.scale(1.25, 0.72);
-    const specGrad = ctx.createRadialGradient(0, 0, 0.4, 0, 0, radius * 0.28);
-    specGrad.addColorStop(0, `rgba(255, 255, 255, ${specAlpha})`);
-    specGrad.addColorStop(0.55, `rgba(255, 255, 255, ${(specAlpha * 0.28).toFixed(3)})`);
-    specGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = specGrad;
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.28, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // 5. Hairline silhouette rim stroke so overlapping spheres stay clearly distinct
-    ctx.strokeStyle = `rgba(226, 238, 255, ${(0.22 - depthT * 0.13).toFixed(3)})`;
-    ctx.lineWidth = 0.9;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, radius - 0.45, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // 6. Clean element symbol label (slightly dimmed in back for depth cueing)
-    if (showLabel && label) {
-      ctx.globalAlpha = 1 - depthT * 0.28;
-      ctx.fillStyle = textColor;
-      ctx.font = `700 ${Math.max(minFont, Math.round(radius * fontScale))}px sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.shadowColor = textColor === '#0f172a' ? 'rgba(255,255,255,0.45)' : 'rgba(2,6,14,0.65)';
-      ctx.shadowBlur = 3;
-      ctx.fillText(label, p.x, p.y + 0.5);
-    }
-
-    ctx.restore();
-  }
-
   function drawEcCompound3D() {
     const canvas = document.getElementById('ec-compound-3d-canvas');
     if (!canvas || !ec3dModel) return;
-    const w = 460;
-    const h = 250;
+    const w = 320;
+    const h = 175;
     const ctx = setupHiDpiCanvas(canvas, w, h);
+    ctx.clearRect(0, 0, w, h);
 
-    const scale = ec3dModel.atoms.length > 6 ? 60 : 72;
-    const fov = 440;
-    const zFactor = 112;
+    // Subtle reference orbit ring
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.1)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(w / 2, h / 2, 110, 30, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const scale = ec3dModel.atoms.length > 6 ? 44 : 52;
+    const fov = 360;
     const projected = ec3dModel.atoms.map((a, idx) => {
       const r = rotatePoint(a, ec3dRotX, ec3dRotY);
-      const perspective = fov / Math.max(190, fov + r.z * zFactor);
-      const baseR = a.el === 'H' ? 16 : ec3dModel.atoms.length > 6 ? 19 : 23;
+      const perspective = fov / (fov + r.z * 70);
+      const baseR = a.el === 'H' ? 12 : ec3dModel.atoms.length > 6 ? 14 : 17;
       return {
         idx,
         el: a.el,
         customColor: a.customColor,
         x: w / 2 + r.x * scale * perspective,
-        y: h * 0.45 + r.y * scale * perspective,
-        y3d: r.y,
-        z3d: r.z,
+        y: h / 2 + r.y * scale * perspective,
         z: r.z,
         scale: perspective,
         radius: baseR * perspective
       };
-    });
-
-    const zVals = projected.map((p) => p.z);
-    const zMin = zVals.length ? Math.min(...zVals) : -1;
-    const zMax = zVals.length ? Math.max(...zVals) : 1;
-    const maxAtomBottom = projected.length ? Math.max(...projected.map((p) => p.y + p.radius)) : h * 0.74;
-
-    drawStudioStage3D(ctx, w, h, projected, ec3dRotX, ec3dRotY, {
-      scale,
-      fov,
-      zFactor,
-      centerY: h * 0.45,
-      maxAtomBottom,
-      floorRadius: 2.0,
-      zMin,
-      zMax
     });
 
     const items = [];
@@ -3544,24 +3096,34 @@
         drawClippedBond3D(ctx, p1, p2, {
           order,
           ionic,
-          width: 7.0 * ((p1.scale + p2.scale) / 2),
-          doubleOffset: 4.5,
-          zMin,
-          zMax
+          width: 5.2 * ((p1.scale + p2.scale) / 2),
+          doubleOffset: 3.4
         });
       } else {
         const { p } = item;
         const elObj = ELEMENTS.find((e) => e.sym === p.el);
         const baseColor = p.customColor || (elObj && elObj.color) || '#38bdf8';
+        const radius = p.radius;
+
+        const grad = ctx.createRadialGradient(
+          p.x - radius * 0.32, p.y - radius * 0.32, radius * 0.12,
+          p.x, p.y, radius
+        );
+        grad.addColorStop(0, lightenHex(baseColor, 0.52));
+        grad.addColorStop(0.58, baseColor);
+        grad.addColorStop(1, darkenHex(baseColor, 0.38));
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+
         const lightColors = ['#e2e8f0', '#22d3ee', '#eab308', '#f59e0b'];
-        drawAtomSphere3D(ctx, p, baseColor, p.el, {
-          zMin,
-          zMax,
-          showLabel: true,
-          textColor: lightColors.includes(baseColor) ? '#0f172a' : '#ffffff',
-          fontScale: 0.68,
-          minFont: 9
-        });
+        ctx.fillStyle = lightColors.includes(baseColor) ? '#0f172a' : '#ffffff';
+        ctx.font = `700 ${Math.max(9, Math.round(radius * 0.68))}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.el, p.x, p.y);
       }
     });
   }
@@ -3655,179 +3217,19 @@
     return `${lines}${nodes}`;
   }
 
-  const EC_BOND_TERMS = {
-    ionic: {
-      fa: { title: 'ترکیب یونی', desc: 'فلز الکترون‌هایش را به نافلز می‌دهد و یون‌های مثبت و منفی با جاذبه الکتریکی به هم وصل می‌شوند.' },
-      en: { title: 'Ionic Compound', desc: 'A metal transfers electrons to a nonmetal, forming oppositely charged ions held by electrostatic attraction.' }
-    },
-    polyatomic: {
-      fa: { title: 'ترکیب یونی چنداتمی', desc: 'شامل یک یون چنداتمی (مثل سولفات یا کربنات) است که با یون مقابل خود پیوند یونی می‌سازد.' },
-      en: { title: 'Polyatomic Ionic', desc: 'Contains a charged group of atoms (like sulfate or carbonate) bonded ionically to a counter-ion.' }
-    },
-    polarCovalent: {
-      fa: { title: 'کووالانسی قطبی', desc: 'اتم‌ها الکترون را به اشتراک می‌گذارند، اما اتم الکترونگاتیوتر الکترون‌ها را بیشتر سمت خود می‌کشد.' },
-      en: { title: 'Polar Covalent', desc: 'Atoms share electrons unequally because one atom pulls shared electrons more strongly.' }
-    },
-    covalent: {
-      fa: { title: 'ترکیب کووالانسی', desc: 'اتم‌های نافلز برای پایداری، یک یا چند جفت الکترون را با یکدیگر به اشتراک می‌گذارند.' },
-      en: { title: 'Covalent Compound', desc: 'Nonmetal atoms share one or more pairs of valence electrons to reach stability.' }
-    },
-    network: {
-      fa: { title: 'شبکه کووالانسی', desc: 'اتم‌ها در یک شبکه سه‌بعدی پیوسته با پیوندهای کووالانسی بسیار محکم به هم متصل شده‌اند.' },
-      en: { title: 'Covalent Network', desc: 'Atoms form a continuous 3D lattice of strong covalent bonds, creating very hard solids.' }
-    },
-    interhalogen: {
-      fa: { title: 'بین‌هالوژنی کووالانسی', desc: 'دو عنصر از گروه هالوژن‌ها با اشتراک یک جفت الکترون این مولکول را تشکیل می‌دهند.' },
-      en: { title: 'Interhalogen Covalent', desc: 'Two different halogen atoms share an electron pair to form a covalent bond.' }
-    },
-    alloy: {
-      fa: { title: 'آلیاژ فلزی', desc: 'اتم‌های دو یا چند فلز در یک دریای الکترونی مشترک مخلوط می‌شوند و ماده‌ای مقاوم‌تر می‌سازند.' },
-      en: { title: 'Metallic Alloy', desc: 'Metal atoms blend inside a shared sea of delocalized electrons rather than forming an ionic salt.' }
-    },
-    noble: {
-      fa: { title: 'گاز نجیب', desc: 'لایه ظرفیت آن کامل است؛ بنابراین در شرایط عادی با عناصر دیگر واکنش شیمیایی نمی‌دهد.' },
-      en: { title: 'Noble Gas', desc: 'Has a complete outer electron shell, so it stays chemically inert under normal conditions.' }
-    },
-    single: {
-      fa: { title: 'تک‌عنصر خالص', desc: 'فقط یک عنصر انتخاب شده است. برای تشکیل ترکیب، حداقل یک عنصر دیگر اضافه کنید.' },
-      en: { title: 'Pure Element', desc: 'Only one element is selected. Add at least one more element to build a compound.' }
-    },
-    unpaired: {
-      fa: { title: 'ترکیب تعریف‌نشده', desc: 'این ترکیب در شرایط عادی فرمول پایدار ساده‌ای ندارد؛ دو عنصر مکمل را امتحان کنید.' },
-      en: { title: 'Unpaired Set', desc: 'This set has no simple stable formula here; try pairing two complementary elements.' }
-    }
-  };
-
-  function resolveEcBondTermKey(bondTypeStr) {
-    const s = String(bondTypeStr || '').toLowerCase();
-    if (s.includes('آلیاژ') || s.includes('فلزی') || s.includes('alloy') || s.includes('metallic')) return 'alloy';
-    if (s.includes('چنداتمی') || s.includes('polyatomic')) return 'polyatomic';
-    if (s.includes('شبکه') || s.includes('network')) return 'network';
-    if (s.includes('بین‌هالوژن') || s.includes('interhalogen')) return 'interhalogen';
-    if (s.includes('یونی') || s.includes('ionic')) return 'ionic';
-    if (s.includes('قطبی') || s.includes('polar')) return 'polarCovalent';
-    if (s.includes('کووالانسی') || s.includes('covalent')) return 'covalent';
-    return 'covalent';
-  }
-
-  function closeEcBondPopover() {
-    const pop = document.getElementById('ec-bond-popover');
-    if (pop) pop.hidden = true;
-    document.querySelectorAll('.bond-term-link').forEach((btn) => {
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  }
-
-  function openEcBondPopover(termKey, triggerBtn) {
-    const pop = document.getElementById('ec-bond-popover');
-    const titleEl = document.getElementById('ec-bond-pop-title');
-    const descEl = document.getElementById('ec-bond-pop-desc');
-    const entry = EC_BOND_TERMS[termKey];
-    if (!pop || !titleEl || !descEl || !entry) return;
-    const isAlreadyOpen = !pop.hidden && triggerBtn.getAttribute('aria-expanded') === 'true';
-    closeEcBondPopover();
-    if (isAlreadyOpen) return;
-    const loc = entry[state.lang] || entry.fa;
-    titleEl.textContent = loc.title;
-    descEl.textContent = loc.desc;
-    pop.hidden = false;
-    triggerBtn.setAttribute('aria-expanded', 'true');
-  }
-
-  function renderEcBondLine(termKey, customLabel) {
-    const line = document.getElementById('ec-bond-line');
-    if (!line) return;
-    closeEcBondPopover();
-    line.innerHTML = '';
-
-    if (!termKey) {
-      line.textContent = state.lang === 'fa' ? 'یک عنصر انتخاب کنید.' : 'Pick an element to start.';
-      return;
-    }
-
-    const entry = EC_BOND_TERMS[termKey] || EC_BOND_TERMS.covalent;
-    const loc = entry[state.lang] || entry.fa;
-    const linkLabel = customLabel || loc.title;
-
-    let prefix = '';
-    let suffix = '';
-    if (state.lang === 'fa') {
-      if (termKey === 'noble') {
-        prefix = 'شامل ';
-        suffix = ' است (واکنش نمی‌دهد).';
-      } else if (termKey === 'single') {
-        prefix = 'این یک ';
-        suffix = ' است؛ عنصر دیگری اضافه کنید.';
-      } else if (termKey === 'unpaired') {
-        prefix = 'این یک ';
-        suffix = ' است.';
-      } else {
-        prefix = 'این یک ';
-        suffix = ' است.';
-      }
-    } else {
-      if (termKey === 'noble') {
-        prefix = 'Contains an inert ';
-        suffix = ' (no reaction).';
-      } else if (termKey === 'single') {
-        prefix = 'This is a ';
-        suffix = '. Add another element.';
-      } else {
-        const useAn = /^[aeiou]/i.test(linkLabel);
-        prefix = `This is ${useAn ? 'an' : 'a'} `;
-        suffix = '.';
-      }
-    }
-
-    line.appendChild(document.createTextNode(prefix));
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'bond-term-link';
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-controls', 'ec-bond-popover');
-    btn.textContent = linkLabel;
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      playTone('click');
-      openEcBondPopover(termKey, btn);
-    });
-    line.appendChild(btn);
-    line.appendChild(document.createTextNode(suffix));
-  }
-
-  function openPeriodicTableModal() {
-    const modal = document.getElementById('ptable-modal');
-    if (!modal) return;
-    closeEcBondPopover();
-    modal.hidden = false;
-    document.body.classList.add('modal-open');
-    const search = document.getElementById('ptable-search');
-    if (search) {
-      search.value = '';
-      applyPeriodicFilter();
-    }
-  }
-
-  function closePeriodicTableModal() {
-    const modal = document.getElementById('ptable-modal');
-    if (!modal) return;
-    modal.hidden = true;
-    document.body.classList.remove('modal-open');
-  }
-
   function inspectElement(el) {
-    if (!el) return;
     ecInspectedElement = el;
     const loc = el[state.lang] || el.fa;
-    const symEl = document.getElementById('el-insp-sym');
-    const nameEl = document.getElementById('el-insp-name');
-    const metaEl = document.getElementById('el-insp-meta');
-    if (symEl) symEl.textContent = el.sym;
-    if (nameEl) nameEl.textContent = loc.name;
-    if (metaEl) {
-      const oxDisplay = el.ox === 0 ? '0' : el.ox > 0 ? `+${el.ox}` : `${el.ox}`;
-      metaEl.textContent = `Z=${el.z} · ${el.mass} u · ${oxDisplay} · ${loc.famLabel}`;
-    }
+    document.getElementById('el-insp-num').textContent = String(el.z);
+    document.getElementById('el-insp-sym').textContent = el.sym;
+    document.getElementById('el-insp-mass').textContent = el.mass;
+    document.getElementById('el-insp-name').textContent = loc.name;
+    const oxDisplay = el.ox === 0 ? '0' : el.ox > 0 ? `+${el.ox}` : `${el.ox}`;
+    document.getElementById('el-insp-meta').textContent =
+      state.lang === 'fa'
+        ? `عدد اتمی: ${el.z} · جرم: ${el.mass} u · ظرفیت: ${oxDisplay} · ${loc.famLabel}`
+        : `Atomic No: ${el.z} · Mass: ${el.mass} u · Valence: ${oxDisplay} · ${loc.famLabel}`;
+    document.getElementById('el-insp-desc').textContent = loc.desc;
   }
 
   function renderEmptyCompoundState() {
@@ -3836,10 +3238,17 @@
 
     const titleEl = document.getElementById('ec-compound-title');
     const formulaEl = document.getElementById('ec-compound-formula');
+    const badgeEl = document.getElementById('ec-compound-badge');
     const svgWrap = document.getElementById('ec-compound-svg-wrap');
+    const explainEl = document.getElementById('ec-compound-explanation');
+    const eduRes = document.getElementById('ec-edu-result');
 
     if (titleEl) titleEl.textContent = t('ec_empty_title');
     if (formulaEl) formulaEl.textContent = '';
+    if (badgeEl) {
+      badgeEl.textContent = t('ec_empty_badge');
+      badgeEl.className = 'compound-status';
+    }
     if (svgWrap) {
       svgWrap.innerHTML = `
         <svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${t('ec_empty_title')}">
@@ -3851,14 +3260,15 @@
         </svg>
       `;
     }
-    renderEcBondLine(null);
+    if (explainEl) explainEl.textContent = t('ec_empty_explain');
+    if (eduRes) eduRes.textContent = t('exp2_edu_idle');
     refreshEc3dIfVisible();
   }
 
   function renderSelectedSlots() {
     const container = document.getElementById('ec-selected-slots');
-    const countPill = document.getElementById('ptable-modal-count');
-    if (countPill) countPill.textContent = `${ecSelectedSymbols.length} / 4`;
+    if (!container) return;
+    container.innerHTML = '';
 
     document.querySelectorAll('.el-tile').forEach((tile) => {
       const orderIdx = ecSelectedSymbols.indexOf(tile.dataset.sym);
@@ -3870,9 +3280,6 @@
         delete tile.dataset.order;
       }
     });
-
-    if (!container) return;
-    container.innerHTML = '';
 
     if (ecSelectedSymbols.length === 0) {
       const span = document.createElement('span');
@@ -3923,10 +3330,13 @@
       chip.classList.toggle('active', chip.dataset.compound === key);
     });
 
-    const titleEl = document.getElementById('ec-compound-title');
-    if (titleEl) titleEl.textContent = loc.name;
+    document.getElementById('ec-compound-title').textContent = loc.name;
     const formulaEl = document.getElementById('ec-compound-formula');
     if (formulaEl) formulaEl.textContent = comp.formula;
+
+    const badge = document.getElementById('ec-compound-badge');
+    badge.textContent = state.lang === 'fa' ? `پایدار · ${loc.bondType}` : `Stable · ${loc.bondType}`;
+    badge.className = 'compound-status known';
 
     const isIonic = comp.elements.some((s) => {
       const el = ELEMENTS.find((e) => e.sym === s);
@@ -3934,11 +3344,14 @@
     });
     const svgInner = comp.svg || buildAutoCompoundSvg(comp.elements, isIonic);
 
-    const svgWrap = document.getElementById('ec-compound-svg-wrap');
-    if (svgWrap) svgWrap.innerHTML = `<svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${loc.name}">${svgInner}</svg>`;
-
-    const termKey = resolveEcBondTermKey(loc.bondType);
-    renderEcBondLine(termKey, loc.bondType);
+    document.getElementById('ec-compound-svg-wrap').innerHTML = `<svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${loc.name}">${svgInner}</svg>`;
+    document.getElementById('ec-compound-explanation').textContent = loc.explanation;
+    document.getElementById('ec-edu-result').textContent =
+      countProgress
+        ? (state.lang === 'fa'
+            ? `ترکیب ${loc.name} (${comp.formula}) با پیوند ${loc.bondType} ساخته شد.`
+            : `Formed ${loc.name} (${comp.formula}) via ${loc.bondType.toLowerCase()} bonding.`)
+        : t('exp2_edu_idle');
     refreshEc3dIfVisible();
   }
 
@@ -3952,12 +3365,7 @@
     N: { fa: 'نیترید', en: 'nitride', enCap: 'Nitride' },
     P: { fa: 'فسفید', en: 'phosphide', enCap: 'Phosphide' },
     C: { fa: 'کاربید', en: 'carbide', enCap: 'Carbide' },
-    H: { fa: 'هیدرید', en: 'hydride', enCap: 'Hydride' },
-    Se: { fa: 'سلنید', en: 'selenide', enCap: 'Selenide' },
-    Te: { fa: 'تلورید', en: 'telluride', enCap: 'Telluride' },
-    As: { fa: 'آرسنید', en: 'arsenide', enCap: 'Arsenide' },
-    At: { fa: 'استاتید', en: 'astatide', enCap: 'Astatide' },
-    Ts: { fa: 'تنسید', en: 'tennesside', enCap: 'Tennesside' }
+    H: { fa: 'هیدرید', en: 'hydride', enCap: 'Hydride' }
   };
 
   const SPECIAL_BINARY = {
@@ -4194,7 +3602,7 @@
       ani = a;
       isIonic = b.role === 'metal';
     } else if (!isMetalA && !isMetalB) {
-      const orderPriority = ['H', 'C', 'P', 'N', 'Se', 'S', 'Ts', 'At', 'I', 'Br', 'Cl', 'O', 'F'];
+      const orderPriority = ['H', 'C', 'P', 'N', 'S', 'I', 'Br', 'Cl', 'O', 'F'];
       const pA = orderPriority.indexOf(a.sym);
       const pB = orderPriority.indexOf(b.sym);
       if (pA < pB && a.ox > 0 && b.negOx < 0) {
@@ -4265,17 +3673,23 @@
     document.querySelectorAll('.preset-chip').forEach((chip) => chip.classList.remove('active'));
     const loc = dyn[state.lang] || dyn.fa;
 
-    const titleEl = document.getElementById('ec-compound-title');
-    if (titleEl) titleEl.textContent = loc.name;
+    document.getElementById('ec-compound-title').textContent = loc.name;
     const formulaEl = document.getElementById('ec-compound-formula');
     if (formulaEl) formulaEl.textContent = dyn.formula;
 
-    const svgInner = buildAutoCompoundSvg(dyn.elements, dyn.isIonic);
-    const svgWrap = document.getElementById('ec-compound-svg-wrap');
-    if (svgWrap) svgWrap.innerHTML = `<svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${loc.name}">${svgInner}</svg>`;
+    const badge = document.getElementById('ec-compound-badge');
+    badge.textContent = state.lang === 'fa' ? `${dyn.isAlloy ? 'آلیاژ' : 'پایدار'} · ${loc.bondType}` : `${dyn.isAlloy ? 'Alloy' : 'Stable'} · ${loc.bondType}`;
+    badge.className = 'compound-status known';
 
-    const termKey = dyn.isAlloy ? 'alloy' : resolveEcBondTermKey(loc.bondType);
-    renderEcBondLine(termKey, loc.bondType);
+    const svgInner = buildAutoCompoundSvg(dyn.elements, dyn.isIonic);
+    document.getElementById('ec-compound-svg-wrap').innerHTML = `<svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${loc.name}">${svgInner}</svg>`;
+    document.getElementById('ec-compound-explanation').textContent = loc.explanation;
+    document.getElementById('ec-edu-result').textContent =
+      countProgress
+        ? (state.lang === 'fa'
+            ? `ترکیب ${loc.name} (${dyn.formula}) ساخته شد.`
+            : `Synthesized ${loc.name} (${dyn.formula}).`)
+        : t('exp2_edu_idle');
     refreshEc3dIfVisible();
   }
 
@@ -4286,21 +3700,42 @@
     const selectedObjs = ecSelectedSymbols.map((s) => ELEMENTS.find((e) => e.sym === s)).filter(Boolean);
     const hasNoble = selectedObjs.some((e) => e.fam === 'noble');
 
-    const titleEl = document.getElementById('ec-compound-title');
     const formulaEl = document.getElementById('ec-compound-formula');
     if (formulaEl) formulaEl.textContent = '';
 
+    const badge = document.getElementById('ec-compound-badge');
+    badge.className = 'compound-status hypothetical';
+
+    let reason = '';
     if (ecSelectedSymbols.length === 1) {
       const elLoc = selectedObjs[0][state.lang] || selectedObjs[0].fa;
-      if (titleEl) titleEl.textContent = `${elLoc.name} (${selectedObjs[0].sym})`;
-      renderEcBondLine(selectedObjs[0].fam === 'noble' ? 'noble' : 'single');
+      document.getElementById('ec-compound-title').textContent = `${elLoc.name} (${selectedObjs[0].sym})`;
+      badge.textContent = state.lang === 'fa' ? 'تک‌عنصر خالص' : 'Single Element';
+      reason =
+        state.lang === 'fa'
+          ? `${elLoc.name} انتخاب شد؛ برای ساخت ترکیب یا آلیاژ، دست‌کم یک عنصر دیگر از جدول اضافه کنید.`
+          : `${elLoc.name} selected; pick at least one more element from the periodic table to form a compound.`;
     } else if (hasNoble) {
-      if (titleEl) titleEl.textContent = ecSelectedSymbols.join(' + ');
-      renderEcBondLine('noble');
+      document.getElementById('ec-compound-title').textContent = ecSelectedSymbols.join(' + ');
+      badge.textContent = state.lang === 'fa' ? 'بی‌اثر / بدون واکنش' : 'Inert / No Reaction';
+      reason =
+        state.lang === 'fa'
+          ? 'گازهای نجیب (He، Ne، Ar) لایه ظرفیت کامل دارند و در شرایط عادی ترکیب شیمیایی نمی‌سازند.'
+          : 'Noble gases (He, Ne, Ar) have full outer shells and do not form compounds under standard conditions.';
     } else {
-      if (titleEl) titleEl.textContent = ecSelectedSymbols.join(' + ');
-      renderEcBondLine('unpaired');
+      document.getElementById('ec-compound-title').textContent = ecSelectedSymbols.join(' + ');
+      badge.textContent = state.lang === 'fa' ? 'ترکیب تعریف‌نشده' : 'Unpaired Set';
+      reason =
+        state.lang === 'fa'
+          ? `این ترکیب چندعنصری (${ecSelectedSymbols.join('، ')}) فرمول پایدار ثابتی ندارد؛ ۲ عنصر مکمل یا یکی از بنیان‌های شناخته‌شده را امتحان کنید.`
+          : `This combination (${ecSelectedSymbols.join(', ')}) has no single stable formula here; try pairing 2 complementary elements or a common polyatomic set.`;
     }
+
+    document.getElementById('ec-compound-explanation').textContent = reason;
+    document.getElementById('ec-edu-result').textContent =
+      state.lang === 'fa'
+        ? `وضعیت عناصر ${ecSelectedSymbols.join(' + ')} بررسی شد.`
+        : `Evaluated ${ecSelectedSymbols.join(' + ')}.`;
 
     const diagLabel = state.lang === 'fa' ? 'نمودار عناصر انتخاب‌شده' : 'Selected element diagram';
     let svgInner = '';
@@ -4336,14 +3771,11 @@
       `).join('');
     }
 
-    const svgWrap = document.getElementById('ec-compound-svg-wrap');
-    if (svgWrap) {
-      svgWrap.innerHTML = `
-        <svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${diagLabel}">
-          ${svgInner}
-        </svg>
-      `;
-    }
+    document.getElementById('ec-compound-svg-wrap').innerHTML = `
+      <svg viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="${diagLabel}">
+        ${svgInner}
+      </svg>
+    `;
     refreshEc3dIfVisible();
   }
 
@@ -4413,41 +3845,6 @@
       });
       grid.appendChild(tile);
     });
-
-    // Series placeholders (57–71, 89–103), spacer row, and row labels for Lanthanides / Actinides
-    const markers = [
-      { row: 6, col: 3, range: '57–71', label: state.lang === 'fa' ? 'لانتانید' : 'Lanthanides', fam: 'lanthanide', targetRow: 9 },
-      { row: 7, col: 3, range: '89–103', label: state.lang === 'fa' ? 'اکتینید' : 'Actinides', fam: 'actinide', targetRow: 10 }
-    ];
-    markers.forEach((m) => {
-      const cell = document.createElement('div');
-      cell.className = `ptable-series-marker fam-${m.fam}`;
-      cell.style.gridRow = String(m.row);
-      cell.style.gridColumn = String(m.col);
-      cell.innerHTML = `<strong>${m.range}</strong><span>${m.label}</span>`;
-      grid.appendChild(cell);
-    });
-
-    const spacer = document.createElement('div');
-    spacer.className = 'ptable-spacer';
-    spacer.style.gridRow = '8';
-    spacer.style.gridColumn = '1 / -1';
-    spacer.setAttribute('aria-hidden', 'true');
-    grid.appendChild(spacer);
-
-    const rowLabels = [
-      { row: 9, range: '57–71', title: state.lang === 'fa' ? 'لانتانیدها (La–Lu)' : 'Lanthanides (La–Lu)', fam: 'lanthanide' },
-      { row: 10, range: '89–103', title: state.lang === 'fa' ? 'اکتینیدها (Ac–Lr)' : 'Actinides (Ac–Lr)', fam: 'actinide' }
-    ];
-    rowLabels.forEach((rl) => {
-      const lbl = document.createElement('div');
-      lbl.className = `ptable-series-label fam-${rl.fam}`;
-      lbl.style.gridRow = String(rl.row);
-      lbl.style.gridColumn = '1 / 4';
-      lbl.innerHTML = `<strong>${rl.title}</strong><span>${rl.range}</span>`;
-      grid.appendChild(lbl);
-    });
-
     applyPeriodicFilter();
   }
 
@@ -4488,48 +3885,15 @@
 
     document.getElementById('ptable-search')?.addEventListener('input', applyPeriodicFilter);
 
-    document.getElementById('ec-open-ptable-btn')?.addEventListener('click', () => {
-      playTone('click');
-      openPeriodicTableModal();
-    });
-    document.getElementById('ptable-close-btn')?.addEventListener('click', () => {
-      playTone('click');
-      closePeriodicTableModal();
-    });
-    document.getElementById('ptable-done-btn')?.addEventListener('click', () => {
-      playTone('click');
-      closePeriodicTableModal();
-    });
-    const ptModal = document.getElementById('ptable-modal');
-    if (ptModal) {
-      ptModal.addEventListener('click', (e) => {
-        if (e.target === ptModal) closePeriodicTableModal();
-      });
-    }
-
-    document.addEventListener('click', (e) => {
-      const pop = document.getElementById('ec-bond-popover');
-      if (pop && !pop.hidden && !pop.contains(e.target) && !e.target.closest('.bond-term-link')) {
-        closeEcBondPopover();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      const modal = document.getElementById('ptable-modal');
-      if (modal && !modal.hidden) {
-        closePeriodicTableModal();
-        return;
-      }
-      closeEcBondPopover();
-    });
-
     document.querySelectorAll('.preset-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         playTone('drop');
         showCompoundResult(chip.dataset.compound, true);
       });
     });
+
+    const combineBtn = document.getElementById('ec-combine-btn');
+    if (combineBtn) combineBtn.addEventListener('click', () => analyzeCustomSelection(false));
 
     const resetBtn = document.getElementById('ec-reset-btn');
     if (resetBtn) {
@@ -4544,7 +3908,7 @@
 
     document.querySelectorAll('.ec-view-toggle .seg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        setEcDimMode(btn.dataset.ecDim || '3d');
+        setEcDimMode(btn.dataset.ecDim || '2d');
         playTone('click');
       });
     });
@@ -4575,8 +3939,7 @@
     }
 
     inspectElement(ELEMENTS[0]);
-    setEcDimMode('3d');
-    showCompoundResult('NaCl', false);
+    showCompoundResult('H2O', false);
     requestAnimationFrame(animateEcCompound3D);
   }
 
@@ -5498,41 +4861,30 @@
     const ctx = setupHiDpiCanvas(canvas, w, h);
     const mol = MOLECULES_3D[molSelected];
 
-    const scale = 90 * molZoom;
-    const fov = 420;
-    const zFactor = 108;
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(w / 2, h / 2, 165 * molZoom, 50 * molZoom, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const scale = 92 * molZoom;
+    const fov = 480;
 
     const projected = mol.atoms.map((a, idx) => {
       const r = rotatePoint(a, molRotX, molRotY);
-      const perspective = fov / Math.max(170, fov + r.z * zFactor);
+      const perspective = fov / (fov + r.z * 90);
       const style = ATOM_STYLES[a.el] || ATOM_STYLES.H;
       return {
         idx,
         el: a.el,
         x: w / 2 + r.x * scale * perspective,
-        y: h * 0.46 + r.y * scale * perspective,
-        y3d: r.y,
-        z3d: r.z,
+        y: h / 2 + r.y * scale * perspective,
         z: r.z,
         scale: perspective,
         radius: style.r * perspective * molZoom
       };
-    });
-
-    const zVals = projected.map((p) => p.z);
-    const zMin = zVals.length ? Math.min(...zVals) : -1;
-    const zMax = zVals.length ? Math.max(...zVals) : 1;
-    const maxAtomBottom = projected.length ? Math.max(...projected.map((p) => p.y + p.radius)) : h * 0.72;
-
-    drawStudioStage3D(ctx, w, h, projected, molRotX, molRotY, {
-      scale,
-      fov,
-      zFactor,
-      centerY: h * 0.46,
-      maxAtomBottom,
-      floorRadius: 2.0,
-      zMin,
-      zMax
     });
 
     const renderItems = [];
@@ -5562,21 +4914,37 @@
           order,
           ionic: false,
           width: 7.5 * ((p1.scale + p2.scale) / 2) * molZoom,
-          doubleOffset: 5.5 * molZoom,
-          zMin,
-          zMax
+          doubleOffset: 5.5 * molZoom
         });
       } else {
         const { p } = item;
         const style = ATOM_STYLES[p.el] || ATOM_STYLES.H;
-        drawAtomSphere3D(ctx, p, style.color, p.el, {
-          zMin,
-          zMax,
-          showLabel: molShowLabels,
-          textColor: style.text,
-          fontScale: 0.65,
-          minFont: 10
-        });
+        const radius = p.radius;
+
+        const grad = ctx.createRadialGradient(
+          p.x - radius * 0.32,
+          p.y - radius * 0.32,
+          radius * 0.12,
+          p.x,
+          p.y,
+          radius
+        );
+        grad.addColorStop(0, style.highlight);
+        grad.addColorStop(0.55, style.color);
+        grad.addColorStop(1, '#0f172a');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (molShowLabels) {
+          ctx.fillStyle = style.text;
+          ctx.font = `700 ${Math.max(10, Math.round(radius * 0.65))}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(p.el, p.x, p.y);
+        }
       }
     });
   }
@@ -6549,15 +5917,8 @@
 
       const tr = document.createElement('tr');
       const nameObj = EQB_ELEMENT_NAMES[el];
-      const ptEl = !nameObj ? ELEMENTS.find((item) => item.sym === el) : null;
       const tdEl = document.createElement('td');
-      if (nameObj) {
-        tdEl.textContent = `${el} (${state.lang === 'fa' ? nameObj.fa : nameObj.en})`;
-      } else if (ptEl) {
-        tdEl.textContent = `${el} (${(ptEl[state.lang] || ptEl.fa).name})`;
-      } else {
-        tdEl.textContent = el;
-      }
+      tdEl.textContent = nameObj ? `${el} (${state.lang === 'fa' ? nameObj.fa : nameObj.en})` : el;
 
       const tdL = document.createElement('td');
       tdL.className = 'tabular ltr-isolate';

@@ -457,7 +457,7 @@
               <span class="spec-label" data-i18n="stat_total_detail">ماژول تعاملی</span>
             </div>
             <div class="spec-item">
-              <strong class="spec-val tabular ltr-isolate">118</strong>
+              <strong class="spec-val tabular ltr-isolate">26+</strong>
               <span class="spec-label" data-i18n="stat_elements_detail">عناصر و محلول‌ها</span>
             </div>
             <div class="spec-item">
@@ -702,7 +702,7 @@
               <div class="exp-kicker">
                 <span data-i18n="cat_atomic">جدول تناوبی و پیوند</span>
               </div>
-              <h1 id="exp2-title" data-i18n="exp2_full_title">ترکیب‌کننده عناصر</h1>
+              <h1 id="exp2-title" data-i18n="exp2_full_title">ترکیب‌کننده عناصر و جدول تناوبی</h1>
             </div>
             <div class="exp-header-actions">
               <button type="button" class="btn-secondary btn-sm deep-dive-btn" data-exp="element-combiner" data-i18n="btn_lab_notes">جزوه علمی آزمایش</button>
@@ -710,136 +710,143 @@
             </div>
           </div>
 
-          <!-- 1. TOP HERO: 3D / 2D MODEL STAGE + COMPACT RESULT -->
-          <div class="glass-panel ec-hero-card">
-            <div class="ec-hero-head">
-              <div class="compound-title-row">
-                <h2 id="ec-compound-title">آب</h2>
-                <span id="ec-compound-formula" class="compound-formula-badge ltr-isolate" dir="ltr">H₂O</span>
+          <div class="ptable-panel glass-panel">
+            <div class="stage-toolbar">
+              <span class="stage-label" data-i18n="exp2_ptable_label">جدول تناوبی تعاملی (ساده‌شده)</span>
+              <div class="ptable-search-wrap">
+                <input
+                  type="search"
+                  id="ptable-search"
+                  class="ptable-search-input"
+                  placeholder="جستجوی عنصر (مثلاً آهن، Fe، 26)..."
+                  data-i18n-placeholder="ptable_search_ph"
+                  aria-label="جستجوی عنصر"
+                />
               </div>
-              <div class="ec-hero-controls">
-                <div class="indicator-tabs ec-view-toggle" role="group" aria-label="حالت نمایش ساختار">
-                  <button type="button" id="ec-mode-3d" class="seg-btn active" data-ec-dim="3d" data-i18n="ec_view_3d">نمای سه‌بعدی</button>
-                  <button type="button" id="ec-mode-2d" class="seg-btn" data-ec-dim="2d" data-i18n="ec_view_2d">نمای دو‌بعدی</button>
+            </div>
+
+            <div class="ptable-tools-row">
+              <div class="family-legend" aria-label="خانواده عناصر">
+                <span class="legend-item"><i class="dot fam-nonmetal"></i><span data-i18n="fam_nonmetal">نافلز واکنش‌پذیر</span></span>
+                <span class="legend-item"><i class="dot fam-alkali"></i><span data-i18n="fam_alkali">فلز قلیایی</span></span>
+                <span class="legend-item"><i class="dot fam-alkaline"></i><span data-i18n="fam_alkaline">قلیایی خاکی</span></span>
+                <span class="legend-item"><i class="dot fam-metalloid"></i><span data-i18n="fam_metalloid">شبه‌فلز</span></span>
+                <span class="legend-item"><i class="dot fam-halogen"></i><span data-i18n="fam_halogen">هالوژن</span></span>
+                <span class="legend-item"><i class="dot fam-noble"></i><span data-i18n="fam_noble">گاز نجیب</span></span>
+                <span class="legend-item"><i class="dot fam-transition"></i><span data-i18n="fam_transition">فلز واسطه / سایر</span></span>
+              </div>
+            </div>
+
+            <div class="periodic-scroll">
+              <div id="periodic-table-grid" class="periodic-table-grid" role="grid" aria-label="جدول تناوبی ساده‌شده عناصر"></div>
+            </div>
+          </div>
+
+          <div class="combiner-lower-grid">
+            <div class="glass-panel combiner-chamber">
+              <div class="inspector-card">
+                <div class="inspector-badge ltr-isolate" id="el-inspector-tile">
+                  <span class="el-num tabular" id="el-insp-num">1</span>
+                  <strong class="el-sym" id="el-insp-sym">H</strong>
+                  <span class="el-mass tabular" id="el-insp-mass">1.008</span>
+                </div>
+                <div class="inspector-details">
+                  <h2 id="el-insp-name">هیدروژن</h2>
+                  <p id="el-insp-meta" class="inspector-meta"></p>
+                  <p id="el-insp-desc"></p>
+                </div>
+              </div>
+
+              <div class="synthesis-box">
+                <div class="synthesis-head">
+                  <h3 data-i18n="exp2_chamber_title">محفظه ترکیب عناصر</h3>
+                  <button type="button" id="ec-reset-btn" class="btn-ghost btn-sm" data-i18n="btn_clear_sel">پاک کردن انتخاب</button>
+                </div>
+                <p class="panel-hint" data-i18n="exp2_chamber_hint">۲ تا ۴ عنصر را انتخاب کنید تا بلافاصله نام و فرمول ترکیب ساخته شود.</p>
+                <div id="ec-selected-slots" class="selected-elements-row"></div>
+                <div class="synthesis-actions">
+                  <button type="button" id="ec-combine-btn" class="btn-primary" data-i18n="btn_analyze_combine">تحلیل و ترکیب عناصر</button>
                 </div>
               </div>
             </div>
 
-            <div class="compound-stage-shell ec-hero-stage-shell">
-              <div class="compound-visual-stage ec-canvas-stage" id="ec-compound-3d-wrap">
-                <canvas id="ec-compound-3d-canvas" width="460" height="250" aria-label="نمایش سه‌بعدی ساختار ترکیب"></canvas>
+            <div class="glass-panel compound-viewer">
+              <div class="compound-header">
+                <div>
+                  <span class="metric-caption" data-i18n="exp2_analysis_caption">نام و فرمول ترکیب</span>
+                  <div class="compound-title-row">
+                    <h2 id="ec-compound-title"></h2>
+                    <span id="ec-compound-formula" class="compound-formula-badge ltr-isolate" dir="ltr"></span>
+                  </div>
+                </div>
+                <span id="ec-compound-badge" class="compound-status"></span>
               </div>
-              <div class="compound-visual-stage ec-hero-2d-stage" id="ec-compound-svg-wrap" hidden>
-                <svg viewBox="0 0 280 150" width="280" height="150" aria-label="ساختار ترکیب"></svg>
-              </div>
-              <span id="ec-3d-hint" class="ec-3d-hint ec-stage-corner-hint" data-i18n="ec_3d_drag_hint">برای چرخش بکشید</span>
-            </div>
 
-            <!-- Concise bond type sentence with clickable inline term popover -->
-            <div class="ec-bond-summary">
-              <p id="ec-bond-line" class="ec-bond-line"></p>
-              <div id="ec-bond-popover" class="ec-bond-popover" role="tooltip" hidden>
-                <strong id="ec-bond-pop-title"></strong>
-                <p id="ec-bond-pop-desc"></p>
+              <div class="compound-stage-shell">
+                <div class="compound-stage-bar">
+                  <div class="indicator-tabs ec-view-toggle" role="group" aria-label="حالت نمایش ساختار">
+                    <button type="button" id="ec-mode-2d" class="seg-btn active" data-ec-dim="2d" data-i18n="ec_view_2d">نمای دو‌بعدی</button>
+                    <button type="button" id="ec-mode-3d" class="seg-btn" data-ec-dim="3d" data-i18n="ec_view_3d">نمای سه‌بعدی</button>
+                  </div>
+                  <span id="ec-3d-hint" class="ec-3d-hint" data-i18n="ec_3d_drag_hint" hidden>برای چرخش بکشید</span>
+                </div>
+                <div class="compound-visual-stage" id="ec-compound-svg-wrap">
+                  <svg viewBox="0 0 280 150" width="280" height="150" aria-label="ساختار ترکیب"></svg>
+                </div>
+                <div class="compound-visual-stage ec-canvas-stage" id="ec-compound-3d-wrap" hidden>
+                  <canvas id="ec-compound-3d-canvas" width="320" height="175" aria-label="نمایش سه‌بعدی ساختار ترکیب"></canvas>
+                </div>
+              </div>
+
+              <p id="ec-compound-explanation" class="compound-explanation"></p>
+
+              <div class="presets-block">
+                <span class="metric-caption" data-i18n="exp2_presets_caption">ترکیبات پرکاربرد</span>
+                <div class="compound-presets" id="ec-presets">
+                  <button type="button" class="preset-chip" data-compound="H2O" data-i18n="comp_chip_H2O">H₂O (آب)</button>
+                  <button type="button" class="preset-chip" data-compound="CO2" data-i18n="comp_chip_CO2">CO₂ (کربن دی‌اکسید)</button>
+                  <button type="button" class="preset-chip" data-compound="CH4" data-i18n="comp_chip_CH4">CH₄ (متان)</button>
+                  <button type="button" class="preset-chip" data-compound="NaCl" data-i18n="comp_chip_NaCl">NaCl (سدیم کلرید)</button>
+                  <button type="button" class="preset-chip" data-compound="Fe2O3" data-i18n="comp_chip_Fe2O3">Fe₂O₃ (زنگ آهن)</button>
+                  <button type="button" class="preset-chip" data-compound="CuSO4" data-i18n="comp_chip_CuSO4">CuSO₄ (مس سولفات)</button>
+                  <button type="button" class="preset-chip" data-compound="NaHCO3" data-i18n="comp_chip_NaHCO3">NaHCO₃ (جوش شیرین)</button>
+                  <button type="button" class="preset-chip" data-compound="H2SO4" data-i18n="comp_chip_H2SO4">H₂SO₄ (سولفوریک اسید)</button>
+                  <button type="button" class="preset-chip" data-compound="NH3" data-i18n="comp_chip_NH3">NH₃ (آمونیاک)</button>
+                  <button type="button" class="preset-chip" data-compound="CaCO3" data-i18n="comp_chip_CaCO3">CaCO₃ (کلسیم کربنات)</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 2. COMPACT SELECTED ELEMENTS & PICKER TRIGGER BAR -->
-          <div class="glass-panel ec-picker-bar">
-            <div class="ec-picker-bar-main">
-              <div id="ec-selected-slots" class="selected-elements-row ec-slots-compact"></div>
-              <div class="ec-picker-actions">
-                <button type="button" id="ec-open-ptable-btn" class="btn-primary ec-open-ptable-btn">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/>
-                    <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
-                  </svg>
-                  <span data-i18n="ec_open_ptable">انتخاب عنصر</span>
-                </button>
-                <button type="button" id="ec-reset-btn" class="btn-ghost btn-sm" data-i18n="btn_clear_sel">پاک کردن انتخاب</button>
+          <div class="lab-notebook">
+            <div class="notebook-col">
+              <div class="notebook-block notebook-result">
+                <h3 data-i18n="edu_result">نتیجه مشاهده‌شده</h3>
+                <p id="ec-edu-result"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_objective">هدف آزمایش</h3>
+                <p data-i18n="exp2_obj"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_explanation">توضیح علمی</h3>
+                <p data-i18n="exp2_sci"></p>
               </div>
             </div>
-          </div>
-
-          <!-- 3. QUICK PRESET COMPOUNDS -->
-          <div class="glass-panel ec-presets-panel">
-            <span class="metric-caption" data-i18n="exp2_presets_caption">ترکیبات پرکاربرد</span>
-            <div class="compound-presets" id="ec-presets">
-              <button type="button" class="preset-chip" data-compound="H2O" data-i18n="comp_chip_H2O">H₂O (آب)</button>
-              <button type="button" class="preset-chip" data-compound="CO2" data-i18n="comp_chip_CO2">CO₂ (کربن دی‌اکسید)</button>
-              <button type="button" class="preset-chip" data-compound="CH4" data-i18n="comp_chip_CH4">CH₄ (متان)</button>
-              <button type="button" class="preset-chip" data-compound="NaCl" data-i18n="comp_chip_NaCl">NaCl (سدیم کلرید)</button>
-              <button type="button" class="preset-chip" data-compound="Fe2O3" data-i18n="comp_chip_Fe2O3">Fe₂O₃ (زنگ آهن)</button>
-              <button type="button" class="preset-chip" data-compound="CuSO4" data-i18n="comp_chip_CuSO4">CuSO₄ (مس سولفات)</button>
-              <button type="button" class="preset-chip" data-compound="NaHCO3" data-i18n="comp_chip_NaHCO3">NaHCO₃ (جوش شیرین)</button>
-              <button type="button" class="preset-chip" data-compound="H2SO4" data-i18n="comp_chip_H2SO4">H₂SO₄ (سولفوریک اسید)</button>
-              <button type="button" class="preset-chip" data-compound="NH3" data-i18n="comp_chip_NH3">NH₃ (آمونیاک)</button>
-              <button type="button" class="preset-chip" data-compound="CaCO3" data-i18n="comp_chip_CaCO3">CaCO₃ (کلسیم کربنات)</button>
+            <div class="notebook-col">
+              <div class="notebook-block">
+                <h3 data-i18n="edu_conclusion">نتیجه‌گیری</h3>
+                <p data-i18n="exp2_conc"></p>
+              </div>
+              <div class="notebook-block">
+                <h3 data-i18n="edu_fact">نکته علمی جالب</h3>
+                <p data-i18n="exp2_fact"></p>
+              </div>
             </div>
           </div>
 
           <div class="exp-footer-nav">
             <button type="button" class="btn-secondary" data-nav="dashboard" data-i18n="btn_back_dash">بازگشت به داشبورد</button>
-          </div>
-
-          <!-- FOCUSED FULL 118-ELEMENT PERIODIC TABLE MODAL -->
-          <div id="ptable-modal" class="modal-overlay ptable-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ptable-modal-title" hidden>
-            <div class="ptable-modal-card glass-panel">
-              <div class="ptable-modal-head">
-                <div class="ptable-modal-title-wrap">
-                  <h2 id="ptable-modal-title" data-i18n="exp2_ptable_label">جدول تناوبی کامل (۱۱۸ عنصر)</h2>
-                  <span id="ptable-modal-count" class="ptable-count-pill tabular ltr-isolate">0 / 4</span>
-                </div>
-                <div class="ptable-modal-head-actions">
-                  <div class="ptable-search-wrap">
-                    <input
-                      type="search"
-                      id="ptable-search"
-                      class="ptable-search-input"
-                      placeholder="جستجوی عنصر (مثلاً آهن، Fe، 26)..."
-                      data-i18n-placeholder="ptable_search_ph"
-                      aria-label="جستجوی عنصر"
-                    />
-                  </div>
-                  <button type="button" id="ptable-close-btn" class="icon-btn" aria-label="بستن جدول تناوبی" data-i18n-aria="aria_close_modal">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M18 6 6 18M6 6l12 12"/>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="ptable-tools-row">
-                <div class="family-legend" aria-label="خانواده عناصر">
-                  <span class="legend-item"><i class="dot fam-nonmetal"></i><span data-i18n="fam_nonmetal">نافلز واکنش‌پذیر</span></span>
-                  <span class="legend-item"><i class="dot fam-alkali"></i><span data-i18n="fam_alkali">فلز قلیایی</span></span>
-                  <span class="legend-item"><i class="dot fam-alkaline"></i><span data-i18n="fam_alkaline">قلیایی خاکی</span></span>
-                  <span class="legend-item"><i class="dot fam-metalloid"></i><span data-i18n="fam_metalloid">شبه‌فلز</span></span>
-                  <span class="legend-item"><i class="dot fam-halogen"></i><span data-i18n="fam_halogen">هالوژن</span></span>
-                  <span class="legend-item"><i class="dot fam-noble"></i><span data-i18n="fam_noble">گاز نجیب</span></span>
-                  <span class="legend-item"><i class="dot fam-transition"></i><span data-i18n="fam_transition">فلز واسطه</span></span>
-                  <span class="legend-item"><i class="dot fam-post-transition"></i><span data-i18n="fam_post_transition">فلز پس‌واسطه</span></span>
-                  <span class="legend-item"><i class="dot fam-lanthanide"></i><span data-i18n="fam_lanthanide">لانتانید</span></span>
-                  <span class="legend-item"><i class="dot fam-actinide"></i><span data-i18n="fam_actinide">اکتینید</span></span>
-                </div>
-              </div>
-
-              <div class="periodic-scroll ptable-modal-scroll">
-                <div id="periodic-table-grid" class="periodic-table-grid" role="grid" aria-label="جدول تناوبی کامل ۱۱۸ عنصر"></div>
-              </div>
-
-              <div class="ptable-modal-foot">
-                <div class="ptable-mini-inspector" id="el-mini-inspector">
-                  <strong class="ltr-isolate" id="el-insp-sym">H</strong>
-                  <span id="el-insp-name">هیدروژن</span>
-                  <span class="ptable-mini-meta tabular" id="el-insp-meta">Z=1 · 1.008 u</span>
-                </div>
-                <div class="ptable-modal-foot-actions">
-                  <button type="button" id="ptable-done-btn" class="btn-primary btn-sm" data-i18n="ec_done_picking">مشاهده مدل</button>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
