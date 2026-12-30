@@ -1014,10 +1014,59 @@
         : `${t('status_active_prefix')}${getExpName(currentView)}`;
   }
 
+  function pauseInactiveSimulations(nextViewId) {
+    if (nextViewId !== 'reaction-observer' && rxRunning) {
+      rxRunning = false;
+      if (rxRafId) {
+        cancelAnimationFrame(rxRafId);
+        rxRafId = null;
+      }
+      const rxStart = document.getElementById('rx-start-btn');
+      if (rxStart && rxProgress < 1) rxStart.disabled = false;
+      updateReactionTextUI();
+    }
+    if (nextViewId !== 'water-electrolysis' && elxRunning) {
+      elxRunning = false;
+      if (elxRafId) {
+        cancelAnimationFrame(elxRafId);
+        elxRafId = null;
+      }
+      updateElectrolysisUI();
+    }
+    if (nextViewId !== 'endo-exo' && eeRunning) {
+      eeRunning = false;
+      eeLastTs = 0;
+      if (eeRaf) {
+        cancelAnimationFrame(eeRaf);
+        eeRaf = null;
+      }
+      updateEndoExoUI();
+    }
+    if (nextViewId !== 'temp-rate' && trRunning) {
+      trRunning = false;
+      trLastTs = 0;
+      if (trRaf) {
+        cancelAnimationFrame(trRaf);
+        trRaf = null;
+      }
+      updateTempRateUI();
+    }
+    if (nextViewId !== 'rate-factors' && rfRunning) {
+      rfRunning = false;
+      rfLastTs = 0;
+      if (rfRaf) {
+        cancelAnimationFrame(rfRaf);
+        rfRaf = null;
+      }
+      updateRateFactorsUI();
+    }
+  }
+
   function navigateTo(viewId) {
     if (viewId !== 'dashboard' && !EXPERIMENT_IDS.includes(viewId)) {
       viewId = 'dashboard';
     }
+    pauseInactiveSimulations(viewId);
     currentView = viewId;
 
     document.querySelectorAll('.lab-view').forEach((sec) => {
@@ -2901,6 +2950,103 @@
     return `rgb(${r}, ${g}, ${b})`;
   }
 
+  function drawClippedBond3D(ctx, p1, p2, opts) {
+    const order = opts.order || 1;
+    const ionic = !!opts.ionic;
+    const baseWidth = opts.width || 6;
+    const doubleOffset = opts.doubleOffset || 4;
+    const avgScale = (p1.scale + p2.scale) / 2;
+
+    const far = p1.z >= p2.z ? p1 : p2;
+    const near = p1.z >= p2.z ? p2 : p1;
+    const dx = near.x - far.x;
+    const dy = near.y - far.y;
+    const len = Math.hypot(dx, dy);
+    if (len < 1) return;
+
+    const ux = dx / len;
+    const uy = dy / len;
+    const nx = -uy;
+    const ny = ux;
+
+    const scaledOff = doubleOffset * avgScale;
+    const offsets =
+      order === 3
+        ? [-scaledOff * 1.15, 0, scaledOff * 1.15]
+        : order === 2
+          ? [-scaledOff, scaledOff]
+          : [0];
+
+    const lw = ionic
+      ? Math.max(1.8, 2.3 * avgScale)
+      : order === 3
+        ? Math.max(2, baseWidth * 0.68)
+        : order === 2
+          ? Math.max(2.2, baseWidth * 0.82)
+          : Math.max(2.5, baseWidth);
+    const hw = lw / 2;
+
+    offsets.forEach((off) => {
+      const clampFar = Math.min(far.radius * 0.88, Math.abs(off) + (ionic ? 0 : hw * 0.35));
+      const clampNear = Math.min(near.radius * 0.88, Math.abs(off) + (ionic ? 0 : hw * 0.35));
+      const rimFar = Math.sqrt(Math.max(0, far.radius * far.radius - clampFar * clampFar));
+      const rimNear = Math.sqrt(Math.max(0, near.radius * near.radius - clampNear * clampNear));
+
+      // Skip bond when spheres visually touch or overlap so lines never paint over atom faces/labels
+      if (len <= rimFar + rimNear * 0.94 + 1) return;
+
+      // Start cleanly at the far atom's outer rim (flat butt cap keeps face/symbol clear)
+      // End tucked slightly inside the near atom's rim (near atom renders after this bond)
+      const startDist = ionic ? rimFar + 1.5 : Math.max(0, rimFar - 0.8);
+      const endDist = ionic ? len - rimNear - 1.5 : len - rimNear * 0.82;
+      if (endDist <= startDist + 1.5) return;
+
+      const sx = far.x + ux * startDist + nx * off;
+      const sy = far.y + uy * startDist + ny * off;
+      const ex = far.x + ux * endDist + nx * off;
+      const ey = far.y + uy * endDist + ny * off;
+      const mx = (sx + ex) / 2;
+      const my = (sy + ey) / 2;
+
+      ctx.save();
+      ctx.lineCap = 'butt';
+      if (ionic) {
+        ctx.setLineDash([4, 3.5]);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.82)';
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+      } else {
+        // Subtle dark casing so rods stand out cleanly over dark backgrounds or rear atoms
+        ctx.strokeStyle = 'rgba(9, 12, 16, 0.55)';
+        ctx.lineWidth = lw + 1.6;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+
+        // Perpendicular cross-section gradient for true 3D cylindrical lighting
+        const grad = ctx.createLinearGradient(
+          mx - nx * hw, my - ny * hw,
+          mx + nx * hw, my + ny * hw
+        );
+        grad.addColorStop(0, '#475569');
+        grad.addColorStop(0.32, '#e2e8f0');
+        grad.addColorStop(0.62, '#94a3b8');
+        grad.addColorStop(1, '#334155');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+  }
+
   function drawEcCompound3D() {
     const canvas = document.getElementById('ec-compound-3d-canvas');
     if (!canvas || !ec3dModel) return;
@@ -2921,6 +3067,7 @@
     const projected = ec3dModel.atoms.map((a, idx) => {
       const r = rotatePoint(a, ec3dRotX, ec3dRotY);
       const perspective = fov / (fov + r.z * 70);
+      const baseR = a.el === 'H' ? 12 : ec3dModel.atoms.length > 6 ? 14 : 17;
       return {
         idx,
         el: a.el,
@@ -2928,7 +3075,8 @@
         x: w / 2 + r.x * scale * perspective,
         y: h / 2 + r.y * scale * perspective,
         z: r.z,
-        scale: perspective
+        scale: perspective,
+        radius: baseR * perspective
       };
     });
 
@@ -2945,44 +3093,17 @@
     items.forEach((item) => {
       if (item.type === 'bond') {
         const { p1, p2, order, ionic } = item;
-        const dx = p2.x - p1.x;
-        const dy = p2.y - p1.y;
-        const len = Math.hypot(dx, dy) || 1;
-        const nx = -dy / len;
-        const ny = dx / len;
-        const drawRod = (ox, oy) => {
-          ctx.save();
-          if (ionic) {
-            ctx.setLineDash([4, 4]);
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
-            ctx.lineWidth = 2.4;
-          } else {
-            const grad = ctx.createLinearGradient(p1.x + ox, p1.y + oy, p2.x + ox, p2.y + oy);
-            grad.addColorStop(0, '#94a3b8');
-            grad.addColorStop(0.5, '#cbd5e1');
-            grad.addColorStop(1, '#64748b');
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = Math.max(2.5, 5.2 * ((p1.scale + p2.scale) / 2));
-          }
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(p1.x + ox, p1.y + oy);
-          ctx.lineTo(p2.x + ox, p2.y + oy);
-          ctx.stroke();
-          ctx.restore();
-        };
-        if (order === 2) {
-          drawRod(nx * 3.5, ny * 3.5);
-          drawRod(-nx * 3.5, -ny * 3.5);
-        } else {
-          drawRod(0, 0);
-        }
+        drawClippedBond3D(ctx, p1, p2, {
+          order,
+          ionic,
+          width: 5.2 * ((p1.scale + p2.scale) / 2),
+          doubleOffset: 3.4
+        });
       } else {
         const { p } = item;
         const elObj = ELEMENTS.find((e) => e.sym === p.el);
         const baseColor = p.customColor || (elObj && elObj.color) || '#38bdf8';
-        const baseR = p.el === 'H' ? 12 : ec3dModel.atoms.length > 6 ? 14 : 17;
-        const radius = baseR * p.scale;
+        const radius = p.radius;
 
         const grad = ctx.createRadialGradient(
           p.x - radius * 0.32, p.y - radius * 0.32, radius * 0.12,
@@ -4521,6 +4642,7 @@
           elxRafId = requestAnimationFrame(stepElectrolysis);
         } else if (elxRafId) {
           cancelAnimationFrame(elxRafId);
+          elxRafId = null;
         }
       });
     }
@@ -4753,13 +4875,15 @@
     const projected = mol.atoms.map((a, idx) => {
       const r = rotatePoint(a, molRotX, molRotY);
       const perspective = fov / (fov + r.z * 90);
+      const style = ATOM_STYLES[a.el] || ATOM_STYLES.H;
       return {
         idx,
         el: a.el,
         x: w / 2 + r.x * scale * perspective,
         y: h / 2 + r.y * scale * perspective,
         z: r.z,
-        scale: perspective
+        scale: perspective,
+        radius: style.r * perspective * molZoom
       };
     });
 
@@ -4767,12 +4891,13 @@
     mol.bonds.forEach((b) => {
       const p1 = projected[b.a];
       const p2 = projected[b.b];
+      if (!p1 || !p2) return;
       renderItems.push({
         type: 'bond',
         z: (p1.z + p2.z) / 2 + 0.02,
         p1,
         p2,
-        order: b.order
+        order: b.order || 1
       });
     });
 
@@ -4785,37 +4910,16 @@
     renderItems.forEach((item) => {
       if (item.type === 'bond') {
         const { p1, p2, order } = item;
-        const dx = p2.x - p1.x;
-        const dy = p2.y - p1.y;
-        const len = Math.hypot(dx, dy) || 1;
-        const nx = -dy / len;
-        const ny = dx / len;
-
-        const drawSingleRod = (ox, oy) => {
-          const grad = ctx.createLinearGradient(p1.x + ox, p1.y + oy, p2.x + ox, p2.y + oy);
-          grad.addColorStop(0, '#94a3b8');
-          grad.addColorStop(0.5, '#cbd5e1');
-          grad.addColorStop(1, '#64748b');
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = Math.max(3, 8 * ((p1.scale + p2.scale) / 2) * molZoom);
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(p1.x + ox, p1.y + oy);
-          ctx.lineTo(p2.x + ox, p2.y + oy);
-          ctx.stroke();
-        };
-
-        if (order === 2) {
-          const offset = 6 * molZoom;
-          drawSingleRod(nx * offset, ny * offset);
-          drawSingleRod(-nx * offset, -ny * offset);
-        } else {
-          drawSingleRod(0, 0);
-        }
+        drawClippedBond3D(ctx, p1, p2, {
+          order,
+          ionic: false,
+          width: 7.5 * ((p1.scale + p2.scale) / 2) * molZoom,
+          doubleOffset: 5.5 * molZoom
+        });
       } else {
         const { p } = item;
         const style = ATOM_STYLES[p.el] || ATOM_STYLES.H;
-        const radius = style.r * p.scale * molZoom;
+        const radius = p.radius;
 
         const grad = ctx.createRadialGradient(
           p.x - radius * 0.32,
@@ -5443,11 +5547,18 @@
     return String(raw).replace(/(\d+)/g, (m) => m.split('').map((d) => EQB_SUBSCRIPTS[d] || d).join(''));
   }
 
+  function normalizeChemDigits(str) {
+    return String(str)
+      .replace(/[₀-₉]/g, (ch) => {
+        const idx = '₀₁₂₃₄₅₆₇₈₉'.indexOf(ch);
+        return idx >= 0 ? String(idx) : ch;
+      })
+      .replace(/[۰-۹]/g, (ch) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)))
+      .replace(/[٠-٩]/g, (ch) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)));
+  }
+
   function parseChemFormula(formula) {
-    const clean = String(formula).replace(/\s+/g, '').replace(/[₀-₉]/g, (ch) => {
-      const idx = '₀₁₂₃₄₅₆₇₈₉'.indexOf(ch);
-      return idx >= 0 ? String(idx) : ch;
-    });
+    const clean = normalizeChemDigits(formula).replace(/\s+/g, '');
     if (!clean || !/^[A-Za-z0-9()]+$/.test(clean)) return null;
 
     const stack = [{}];
@@ -5672,12 +5783,16 @@
     const stepper = document.createElement('div');
     stepper.className = 'eqb-coeff-stepper';
 
+    const maxCoeff = Math.max(30, coeff);
     const minus = document.createElement('button');
     minus.type = 'button';
     minus.className = 'eqb-step-btn';
     minus.textContent = '−';
     minus.disabled = coeff <= 1;
-    minus.setAttribute('aria-label', `Decrease coefficient for ${formula}`);
+    minus.setAttribute(
+      'aria-label',
+      state.lang === 'fa' ? `کاهش ضریب ${formula}` : `Decrease coefficient for ${formula}`
+    );
     minus.addEventListener('click', () => {
       const arr = side === 'r' ? eqbCurrent.rCoeffs : eqbCurrent.pCoeffs;
       if (arr[idx] > 1) {
@@ -5696,11 +5811,14 @@
     plus.type = 'button';
     plus.className = 'eqb-step-btn';
     plus.textContent = '+';
-    plus.disabled = coeff >= 20;
-    plus.setAttribute('aria-label', `Increase coefficient for ${formula}`);
+    plus.disabled = coeff >= maxCoeff;
+    plus.setAttribute(
+      'aria-label',
+      state.lang === 'fa' ? `افزایش ضریب ${formula}` : `Increase coefficient for ${formula}`
+    );
     plus.addEventListener('click', () => {
       const arr = side === 'r' ? eqbCurrent.rCoeffs : eqbCurrent.pCoeffs;
-      if (arr[idx] < 20) {
+      if (arr[idx] < maxCoeff) {
         arr[idx] += 1;
         eqbFeedbackMode = 'idle';
         playTone('click');
@@ -5847,6 +5965,12 @@
     let msg = '';
     if (eqbFeedbackMode === 'error') {
       msg = eqbFeedbackCustomMsg;
+    } else if (balanced && eqbFeedbackMode === 'auto') {
+      const lhs = eqbCurrent.reactants.map((f, i) => `${eqbCurrent.rCoeffs[i] > 1 ? eqbCurrent.rCoeffs[i] : ''}${formatSubFormula(f)}`).join(' + ');
+      const rhs = eqbCurrent.products.map((f, i) => `${eqbCurrent.pCoeffs[i] > 1 ? eqbCurrent.pCoeffs[i] : ''}${formatSubFormula(f)}`).join(' + ');
+      msg = state.lang === 'fa'
+        ? `معادله به‌صورت خودکار موازنه شد: ${lhs} → ${rhs}`
+        : `Equation balanced automatically: ${lhs} → ${rhs}`;
     } else if (balanced) {
       const lhs = eqbCurrent.reactants.map((f, i) => `${eqbCurrent.rCoeffs[i] > 1 ? eqbCurrent.rCoeffs[i] : ''}${formatSubFormula(f)}`).join(' + ');
       const rhs = eqbCurrent.products.map((f, i) => `${eqbCurrent.pCoeffs[i] > 1 ? eqbCurrent.pCoeffs[i] : ''}${formatSubFormula(f)}`).join(' + ');
@@ -5886,7 +6010,7 @@
   function handleLoadCustomEquation() {
     const input = document.getElementById('eqb-custom-input');
     if (!input) return;
-    const raw = input.value.trim();
+    const raw = normalizeChemDigits(input.value.trim());
     const parts = raw.split(/\s*(?:->|→|=)\s*/);
     if (parts.length !== 2 || !parts[0] || !parts[1]) {
       eqbFeedbackMode = 'error';
@@ -5896,8 +6020,9 @@
       renderEquationBalancer();
       return;
     }
-    const rList = parts[0].split(/\s*\+\s*/).filter(Boolean);
-    const pList = parts[1].split(/\s*\+\s*/).filter(Boolean);
+    const stripLeadingCoeff = (s) => s.trim().replace(/^\d+\s*/, '');
+    const rList = parts[0].split(/\s*\+\s*/).map(stripLeadingCoeff).filter(Boolean);
+    const pList = parts[1].split(/\s*\+\s*/).map(stripLeadingCoeff).filter(Boolean);
     if (!rList.length || !pList.length || [...rList, ...pList].some((f) => !parseChemFormula(f))) {
       eqbFeedbackMode = 'error';
       eqbFeedbackCustomMsg = state.lang === 'fa'
@@ -6126,6 +6251,8 @@
         eeSelected = key;
         eeProgress = 0;
         eeRunning = false;
+        eeLastTs = 0;
+        if (eeRaf) { cancelAnimationFrame(eeRaf); eeRaf = null; }
         playTone('click');
         renderEeReactionList();
         updateEndoExoUI();
@@ -6328,11 +6455,13 @@
     ctx.stroke();
 
     ctx.fillStyle = '#bcc6d4';
-    ctx.font = '600 11px "JetBrains Mono", monospace';
+    ctx.font = '600 11px sans-serif';
+    ctx.direction = state.lang === 'fa' ? 'rtl' : 'ltr';
     ctx.textAlign = 'left';
-    ctx.fillText('Enthalpy (H)', gx + 8, gyTop + 10);
+    ctx.fillText(state.lang === 'fa' ? 'آنتالپی (H)' : 'Enthalpy (H)', gx + 8, gyTop + 10);
     ctx.textAlign = 'right';
-    ctx.fillText('Reaction Coordinate →', gx + gw, gyBot + 22);
+    ctx.fillText(state.lang === 'fa' ? 'پیشرفت واکنش' : 'Reaction Coordinate →', gx + gw, gyBot + 22);
+    ctx.direction = 'ltr';
 
     const rY = isExo ? 156 : 226;
     const pY = isExo ? 248 : 138;
@@ -6381,8 +6510,8 @@
     ctx.font = '700 11px "JetBrains Mono", monospace';
     ctx.fillText('Ea', eaX + 6, (rY + peakY) / 2);
 
-    // ΔH arrow
-    const dhX = gx + 240;
+    // ΔH arrow (positioned clear of the reaction curve)
+    const dhX = gx + 252;
     ctx.strokeStyle = isExo ? '#fb7185' : '#38bdf8';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -6397,15 +6526,26 @@
     ctx.lineTo(dhX + 4, pY + arrowDir * 7);
     ctx.closePath();
     ctx.fill();
+
+    const dhText = `ΔH=${rx.dH > 0 ? '+' : ''}${rx.dH}`;
+    ctx.font = '700 11px "JetBrains Mono", monospace';
+    const dhTextW = ctx.measureText(dhText).width;
+    const dhLabelX = Math.min(gx + gw - dhTextW - 8, Math.max(gx + 10, dhX - dhTextW - 8));
+    const dhLabelY = (rY + pY) / 2;
+    ctx.fillStyle = 'rgba(9, 12, 16, 0.9)';
+    ctx.fillRect(dhLabelX - 4, dhLabelY - 9, dhTextW + 8, 17);
+    ctx.fillStyle = isExo ? '#fb7185' : '#38bdf8';
     ctx.textAlign = 'left';
-    ctx.fillText(`ΔH=${rx.dH > 0 ? '+' : ''}${rx.dH}`, dhX - 38, (rY + pY) / 2 - 8);
+    ctx.fillText(dhText, dhLabelX, dhLabelY + 4);
 
     // Labels
     ctx.fillStyle = '#eef2f6';
-    ctx.font = '600 11px "JetBrains Mono", monospace';
+    ctx.font = '600 11px sans-serif';
+    ctx.direction = state.lang === 'fa' ? 'rtl' : 'ltr';
     ctx.textAlign = 'center';
-    ctx.fillText('Reactants', gx + 48, rY - 10);
-    ctx.fillText('Products', gx + gw - 46, pY + 18);
+    ctx.fillText(state.lang === 'fa' ? 'واکنش‌دهنده' : 'Reactants', gx + 48, rY - 10);
+    ctx.fillText(state.lang === 'fa' ? 'فرآورده' : 'Products', gx + gw - 46, pY + 18);
+    ctx.direction = 'ltr';
 
     // Animated marker along reaction curve
     let mx = pts[0].x;
@@ -6488,6 +6628,7 @@
       eeRunning = false;
       eeProgress = 0;
       eeLastTs = 0;
+      if (eeRaf) { cancelAnimationFrame(eeRaf); eeRaf = null; }
       playTone('click');
       updateEndoExoUI();
       drawEndoExoFrame();
@@ -6695,8 +6836,10 @@
       ctx.stroke();
     });
 
+    ctx.direction = state.lang === 'fa' ? 'rtl' : 'ltr';
     ctx.textAlign = 'center';
-    ctx.fillText('Time (s)', padL + gw / 2, H - 8);
+    ctx.fillText(state.lang === 'fa' ? 'زمان (s)' : 'Time (s)', padL + gw / 2, H - 8);
+    ctx.direction = 'ltr';
     [0, 5, 10, 15, 20].forEach((sec) => {
       const x = padL + (sec / maxT) * gw;
       ctx.fillText(`${sec}s`, x, padT + gh + 14);
@@ -6718,9 +6861,16 @@
       }
       ctx.stroke();
       ctx.restore();
-      ctx.fillStyle = '#94a3b8';
+      const refText = state.lang === 'fa' ? 'مرجع 25°C' : 'Ref 25°C';
+      ctx.font = '600 10px sans-serif';
+      const rw = ctx.measureText(refText).width;
+      ctx.fillStyle = 'rgba(9, 12, 16, 0.86)';
+      ctx.fillRect(padL + gw - rw - 10, padT + gh - 22, rw + 10, 16);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.direction = state.lang === 'fa' ? 'rtl' : 'ltr';
       ctx.textAlign = 'right';
-      ctx.fillText('Ref 25°C', padL + gw - 4, padT + 14);
+      ctx.fillText(refText, padL + gw - 5, padT + gh - 11);
+      ctx.direction = 'ltr';
     }
 
     // Active curve
@@ -6774,9 +6924,16 @@
           a.x -= nx * overlap; a.y -= ny * overlap;
           b.x += nx * overlap; b.y += ny * overlap;
 
-          const tvx = a.vx; const tvy = a.vy;
-          a.vx = b.vx; a.vy = b.vy;
-          b.vx = tvx; b.vy = tvy;
+          // Proper 2D equal-mass elastic impulse along collision normal
+          const rvx = b.vx - a.vx;
+          const rvy = b.vy - a.vy;
+          const velAlongNormal = rvx * nx + rvy * ny;
+          if (velAlongNormal < 0) {
+            a.vx += velAlongNormal * nx;
+            a.vy += velAlongNormal * ny;
+            b.vx -= velAlongNormal * nx;
+            b.vy -= velAlongNormal * ny;
+          }
 
           if (a.cooldown <= 0 && b.cooldown <= 0) {
             a.cooldown = 0.2;
@@ -6877,6 +7034,7 @@
     document.getElementById('tr-reset-btn')?.addEventListener('click', () => {
       trRunning = false;
       trLastTs = 0;
+      if (trRaf) { cancelAnimationFrame(trRaf); trRaf = null; }
       resetTempRateParticles();
       playTone('click');
       updateTempRateUI();
@@ -7136,13 +7294,15 @@
         ctx.strokeStyle = 'rgba(148,163,184,0.1)';
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + gw, y); ctx.stroke();
       });
+      ctx.direction = state.lang === 'fa' ? 'rtl' : 'ltr';
       ctx.textAlign = 'center';
-      ctx.fillText('Time (s)', padL + gw / 2, H - 8);
+      ctx.fillText(state.lang === 'fa' ? 'زمان (s)' : 'Time (s)', padL + gw / 2, H - 8);
+      ctx.direction = 'ltr';
 
       // Baseline dashed curve
       ctx.save();
       ctx.setLineDash([5, 4]);
-      ctx.strokeStyle = 'rgba(148,163,184,0.72)';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.72)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       for (let i = 0; i <= 50; i++) {
@@ -7174,11 +7334,25 @@
       ctx.fillStyle = '#34d399';
       ctx.fill();
 
+      // Legend placed cleanly in bottom-right away from the plateau curve
+      const baseLbl = state.lang === 'fa' ? '--- پایه (1.0×)' : '--- Baseline (1.0×)';
+      const curLbl = state.lang === 'fa' ? `— فعلی (${mult.toFixed(1)}×)` : `— Current (${mult.toFixed(1)}×)`;
+      ctx.font = '600 10px sans-serif';
+      const legW = Math.max(ctx.measureText(baseLbl).width, ctx.measureText(curLbl).width) + 16;
+      const legX = padL + gw - legW - 4;
+      const legY = padT + gh - 40;
+      ctx.fillStyle = 'rgba(9, 12, 16, 0.88)';
+      ctx.fillRect(legX, legY, legW, 34);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(legX, legY, legW, 34);
+      ctx.direction = state.lang === 'fa' ? 'rtl' : 'ltr';
       ctx.textAlign = 'right';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText('--- Baseline (1.0×)', padL + gw - 4, padT + 14);
+      ctx.fillText(baseLbl, legX + legW - 8, legY + 13);
       ctx.fillStyle = '#38bdf8';
-      ctx.fillText(`— Current (${mult.toFixed(1)}×)`, padL + gw - 4, padT + 30);
+      ctx.fillText(curLbl, legX + legW - 8, legY + 27);
+      ctx.direction = 'ltr';
     } else {
       // Activation Energy (Ea) Profile
       const rY = 122;
@@ -7205,20 +7379,30 @@
       if (rfCatalyst) drawPath(peakCat, '#a78bfa', false);
 
       ctx.fillStyle = '#fbbf24';
-      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.font = '700 11px sans-serif';
+      ctx.direction = state.lang === 'fa' ? 'rtl' : 'ltr';
       ctx.textAlign = 'center';
-      ctx.fillText('Ea (No Catalyst) = 68 kJ', padL + gw / 2, peakNoCat - 8);
+      ctx.fillText(
+        state.lang === 'fa' ? 'Ea (بدون کاتالیزور) = 68 kJ' : 'Ea (No Catalyst) = 68 kJ',
+        padL + gw / 2,
+        peakNoCat - 8
+      );
       if (rfCatalyst) {
         ctx.fillStyle = '#a78bfa';
-        ctx.fillText('Ea (Catalyzed) = 42 kJ', padL + gw / 2, peakCat + 18);
+        ctx.fillText(
+          state.lang === 'fa' ? 'Ea (با کاتالیزور) = 42 kJ' : 'Ea (Catalyzed) = 42 kJ',
+          padL + gw / 2,
+          peakCat + 18
+        );
       }
 
       ctx.fillStyle = '#8492a6';
-      ctx.fillText('Reaction Coordinate →', padL + gw / 2, H - 8);
+      ctx.fillText(state.lang === 'fa' ? 'پیشرفت واکنش' : 'Reaction Coordinate →', padL + gw / 2, H - 8);
       ctx.textAlign = 'left';
-      ctx.fillText('Reactants', padL + 22, rY - 8);
+      ctx.fillText(state.lang === 'fa' ? 'واکنش‌دهنده' : 'Reactants', padL + 22, rY - 8);
       ctx.textAlign = 'right';
-      ctx.fillText('Products', padL + gw - 22, pY - 8);
+      ctx.fillText(state.lang === 'fa' ? 'فرآورده' : 'Products', padL + gw - 22, pY - 8);
+      ctx.direction = 'ltr';
     }
   }
 
@@ -7342,6 +7526,8 @@
 
     document.getElementById('rf-reset-btn')?.addEventListener('click', () => {
       rfRunning = false;
+      rfLastTs = 0;
+      if (rfRaf) { cancelAnimationFrame(rfRaf); rfRaf = null; }
       rfElapsed = 0;
       rfBubbles = [];
       rfConc = 1.0;
